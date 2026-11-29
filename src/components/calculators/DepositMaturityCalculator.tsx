@@ -61,7 +61,7 @@ export function DepositMaturityCalculator() {
             { text: 'Kalkulator Estimasi Bunga ' },
             { text: 'Deposito', accent: true },
           ]}
-          className="font-serif text-3xl font-semibold text-espresso md:text-4xl"
+          className="font-display text-3xl font-semibold text-espresso md:text-4xl"
         />
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -109,7 +109,7 @@ export function DepositMaturityCalculator() {
                   <p className="text-xs font-medium text-ivory">Suku Bunga per Tahun</p>
                   <p className="mt-0.5 text-[11px] text-ink-dark-muted">Otomatis sesuai tenor</p>
                 </div>
-                <p className="font-serif text-2xl font-semibold text-champagne tabular-lining">
+                <p className="font-display text-2xl font-semibold text-champagne tabular-lining">
                   {formatPercent(currentRate)}
                 </p>
               </div>
@@ -146,7 +146,7 @@ export function DepositMaturityCalculator() {
               <span className="inline-block rounded-full border border-taupe bg-tint px-3 py-1 text-[11px] font-medium text-ink-muted">
                 Contoh perhitungan
               </span>
-              <h3 className="mt-3 font-serif text-2xl font-semibold text-espresso">
+              <h3 className="mt-3 font-display text-2xl font-semibold text-espresso">
                 Hasil Estimasi
               </h3>
 
@@ -175,7 +175,7 @@ export function DepositMaturityCalculator() {
               <span className="text-xs font-medium text-ink-muted">Total saat jatuh tempo</span>
               <span
                 data-testid="deposit-total"
-                className="font-serif text-2xl font-semibold text-espresso tabular-lining sm:text-3xl"
+                className="font-display text-2xl font-semibold text-espresso tabular-lining sm:text-3xl"
               >
                 {formatIDR(result.totalAtMaturity)}
               </span>
@@ -205,7 +205,7 @@ export function DepositMaturityCalculator() {
           })}
         </div>
 
-        <p className="mt-4 font-serif text-xs italic text-ink-muted">
+        <p className="mt-4 font-display text-xs italic text-ink-muted">
           Kalkulator ini membantu memperkirakan hasil bunga deposito sesuai nominal, tenor, dan
           suku bunga yang dipilih. Perhitungan merupakan estimasi sebelum pajak dan hanya contoh
           simulasi akademik.

@@ -98,7 +98,7 @@ export function SavingsProjectionCalculator({
           inputMode="numeric"
           value={amount ? formatIDR(amount) : ''}
           onChange={(e) => setAmount(parseIDRInput(e.target.value))}
-          className={`mt-3 w-full rounded-[14px] border border-dark-border px-4 py-3 font-serif text-xl text-ivory tabular-lining focus:border-gold focus:outline-none ${
+          className={`mt-3 w-full rounded-[14px] border border-dark-border px-4 py-3 font-display text-xl text-ivory tabular-lining focus:border-gold focus:outline-none ${
             embedded ? 'bg-cocoa' : 'bg-espresso'
           }`}
         />
@@ -116,7 +116,7 @@ export function SavingsProjectionCalculator({
           </p>
           <p
             data-testid="planner-interest"
-            className="mt-1 font-serif text-3xl font-semibold text-champagne tabular-lining"
+            className="mt-1 font-display text-3xl font-semibold text-champagne tabular-lining"
           >
             {formatIDR(interest)}
           </p>
@@ -125,7 +125,7 @@ export function SavingsProjectionCalculator({
           <p className="text-xs text-ink-dark-muted">Proyeksi saldo akhir</p>
           <p
             data-testid="planner-final-balance"
-            className="mt-1 font-serif text-3xl font-semibold text-ivory tabular-lining"
+            className="mt-1 font-display text-3xl font-semibold text-ivory tabular-lining"
           >
             {formatIDR(finalBalance)}
           </p>
@@ -169,7 +169,7 @@ export function SavingsProjectionCalculator({
                 { text: 'Rencanakan Simpanan Secara ' },
                 { text: 'Terukur', accent: true },
               ]}
-              className="font-serif text-3xl font-semibold leading-tight text-ivory md:text-4xl"
+              className="font-display text-3xl font-semibold leading-tight text-ivory md:text-4xl"
             />
             <p className="mt-4 text-sm leading-relaxed text-ink-dark-muted">
               Bandingkan proyeksi bunga tahunan antara Tabungan, Giro Usaha, dan Deposito ZUVÉRA

@@ -45,6 +45,10 @@ const desktopCharVariants: Variants = {
       bounce: 0,
       duration: 0.6,
     },
+    // Drop the filter once settled so glyphs rasterize razor-sharp (no lingering blur layer).
+    transitionEnd: {
+      filter: 'none',
+    },
   },
 }
 
@@ -199,7 +203,7 @@ export function KineticRevealText({
                     key={`${token.key}-c-${charIndex}`}
                     variants={desktopCharVariants}
                     aria-hidden="true"
-                    className="inline-block will-change-transform"
+                    className="inline-block"
                   >
                     {char}
                   </motion.span>
@@ -213,7 +217,7 @@ export function KineticRevealText({
               key={token.key}
               variants={mobileWordVariants}
               aria-hidden="true"
-              className={`inline-block will-change-transform ${wordAccentClass}`}
+              className={`inline-block ${wordAccentClass}`}
             >
               {token.text}
             </motion.span>

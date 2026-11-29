@@ -21,7 +21,7 @@ export function ZuveraLogo({ variant = 'dark', size = 'md' }: ZuveraLogoProps) {
       >
         <span className="flex h-full w-full items-center justify-center border border-gold/45">
           <span
-            className={`font-serif ${size === 'sm' ? 'text-lg' : 'text-xl'} font-semibold leading-none ${textColor}`}
+            className={`font-display ${size === 'sm' ? 'text-lg' : 'text-xl'} font-semibold leading-none ${textColor}`}
           >
             Z
           </span>
@@ -37,7 +37,7 @@ export function ZuveraLogo({ variant = 'dark', size = 'md' }: ZuveraLogoProps) {
       {/* Wordmark */}
       <span className="flex flex-col items-center leading-none">
         <span
-          className={`font-serif ${size === 'sm' ? 'text-sm tracking-[0.26em]' : 'text-[15px] tracking-[0.28em]'} font-medium ${textColor}`}
+          className={`font-display ${size === 'sm' ? 'text-sm tracking-[0.26em]' : 'text-[15px] tracking-[0.28em]'} font-medium ${textColor}`}
         >
           ZUVÉRA
         </span>

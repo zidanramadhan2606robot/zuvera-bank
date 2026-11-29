@@ -162,7 +162,7 @@ export function Navbar() {
                       <Link
                         to={item.path}
                         onClick={() => setDrawerOpen(false)}
-                        className={`inline-flex items-center justify-center gap-2.5 py-5 font-serif text-2xl transition-colors ${
+                        className={`inline-flex items-center justify-center gap-2.5 py-5 font-display text-2xl transition-colors ${
                           active
                             ? 'font-semibold text-champagne'
                             : 'text-ivory/85 hover:text-champagne'

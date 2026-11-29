@@ -55,7 +55,7 @@ export function ProductDetailTemplate({
                 { text: 'Ringkasan ' },
                 { text: 'Produk', accent: true },
               ]}
-              className="font-serif text-3xl font-semibold text-espresso md:text-4xl"
+              className="font-display text-3xl font-semibold text-espresso md:text-4xl"
             />
             <p className="mt-2 hidden text-sm text-ink-muted md:block">
               Struktur biaya dan parameter rekening {product.name} yang ringkas dan dapat dievaluasi
@@ -84,14 +84,14 @@ export function ProductDetailTemplate({
             {product.highlights.map((item) => (
               <div key={item.label} className="p-6">
                 <p className="text-[11px] text-ink-muted">{item.label}</p>
-                <p className="mt-3 font-serif text-xl font-semibold leading-snug text-espresso tabular-lining">
+                <p className="mt-3 font-display text-xl font-semibold leading-snug text-espresso tabular-lining">
                   {item.value}
                 </p>
               </div>
             ))}
           </div>
 
-          <p className="mt-4 text-center font-serif text-xs italic text-ink-muted md:hidden">
+          <p className="mt-4 text-center font-display text-xs italic text-ink-muted md:hidden">
             Angka bersifat asumsi simulasi akademik.
           </p>
         </div>
@@ -111,7 +111,7 @@ export function ProductDetailTemplate({
                     { text: 'Manfaat ' },
                     { text: 'Produk', accent: true },
                   ]}
-                  className="font-serif text-2xl font-semibold text-espresso md:text-3xl"
+                  className="font-display text-2xl font-semibold text-espresso md:text-3xl"
                 />
                 <ul className="mt-5 divide-y divide-taupe/80 border-t border-taupe/80">
                   {product.benefits.map((benefit) => (
@@ -128,7 +128,7 @@ export function ProductDetailTemplate({
 
               {product.characteristics && (
                 <div>
-                  <h3 className="font-serif text-xl font-semibold text-espresso">Karakteristik</h3>
+                  <h3 className="font-display text-xl font-semibold text-espresso">Karakteristik</h3>
                   <ul className="mt-4 divide-y divide-taupe/80 rounded-[24px] border border-taupe bg-cream px-6">
                     {product.characteristics.map((char) => (
                       <li key={char} className="flex items-start gap-3 py-3.5 text-sm text-espresso">
@@ -155,7 +155,7 @@ export function ProductDetailTemplate({
             {/* Right Column: Target Nasabah & Persyaratan Card */}
             <aside className="lg:col-span-5">
               <div className="rounded-[24px] border border-taupe bg-sand/70 p-7 sm:p-8">
-                <h2 className="font-serif text-2xl font-semibold text-espresso">
+                <h2 className="font-display text-2xl font-semibold text-espresso">
                   Target Nasabah &amp; Persyaratan
                 </h2>
 

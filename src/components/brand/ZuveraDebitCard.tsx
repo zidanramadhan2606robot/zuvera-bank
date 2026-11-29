@@ -13,10 +13,10 @@ export function ZuveraDebitCard() {
         {/* Top Row: ZUVÉRA crest + Savings */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center border border-gold/70 font-serif text-xs font-semibold text-gold">
+            <span className="flex h-6 w-6 items-center justify-center border border-gold/70 font-display text-xs font-semibold text-gold">
               Z
             </span>
-            <span className="font-serif text-xs tracking-[0.22em] text-ivory">ZUVÉRA</span>
+            <span className="font-display text-xs tracking-[0.22em] text-ivory">ZUVÉRA</span>
           </div>
           <span className="text-xs font-medium text-ink-dark-muted">Savings</span>
         </div>
@@ -37,14 +37,14 @@ export function ZuveraDebitCard() {
         </div>
 
         {/* Card Number */}
-        <p className="mt-6 font-serif text-lg tracking-[0.18em] text-ivory/95 tabular-lining">
+        <p className="mt-6 font-display text-lg tracking-[0.18em] text-ivory/95 tabular-lining">
           4532 · 8910 · 2406
         </p>
 
         {/* Footer Row */}
-        <div className="mt-4 flex items-end justify-between text-xs">
-          <span className="text-ink-dark-muted">Nasabah ZUVÉRA Digital</span>
-          <span className="font-medium text-champagne">Digital Debit</span>
+        <div className="mt-4 flex items-end justify-between gap-4 text-xs">
+          <span className="whitespace-nowrap text-ink-dark-muted">Nasabah ZUVÉRA</span>
+          <span className="whitespace-nowrap font-medium text-champagne">Digital Debit</span>
         </div>
       </div>
 

@@ -41,7 +41,7 @@ export function KatalogProdukPage() {
                   { text: 'Perbandingan ' },
                   { text: 'Langsung', accent: true },
                 ]}
-                className="font-serif text-3xl font-semibold text-espresso md:text-4xl"
+                className="font-display text-3xl font-semibold text-espresso md:text-4xl"
               />
               <p className="mt-2 max-w-xl text-sm text-ink-muted">
                 Bandingkan setoran awal, saldo minimum, biaya administrasi, dan suku bunga indikatif
@@ -80,7 +80,7 @@ export function KatalogProdukPage() {
                     </span>
 
                     <h3
-                      className={`mt-3 font-serif text-2xl font-semibold ${
+                      className={`mt-3 font-display text-2xl font-semibold ${
                         featured ? 'text-ivory' : 'text-espresso'
                       }`}
                     >
@@ -217,7 +217,7 @@ export function KatalogProdukPage() {
             })}
           </div>
 
-          <p className="mt-6 text-center font-serif text-xs italic text-ink-muted">
+          <p className="mt-6 text-center font-display text-xs italic text-ink-muted">
             Angka suku bunga, biaya administrasi, dan setoran bersifat asumsi simulasi akademik.
           </p>
         </div>
@@ -239,7 +239,7 @@ export function KatalogProdukPage() {
                 { text: 'Panduan Memilih ' },
                 { text: 'Simpanan', accent: true },
               ]}
-              className="font-serif text-3xl font-semibold text-espresso md:text-4xl"
+              className="font-display text-3xl font-semibold text-espresso md:text-4xl"
             />
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               Tiga pendekatan sederhana untuk menyesuaikan produk simpanan dengan pola likuiditas
@@ -256,7 +256,7 @@ export function KatalogProdukPage() {
 
           <div className="divide-y divide-taupe rounded-[24px] border border-taupe bg-cream px-6 py-2 md:col-span-7">
             <div className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
-              <h3 className="font-serif text-base font-semibold text-espresso sm:col-span-5">
+              <h3 className="font-display text-base font-semibold text-espresso sm:col-span-5">
                 Kebutuhan Harian &amp; Fleksibel
               </h3>
               <p className="text-xs leading-relaxed text-ink-muted sm:col-span-7">
@@ -265,7 +265,7 @@ export function KatalogProdukPage() {
               </p>
             </div>
             <div className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
-              <h3 className="font-serif text-base font-semibold text-espresso sm:col-span-5">
+              <h3 className="font-display text-base font-semibold text-espresso sm:col-span-5">
                 Arus Kas &amp; Transaksi Usaha
               </h3>
               <p className="text-xs leading-relaxed text-ink-muted sm:col-span-7">
@@ -274,7 +274,7 @@ export function KatalogProdukPage() {
               </p>
             </div>
             <div className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
-              <h3 className="font-serif text-base font-semibold text-espresso sm:col-span-5">
+              <h3 className="font-display text-base font-semibold text-espresso sm:col-span-5">
                 Optimalisasi Imbal Hasil
               </h3>
               <p className="text-xs leading-relaxed text-ink-muted sm:col-span-7">

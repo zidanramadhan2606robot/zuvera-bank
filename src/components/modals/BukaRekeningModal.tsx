@@ -108,7 +108,7 @@ export function BukaRekeningModal() {
             <div className="flex items-start justify-between gap-4 border-b border-taupe pb-4">
               <div>
                 <ZuveraLogo variant="light" size="sm" />
-                <h2 className="mt-3 font-serif text-2xl font-semibold text-espresso">
+                <h2 className="mt-3 font-display text-2xl font-semibold text-espresso">
                   Simulasi Pembukaan Rekening
                 </h2>
                 <p className="mt-1 text-xs text-ink-muted">
@@ -151,7 +151,7 @@ export function BukaRekeningModal() {
                     Bukti Simulasi Terdaftar
                   </span>
                 </div>
-                <h3 className="mt-3 font-serif text-2xl font-semibold">{product.name}</h3>
+                <h3 className="mt-3 font-display text-2xl font-semibold">{product.name}</h3>
                 <dl className="mt-4 space-y-2 border-y border-dark-border py-4 text-xs">
                   <div className="flex justify-between">
                     <dt className="text-ink-dark-muted">Nomor Referensi</dt>

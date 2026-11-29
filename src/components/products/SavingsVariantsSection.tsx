@@ -27,7 +27,7 @@ export function SavingsVariantsSection({
               { text: 'Satu Rumpun, Beberapa ' },
               { text: 'Pilihan', accent: true },
             ]}
-            className="mt-2 font-serif text-3xl font-semibold text-ivory md:text-4xl"
+            className="mt-2 font-display text-3xl font-semibold text-ivory md:text-4xl"
           />
           <p className="mt-3 text-sm leading-relaxed text-ink-dark-muted">
             ZUVÉRA Savings hadir dalam empat varian untuk kebutuhan menabung yang berbeda. Satu
@@ -62,7 +62,7 @@ export function SavingsVariantsSection({
                   </p>
                 )}
 
-                <h3 className="mt-3 font-serif text-xl font-semibold text-ivory">
+                <h3 className="mt-3 font-display text-xl font-semibold text-ivory">
                   {variant.name}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-ink-dark-muted">
@@ -117,7 +117,7 @@ export function SavingsVariantsSection({
                     </Link>
                   )
                 ) : (
-                  <p className="border-t border-dashed border-dark-border pt-3 text-center font-serif text-xs italic text-ink-dark-muted">
+                  <p className="border-t border-dashed border-dark-border pt-3 text-center font-display text-xs italic text-ink-dark-muted">
                     menyusul.
                   </p>
                 )}
@@ -126,7 +126,7 @@ export function SavingsVariantsSection({
           ))}
         </div>
 
-        <p className="mt-6 text-center font-serif text-xs italic text-ink-dark-muted">
+        <p className="mt-6 text-center font-display text-xs italic text-ink-dark-muted">
           Varian tabungan dalam proses pengembangan dulu.
         </p>
       </div>

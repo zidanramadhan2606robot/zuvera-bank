@@ -405,7 +405,7 @@ export function BerandaPage() {
               { text: 'A Legacy of Trust. A Future of ' },
               { text: 'Possibilities.', accent: true },
             ]}
-            className="mt-6 font-serif text-[clamp(2.4rem,5.6vw,4.5rem)] font-semibold leading-[1.06] tracking-tight text-ivory"
+            className="mt-6 font-display text-[clamp(2.4rem,5.6vw,4.5rem)] font-semibold leading-[1.06] tracking-tight text-ivory"
           />
 
           <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-ink-dark-muted md:text-base">
@@ -488,13 +488,13 @@ export function BerandaPage() {
                 ) : tile.kind === 'debit' ? (
                   <div className="flex h-40 w-40 flex-col justify-between rounded-[12px] border border-gold/40 bg-gradient-to-br from-umber via-cocoa to-espresso p-4 md:h-[188px] md:w-[188px]">
                     <div className="flex items-center justify-between">
-                      <span className="flex h-6 w-6 items-center justify-center border border-gold/70 font-serif text-xs font-semibold text-gold">
+                      <span className="flex h-6 w-6 items-center justify-center border border-gold/70 font-display text-xs font-semibold text-gold">
                         Z
                       </span>
                       <span className="text-xs font-medium text-champagne">Gold Debit</span>
                     </div>
                     <div>
-                      <p className="font-serif text-sm tracking-[0.14em] text-ivory tabular-lining">
+                      <p className="font-display text-sm tracking-[0.14em] text-ivory tabular-lining">
                         4532 · 8910
                       </p>
                       <p className="mt-1 text-xs text-ink-dark-muted">ZUVÉRA Digital</p>
@@ -506,7 +506,7 @@ export function BerandaPage() {
                       {tile.eyebrow}
                     </span>
                     <div>
-                      <p className="font-serif text-2xl font-semibold text-ivory tabular-lining md:text-3xl">
+                      <p className="font-display text-2xl font-semibold text-ivory tabular-lining md:text-3xl">
                         {tile.value}
                       </p>
                       <p className="mt-1 text-xs text-ink-dark-muted">{tile.sub}</p>
@@ -553,7 +553,7 @@ export function BerandaPage() {
                       {tile.eyebrow}
                     </span>
                     <div>
-                      <p className="font-serif text-2xl font-semibold text-ivory tabular-lining md:text-3xl">
+                      <p className="font-display text-2xl font-semibold text-ivory tabular-lining md:text-3xl">
                         {tile.value}
                       </p>
                       <p className="mt-1 text-xs text-ink-dark-muted">{tile.sub}</p>
@@ -577,7 +577,7 @@ export function BerandaPage() {
                 { text: 'Rencanakan simpanan secara ' },
                 { text: 'terukur', accent: true },
               ]}
-              className="font-serif text-3xl font-semibold leading-tight text-espresso sm:text-4xl md:text-5xl"
+              className="font-display text-3xl font-semibold leading-tight text-espresso sm:text-4xl md:text-5xl"
             />
           </div>
 
@@ -641,7 +641,7 @@ export function BerandaPage() {
                       <Icon className="h-5 w-5" strokeWidth={1.6} />
                     </span>
                     <div className="mt-6">
-                      <h3 className="font-serif text-xl font-semibold text-ivory">{card.title}</h3>
+                      <h3 className="font-display text-xl font-semibold text-ivory">{card.title}</h3>
                       <p className="mt-2.5 text-sm leading-relaxed text-ink-dark-muted">
                         {card.description}
                       </p>
@@ -661,7 +661,7 @@ export function BerandaPage() {
                   { text: 'Mengapa ' },
                   { text: 'ZUVÉRA BANK', accent: true },
                 ]}
-                className="font-serif text-3xl font-semibold leading-tight text-ivory sm:text-4xl"
+                className="font-display text-3xl font-semibold leading-tight text-ivory sm:text-4xl"
               />
               <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-ink-dark-muted">
                 Perbankan konvensional yang dirancang ulang agar suku bunga, biaya administrasi,
@@ -709,7 +709,7 @@ export function BerandaPage() {
                       <Icon className="h-5 w-5" strokeWidth={1.6} />
                     </span>
                     <div className="mt-6">
-                      <h3 className="font-serif text-xl font-semibold text-ivory">{card.title}</h3>
+                      <h3 className="font-display text-xl font-semibold text-ivory">{card.title}</h3>
                       <p className="mt-2.5 text-sm leading-relaxed text-ink-dark-muted">
                         {card.description}
                       </p>
@@ -733,7 +733,7 @@ export function BerandaPage() {
                 { text: 'Dirancang untuk mahasiswa, profesional muda, hingga ' },
                 { text: 'pemilik usaha kecil', accent: true },
               ]}
-              className="font-serif text-3xl font-semibold leading-tight text-espresso sm:text-4xl md:text-5xl"
+              className="font-display text-3xl font-semibold leading-tight text-espresso sm:text-4xl md:text-5xl"
             />
           </div>
 
@@ -781,7 +781,7 @@ export function BerandaPage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-bronze">
                     Profil Segmen Nasabah
                   </p>
-                  <h3 className="mt-2 font-serif text-2xl font-semibold text-espresso sm:text-3xl">
+                  <h3 className="mt-2 font-display text-2xl font-semibold text-espresso sm:text-3xl">
                     {activeSegment.label}
                   </h3>
                   <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-ink-muted">
@@ -793,7 +793,7 @@ export function BerandaPage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-bronze">
                     Rekomendasi Produk ZUVÉRA
                   </p>
-                  <p className="mt-2 font-serif text-2xl font-semibold text-espresso">
+                  <p className="mt-2 font-display text-2xl font-semibold text-espresso">
                     {activeSegment.recommendedProduct}
                   </p>
 
@@ -801,7 +801,7 @@ export function BerandaPage() {
                     {activeSegment.metrics.map((metric) => (
                       <div key={metric.label}>
                         <dt className="text-xs text-ink-muted">{metric.label}</dt>
-                        <dd className="mt-1 font-serif text-base font-semibold text-espresso tabular-lining">
+                        <dd className="mt-1 font-display text-base font-semibold text-espresso tabular-lining">
                           {metric.value}
                         </dd>
                       </div>
@@ -847,7 +847,7 @@ export function BerandaPage() {
                 { text: 'Semua kebutuhan simpanan dalam ' },
                 { text: 'satu ekosistem', accent: true },
               ]}
-              className="font-serif text-3xl font-semibold leading-tight text-ivory sm:text-4xl md:text-5xl"
+              className="font-display text-3xl font-semibold leading-tight text-ivory sm:text-4xl md:text-5xl"
             />
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-dark-muted">
               Pilih poster produk di bawah ini untuk membuka rincian manfaat, karakteristik,
@@ -896,7 +896,7 @@ export function BerandaPage() {
                     <span className="text-xs font-semibold uppercase tracking-[0.16em] text-champagne">
                       {poster.indexLabel}
                     </span>
-                    <h3 className="mt-2 font-serif text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.06] text-ivory">
+                    <h3 className="mt-2 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.06] text-ivory">
                       {poster.title}
                     </h3>
                     <p className="mt-2.5 max-w-md text-xs leading-relaxed text-ink-dark-muted sm:text-sm">

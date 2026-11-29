@@ -79,7 +79,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
                 <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-umber/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne">
                   {product ? product.category : 'Peta Pengembangan Produk'}
                 </span>
-                <h2 className="mt-3 font-serif text-2xl font-semibold text-ivory sm:text-3xl">
+                <h2 className="mt-3 font-display text-2xl font-semibold text-ivory sm:text-3xl">
                   {product ? product.name : 'Varian Tabungan & Ekosistem Digital'}
                 </h2>
                 <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-ink-dark-muted sm:text-sm">
@@ -103,7 +103,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
               <div className="mt-6 space-y-6">
                 {/* Ringkasan Produk */}
                 <section className="rounded-[18px] border border-dark-border bg-espresso/70 p-5">
-                  <h3 className="font-serif text-lg font-semibold text-champagne">
+                  <h3 className="font-display text-lg font-semibold text-champagne">
                     Ringkasan Produk
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-ink-dark-muted sm:text-sm">
@@ -126,7 +126,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                   {/* Manfaat Produk */}
                   <section className="rounded-[18px] border border-dark-border bg-espresso/60 p-5">
-                    <h3 className="font-serif text-lg font-semibold text-champagne">
+                    <h3 className="font-display text-lg font-semibold text-champagne">
                       Manfaat Produk
                     </h3>
                     <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-ink-dark-muted">
@@ -141,7 +141,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
 
                   {/* Karakteristik */}
                   <section className="rounded-[18px] border border-dark-border bg-espresso/60 p-5">
-                    <h3 className="font-serif text-lg font-semibold text-champagne">
+                    <h3 className="font-display text-lg font-semibold text-champagne">
                       Karakteristik
                     </h3>
                     <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-ink-dark-muted">
@@ -160,7 +160,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
 
                 {/* Target Nasabah & Persyaratan */}
                 <section className="rounded-[18px] border border-dark-border bg-espresso/60 p-5">
-                  <h3 className="font-serif text-lg font-semibold text-champagne">
+                  <h3 className="font-display text-lg font-semibold text-champagne">
                     Target Nasabah &amp; Persyaratan
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-ink-dark-muted sm:text-sm">
@@ -178,7 +178,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
 
                 {/* Ketentuan Lain */}
                 <section className="rounded-[18px] border border-dark-border bg-umber/45 p-5">
-                  <h3 className="font-serif text-base font-semibold text-champagne">
+                  <h3 className="font-display text-base font-semibold text-champagne">
                     Ketentuan Lain
                   </h3>
                   <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink-dark-muted">
@@ -214,7 +214,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
                         <Sparkles className="h-3 w-3" />
                         {variant.badge}
                       </span>
-                      <h3 className="mt-3 font-serif text-xl font-semibold text-ivory">
+                      <h3 className="mt-3 font-display text-xl font-semibold text-ivory">
                         {variant.name}
                       </h3>
                       <p className="mt-1.5 text-xs leading-relaxed text-ink-dark-muted">

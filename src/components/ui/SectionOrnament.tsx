@@ -12,7 +12,7 @@ export function MobileSectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className="mt-1.5 font-serif text-3xl font-semibold text-espresso md:text-[34px]">
+      <h2 className="mt-1.5 font-display text-3xl font-semibold text-espresso md:text-[34px]">
         {title}
       </h2>
       <div className="mt-3 flex items-center justify-center gap-2.5 md:hidden">

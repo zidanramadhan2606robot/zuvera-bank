@@ -101,11 +101,11 @@ export function FramedHeroCard({
               surface="dark"
               immediate
               segments={segments}
-              className="mt-4 font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-ivory sm:text-4xl lg:text-5xl"
+              className="mt-4 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-ivory sm:text-4xl lg:text-5xl"
             />
 
             {subtitle && (
-              <p className="mt-2.5 font-serif text-lg text-champagne sm:text-xl lg:text-2xl">
+              <p className="mt-2.5 font-display text-lg text-champagne sm:text-xl lg:text-2xl">
                 {subtitle}
               </p>
             )}

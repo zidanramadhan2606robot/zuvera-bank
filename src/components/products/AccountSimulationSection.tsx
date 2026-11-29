@@ -105,7 +105,7 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
               as="h2"
               surface="light"
               segments={splitHeadingSegments(product.formTitle)}
-              className="font-serif text-2xl font-semibold text-espresso sm:text-3xl"
+              className="font-display text-2xl font-semibold text-espresso sm:text-3xl"
             />
             <p className="mt-2 rounded-[14px] bg-tint px-3.5 py-2 text-xs italic text-ink-muted lg:hidden">
               Contoh tampilan akademik, bukan pembukaan rekening sungguhan.
@@ -234,7 +234,7 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
                 </span>
               </div>
 
-              <h3 className="mt-2 font-serif text-2xl font-semibold text-ivory">
+              <h3 className="mt-2 font-display text-2xl font-semibold text-ivory">
                 {product.sampleBalanceTitle}
               </h3>
 
@@ -257,7 +257,7 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
               <div className="mt-2 flex items-center justify-between gap-4">
                 <p
                   data-testid="balance-preview-value"
-                  className="font-serif text-3xl font-semibold text-ivory sm:text-4xl"
+                  className="font-display text-3xl font-semibold text-ivory sm:text-4xl"
                 >
                   {balanceHidden ? 'Rp ••••••••' : formatIDR(previewAmount)}
                 </p>

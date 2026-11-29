@@ -28,18 +28,19 @@ export function Footer() {
         <div className="flex flex-col items-center">
           <div className="relative flex h-14 w-14 items-center justify-center border border-gold/80 bg-espresso/85 p-1.5 md:h-16 md:w-16">
             <div className="flex h-full w-full items-center justify-center border border-gold/45">
-              <span className="font-serif text-2xl font-semibold leading-none text-ivory md:text-3xl">
+              <span className="font-display text-2xl font-semibold leading-none text-ivory md:text-3xl">
                 Z
               </span>
             </div>
           </div>
 
-          <p className="mt-5 whitespace-nowrap font-serif text-[clamp(1.75rem,8.4vw,2.25rem)] font-semibold tracking-[0.14em] text-ivory sm:text-5xl sm:tracking-[0.22em] md:text-6xl">
+          <p className="mt-5 whitespace-nowrap font-display text-[clamp(1.75rem,8.4vw,2.25rem)] font-semibold tracking-[0.14em] text-ivory sm:text-5xl sm:tracking-[0.22em] md:text-6xl">
             ZUVÉRA BANK
           </p>
 
-          <p className="mt-3 font-serif text-sm italic text-champagne md:text-base">
-            A Legacy of Trust. A Future of Possibilities.
+          <p className="mt-3 font-display text-sm font-medium tracking-[-0.01em] text-ivory/80 md:text-base">
+            A Legacy of Trust. A Future of{' '}
+            <span className="italic text-champagne">Possibilities.</span>
           </p>
         </div>
 
