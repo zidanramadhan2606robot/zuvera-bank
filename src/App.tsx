@@ -1,0 +1,57 @@
+import { useEffect } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Footer } from './components/layout/Footer'
+import { Navbar } from './components/layout/Navbar'
+import { BukaRekeningModal } from './components/modals/BukaRekeningModal'
+import { SimulationProvider } from './context/SimulationContext'
+import { BerandaPage } from './pages/BerandaPage'
+import { DepositDetailPage } from './pages/DepositDetailPage'
+import { GiroDetailPage } from './pages/GiroDetailPage'
+import { KatalogProdukPage } from './pages/KatalogProdukPage'
+import { ProfilPage } from './pages/ProfilPage'
+import { SavingsDetailPage } from './pages/SavingsDetailPage'
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.querySelector(hash)
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [pathname, hash])
+
+  return null
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <SimulationProvider>
+        <ScrollToTop />
+        <div className="flex min-h-screen flex-col bg-ivory text-espresso">
+          <Navbar />
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<BerandaPage />} />
+              <Route path="/profil" element={<ProfilPage />} />
+              <Route path="/produk" element={<KatalogProdukPage />} />
+              <Route path="/produk/tabungan" element={<SavingsDetailPage />} />
+              <Route path="/produk/giro" element={<GiroDetailPage />} />
+              <Route path="/produk/deposito" element={<DepositDetailPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
+          <Footer />
+          <BukaRekeningModal />
+        </div>
+      </SimulationProvider>
+    </BrowserRouter>
+  )
+}
+
+export default App
