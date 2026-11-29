@@ -24,17 +24,63 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+:root {
+  --stack-base: 110px;
+  --stack-step: 12px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --stack-base: 170px;
+    --stack-step: 24px;
+  }
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
     background-color: var(--color-ivory);
     color: var(--color-espresso);
     scroll-behavior: smooth;
+    scrollbar-color: var(--color-bronze) var(--color-ivory);
+  }
+
+  body {
+    caret-color: var(--color-gold);
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-serif);
+    text-wrap: balance;
   }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F5EF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C2A16C;
+  border-radius: 9999px;
+  border: 2px solid #F8F5EF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #806044;
 }
 
 .ornament-diamond {
@@ -48,4 +94,161 @@
 
 .tabular-lining {
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+.section-shell-dark {
+  @apply relative mx-auto w-full md:w-[97%] md:rounded-[24px] bg-espresso text-ivory overflow-x-clip;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.btn-gold-glow {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(225deg, #C2A16C 0%, #E5C18A 100%);
+  color: #1E1410;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  box-shadow:
+    0 12px 28px -6px rgba(229, 193, 138, 0.45),
+    0 4px 12px -2px rgba(194, 161, 108, 0.32);
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-glow:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.btn-gold-glow:hover::after,
+.btn-gold-glow:focus-visible::after {
+  opacity: 1;
+}
+
+.btn-gold-glow:active {
+  transform: translate3d(0, 0, 0) scale3d(0.985, 0.985, 1);
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes orb-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+  50% {
+    transform: translate3d(6%, -5%, 0) scale3d(1.08, 1.08, 1);
+  }
+}
+
+@keyframes orb-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+  50% {
+    transform: translate3d(-7%, 6%, 0) scale3d(0.94, 0.94, 1);
+  }
+}
+
+@keyframes orb-drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+  50% {
+    transform: translate3d(5%, 5%, 0) scale3d(1.05, 1.05, 1);
+  }
+}
+
+.animate-orb-a {
+  animation: orb-drift-a 16s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: orb-drift-b 20s ease-in-out infinite;
+}
+
+.animate-orb-c {
+  animation: orb-drift-c 24s ease-in-out infinite;
+}
+
+@keyframes horizon-breathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+.animate-horizon-breathe {
+  animation: horizon-breathe 9s ease-in-out infinite;
+}
+
+/* Filter-free sheen: plain gradients rasterize once, no SVG feTurbulence passes. */
+.poster-sheen {
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(248, 245, 239, 0.05) 0%, rgba(248, 245, 239, 0) 38%),
+    linear-gradient(0deg, rgba(30, 20, 16, 0.35) 0%, rgba(30, 20, 16, 0) 45%);
+}
+
+/* Each sticky poster is an isolated paint/layout island. */
+.poster-card {
+  contain: layout paint;
+}
+
+html[data-sheet-open] {
+  overflow: hidden;
+}
+
+@media (pointer: fine) {
+  .cursor-none-zone,
+  .cursor-none-zone * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track,
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-orb-c,
+  .animate-horizon-breathe {
+    animation-play-state: paused !important;
+  }
+
+  .btn-gold-glow,
+  .btn-gold-glow::after {
+    transition: none;
+  }
 }

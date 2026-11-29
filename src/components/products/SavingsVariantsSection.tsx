@@ -1,25 +1,35 @@
 import { Link } from 'react-router-dom'
 import { SAVINGS_VARIANTS } from '../../data/products'
+import { KineticRevealText } from '../motion/KineticRevealText'
 
 interface SavingsVariantsSectionProps {
   currentDetailPage?: boolean
 }
 
 /**
- * "Satu Rumpun, Beberapa Pilihan" — 4 ZUVÉRA Savings variants (Reguler active + 3 roadmap items).
+ * "Satu Rumpun, Beberapa Pilihan" — 4 ZUVÉRA Savings variants (Reguler active + 3 roadmap items)
+ * framed inside the 97%-width rounded dark shell.
  */
-export function SavingsVariantsSection({ currentDetailPage = false }: SavingsVariantsSectionProps) {
+export function SavingsVariantsSection({
+  currentDetailPage = false,
+}: SavingsVariantsSectionProps) {
   return (
-    <section className="bg-sand/85 py-16 md:py-20">
+    <section className="section-shell-dark py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
         <div className="mx-auto max-w-xl text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-bronze">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne">
             {currentDetailPage ? 'VARIAN TABUNGAN' : 'TABUNGAN'}
           </p>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-espresso md:text-4xl">
-            Satu Rumpun, Beberapa Pilihan
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+          <KineticRevealText
+            as="h2"
+            surface="dark"
+            segments={[
+              { text: 'Satu Rumpun, Beberapa ' },
+              { text: 'Pilihan', accent: true },
+            ]}
+            className="mt-2 font-serif text-3xl font-semibold text-ivory md:text-4xl"
+          />
+          <p className="mt-3 text-sm leading-relaxed text-ink-dark-muted">
             ZUVÉRA Savings hadir dalam empat varian untuk kebutuhan menabung yang berbeda. Satu
             varian tersedia sekarang, tiga lainnya masih dalam rencana pengembangan.
           </p>
@@ -29,40 +39,42 @@ export function SavingsVariantsSection({ currentDetailPage = false }: SavingsVar
           {SAVINGS_VARIANTS.map((variant) => (
             <article
               key={variant.id}
-              className={`flex flex-col justify-between rounded-sm border p-6 ${
+              className={`flex flex-col justify-between rounded-[24px] border p-6 transition-colors ${
                 variant.available
-                  ? 'border-gold/70 bg-white shadow-sm'
-                  : 'border-taupe bg-cream/75'
+                  ? 'border-gold/60 bg-umber/90 shadow-lg'
+                  : 'border-dark-border bg-cocoa-light/70'
               }`}
             >
               <div>
                 <span
-                  className={`inline-block rounded-xs px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${
+                  className={`inline-block rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider ${
                     variant.available
-                      ? 'bg-gold text-ivory'
-                      : 'border border-taupe bg-tint text-bronze'
+                      ? 'bg-gold text-espresso'
+                      : 'border border-dark-border bg-cocoa text-champagne'
                   }`}
                 >
                   {variant.badge}
                 </span>
 
                 {currentDetailPage && variant.available && (
-                  <p className="mt-2 text-[11px] font-medium text-bronze">
+                  <p className="mt-2.5 text-[11px] font-medium text-champagne">
                     Varian yang sedang Anda lihat
                   </p>
                 )}
 
-                <h3 className="mt-3 font-serif text-xl font-semibold text-espresso">
+                <h3 className="mt-3 font-serif text-xl font-semibold text-ivory">
                   {variant.name}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-ink-muted">{variant.description}</p>
+                <p className="mt-2 text-xs leading-relaxed text-ink-dark-muted">
+                  {variant.description}
+                </p>
 
                 {variant.specs ? (
-                  <dl className="mt-5 divide-y divide-taupe/70 border-y border-taupe/70 text-xs">
+                  <dl className="mt-5 divide-y divide-dark-border border-y border-dark-border text-xs">
                     {variant.specs.map((spec) => (
                       <div key={spec.label} className="flex items-start justify-between gap-3 py-2.5">
-                        <dt className="text-ink-muted">{spec.label}</dt>
-                        <dd className="text-right font-semibold text-espresso tabular-lining">
+                        <dt className="text-ink-dark-muted">{spec.label}</dt>
+                        <dd className="text-right font-semibold text-ivory tabular-lining">
                           {spec.value}
                         </dd>
                       </div>
@@ -70,20 +82,20 @@ export function SavingsVariantsSection({ currentDetailPage = false }: SavingsVar
                   </dl>
                 ) : (
                   <>
-                    <ul className="mt-5 space-y-2 text-xs text-ink-muted">
+                    <ul className="mt-5 space-y-2 text-xs text-ink-dark-muted">
                       {variant.bullets?.map((bullet) => (
                         <li key={bullet} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
                           <span>{bullet}</span>
                         </li>
                       ))}
                     </ul>
                     {variant.audience && (
-                      <div className="mt-5 border-t border-taupe/70 pt-3">
-                        <p className="text-[10px] font-semibold uppercase tracking-wider text-bronze">
+                      <div className="mt-5 border-t border-dark-border pt-3">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-champagne">
                           COCOK UNTUK
                         </p>
-                        <p className="mt-1 text-xs text-ink-muted">{variant.audience}</p>
+                        <p className="mt-1 text-xs text-ink-dark-muted">{variant.audience}</p>
                       </div>
                     )}
                   </>
@@ -93,19 +105,19 @@ export function SavingsVariantsSection({ currentDetailPage = false }: SavingsVar
               <div className="mt-6">
                 {variant.available ? (
                   currentDetailPage ? (
-                    <p className="border-t border-dashed border-taupe pt-3 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-bronze">
+                    <p className="border-t border-dashed border-gold/40 pt-3 text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-champagne">
                       SEDANG DITAMPILKAN
                     </p>
                   ) : (
                     <Link
                       to="/produk/tabungan"
-                      className="block w-full rounded-sm bg-umber py-2.5 text-center text-xs font-semibold text-ivory transition-colors hover:bg-espresso"
+                      className="btn-gold-glow block w-full rounded-[14px] py-2.5 text-center text-xs font-semibold tracking-wide"
                     >
                       Lihat detail Savings
                     </Link>
                   )
                 ) : (
-                  <p className="border-t border-dashed border-taupe pt-3 text-center font-serif text-xs italic text-ink-muted">
+                  <p className="border-t border-dashed border-dark-border pt-3 text-center font-serif text-xs italic text-ink-dark-muted">
                     menyusul.
                   </p>
                 )}
@@ -114,7 +126,7 @@ export function SavingsVariantsSection({ currentDetailPage = false }: SavingsVar
           ))}
         </div>
 
-        <p className="mt-6 text-center font-serif text-xs italic text-ink-muted">
+        <p className="mt-6 text-center font-serif text-xs italic text-ink-dark-muted">
           Varian tabungan dalam proses pengembangan dulu.
         </p>
       </div>

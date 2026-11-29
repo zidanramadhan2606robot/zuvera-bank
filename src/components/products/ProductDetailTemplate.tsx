@@ -2,6 +2,7 @@ import { Check } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { ProductSpec } from '../../data/products'
+import { KineticRevealText } from '../motion/KineticRevealText'
 import { FramedHeroCard } from '../ui/FramedHeroCard'
 import { AccountSimulationSection } from './AccountSimulationSection'
 
@@ -21,7 +22,7 @@ export function ProductDetailTemplate({
   afterSimulation,
 }: ProductDetailTemplateProps) {
   return (
-    <div>
+    <div className="flex flex-col gap-2.5">
       <FramedHeroCard
         backgroundImage="/images/hero-teller.jpg"
         eyebrow={product.category}
@@ -35,7 +36,7 @@ export function ProductDetailTemplate({
         actions={
           <a
             href="#simulasi"
-            className="rounded-xs bg-umber px-6 py-3 text-center text-xs font-semibold tracking-wide text-ivory transition-colors hover:bg-espresso md:bg-ivory md:text-espresso md:hover:bg-champagne"
+            className="btn-gold-glow inline-flex items-center justify-center rounded-[14px] px-6 py-3 text-xs font-semibold tracking-wide"
           >
             <span className="md:hidden">Buka Rekening</span>
             <span className="hidden md:inline">{heroCtaLabel}</span>
@@ -44,12 +45,18 @@ export function ProductDetailTemplate({
       />
 
       {/* Ringkasan Produk */}
-      <section className="bg-sand/85 py-14 md:py-16">
+      <section className="mx-auto w-full bg-sand/65 py-14 md:w-[97%] md:rounded-[24px] md:py-16">
         <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
           <div className="text-center md:text-left">
-            <h2 className="font-serif text-3xl font-semibold text-espresso md:text-4xl">
-              Ringkasan Produk
-            </h2>
+            <KineticRevealText
+              as="h2"
+              surface="light"
+              segments={[
+                { text: 'Ringkasan ' },
+                { text: 'Produk', accent: true },
+              ]}
+              className="font-serif text-3xl font-semibold text-espresso md:text-4xl"
+            />
             <p className="mt-2 hidden text-sm text-ink-muted md:block">
               Struktur biaya dan parameter rekening {product.name} yang ringkas dan dapat dievaluasi
               sebelum pembukaan.
@@ -57,7 +64,7 @@ export function ProductDetailTemplate({
           </div>
 
           {/* Mobile Stacked Key-Value Summary */}
-          <div className="mt-6 rounded-sm border border-taupe bg-white p-5 shadow-xs md:hidden">
+          <div className="mt-6 rounded-[24px] border border-taupe bg-cream p-5 shadow-xs md:hidden">
             <dl className="divide-y divide-taupe/70 text-xs">
               {product.highlights.map((item) => (
                 <div key={item.label} className="flex items-center justify-between gap-4 py-3">
@@ -73,7 +80,7 @@ export function ProductDetailTemplate({
           </div>
 
           {/* Desktop 5-Column Cards */}
-          <div className="mt-8 hidden grid-cols-5 divide-x divide-taupe border border-taupe bg-cream md:grid">
+          <div className="mt-8 hidden grid-cols-5 divide-x divide-taupe overflow-clip rounded-[24px] border border-taupe bg-cream md:grid">
             {product.highlights.map((item) => (
               <div key={item.label} className="p-6">
                 <p className="text-[11px] text-ink-muted">{item.label}</p>
@@ -97,16 +104,22 @@ export function ProductDetailTemplate({
             {/* Left Column: Manfaat, Karakteristik (if Giro), Ketentuan Lain */}
             <div className="space-y-8 lg:col-span-7">
               <div>
-                <h2 className="font-serif text-2xl font-semibold text-espresso md:text-3xl">
-                  Manfaat Produk
-                </h2>
+                <KineticRevealText
+                  as="h2"
+                  surface="light"
+                  segments={[
+                    { text: 'Manfaat ' },
+                    { text: 'Produk', accent: true },
+                  ]}
+                  className="font-serif text-2xl font-semibold text-espresso md:text-3xl"
+                />
                 <ul className="mt-5 divide-y divide-taupe/80 border-t border-taupe/80">
                   {product.benefits.map((benefit) => (
                     <li
                       key={benefit}
                       className="flex items-start gap-3 py-4 text-sm leading-relaxed text-espresso/90"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
                       <span>{benefit}</span>
                     </li>
                   ))}
@@ -116,7 +129,7 @@ export function ProductDetailTemplate({
               {product.characteristics && (
                 <div>
                   <h3 className="font-serif text-xl font-semibold text-espresso">Karakteristik</h3>
-                  <ul className="mt-4 divide-y divide-taupe/80 rounded-sm border border-taupe bg-white px-5">
+                  <ul className="mt-4 divide-y divide-taupe/80 rounded-[24px] border border-taupe bg-cream px-6">
                     {product.characteristics.map((char) => (
                       <li key={char} className="flex items-start gap-3 py-3.5 text-sm text-espresso">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
@@ -141,7 +154,7 @@ export function ProductDetailTemplate({
 
             {/* Right Column: Target Nasabah & Persyaratan Card */}
             <aside className="lg:col-span-5">
-              <div className="rounded-sm border border-taupe bg-sand/70 p-7 sm:p-8">
+              <div className="rounded-[24px] border border-taupe bg-sand/70 p-7 sm:p-8">
                 <h2 className="font-serif text-2xl font-semibold text-espresso">
                   Target Nasabah &amp; Persyaratan
                 </h2>
@@ -168,7 +181,7 @@ export function ProductDetailTemplate({
                 <div className="mt-7 border-t border-taupe pt-5">
                   <Link
                     to="/produk"
-                    className="text-xs font-semibold text-bronze underline-offset-4 hover:text-espresso hover:underline"
+                    className="inline-flex items-center text-xs font-semibold text-bronze underline-offset-4 hover:text-espresso hover:underline"
                   >
                     ← Bandingkan dengan produk simpanan lain
                   </Link>

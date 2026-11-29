@@ -1,10 +1,15 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { KineticRevealText, type TextSegment } from '../motion/KineticRevealText'
+import { WarmAtmosphereBg } from '../motion/WarmAtmosphereBg'
+import { OptimizedImage } from './OptimizedImage'
 
 interface FramedHeroCardProps {
-  backgroundImage: string
+  backgroundImage?: string
+  imageName?: 'hero-exterior' | 'hero-teller'
   eyebrow: string
   title: string
+  titleSegments?: TextSegment[]
   subtitle?: string
   description: string
   breadcrumb?: { label: string; to?: string }[]
@@ -12,122 +17,115 @@ interface FramedHeroCardProps {
   rightNote?: string
 }
 
+function splitTitleSegments(title: string): TextSegment[] {
+  const trimmed = title.trim()
+  const lastSpace = trimmed.lastIndexOf(' ')
+  if (lastSpace === -1) {
+    return [{ text: trimmed, accent: true }]
+  }
+  return [
+    { text: trimmed.slice(0, lastSpace + 1) },
+    { text: trimmed.slice(lastSpace + 1), accent: true },
+  ]
+}
+
 /**
- * Dual-breakpoint Hero:
- * - Desktop (md+): Full-bleed dark editorial photo banner with warm espresso overlay.
- * - Mobile (<md): Ivory framed card with antique-gold hairline border & diamond corners.
+ * Editorial dark rounded-shell hero (`97%` width, `24px` radius on md+) with WebP OptimizedImage
+ * backdrop, shader-backed eyebrow pill, kinetic serif display reveal, and warm espresso overlays.
  */
 export function FramedHeroCard({
   backgroundImage,
+  imageName,
   eyebrow,
   title,
+  titleSegments,
   subtitle,
   description,
   breadcrumb,
   actions,
   rightNote,
 }: FramedHeroCardProps) {
+  const resolvedImageName =
+    imageName ?? (backgroundImage?.includes('teller') ? 'hero-teller' : 'hero-exterior')
+  const segments = titleSegments ?? splitTitleSegments(title)
+
   return (
-    <section className="relative">
-      {/* Desktop Full-Bleed Dark Photo Hero */}
-      <div className="relative hidden min-h-[420px] items-end overflow-hidden bg-espresso pt-28 pb-16 text-ivory md:flex lg:min-h-[470px]">
-        <img
-          src={backgroundImage}
+    <section className="section-shell-dark relative min-h-[420px] overflow-clip pt-28 pb-16 md:pt-32 lg:min-h-[470px]">
+      <div className="pointer-events-none absolute inset-0">
+        <OptimizedImage
+          name={resolvedImageName}
           alt={title}
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-50"
+          width={1376}
+          height={768}
+          priority
+          sizes="(max-width: 767px) 100vw, 97vw"
+          className="h-full w-full object-cover object-center opacity-45"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1E1410]/95 via-[#1E1410]/80 to-[#1E1410]/55" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1E1410]/85 via-transparent to-[#1E1410]/60" />
-
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-6 lg:px-8">
-          {breadcrumb && breadcrumb.length > 0 && (
-            <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs">
-              {breadcrumb.map((item, idx) => (
-                <span key={item.label} className="inline-flex items-center gap-2">
-                  {idx > 0 && <span className="text-ink-dark-muted">/</span>}
-                  {item.to ? (
-                    <Link to={item.to} className="text-gold transition-colors hover:text-champagne">
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <span className="text-ink-dark-muted">{item.label}</span>
-                  )}
-                </span>
-              ))}
-            </nav>
-          )}
-
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
-                {eyebrow}
-              </p>
-              <h1 className="mt-2 font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-ivory lg:text-5xl">
-                {title}
-              </h1>
-              {subtitle && (
-                <p className="mt-2 font-serif text-xl text-champagne lg:text-2xl">{subtitle}</p>
-              )}
-              <div className="my-5 h-px w-12 bg-gold/60" />
-              <p className="max-w-xl text-sm leading-relaxed text-ink-dark-muted lg:text-[15px]">
-                {description}
-              </p>
-              {actions && <div className="mt-7 flex flex-wrap items-center gap-3">{actions}</div>}
-            </div>
-
-            {rightNote && (
-              <div className="shrink-0 text-right">
-                <p className="text-xs text-ink-dark-muted">{rightNote}</p>
-              </div>
-            )}
-          </div>
-        </div>
       </div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1E1410]/95 via-[#1E1410]/82 to-[#1E1410]/55" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E1410]/90 via-transparent to-[#1E1410]/65" />
 
-      {/* Mobile Framed Card Hero */}
-      <div className="bg-ivory px-4 pb-8 pt-6 md:hidden">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 md:px-6 lg:px-8">
         {breadcrumb && breadcrumb.length > 0 && (
-          <div className="mb-4">
-            <Link
-              to={breadcrumb[0].to ?? '/produk'}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-bronze hover:text-espresso"
-            >
-              <span>←</span>
-              <span>Kembali ke Katalog</span>
-            </Link>
-          </div>
+          <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs">
+            {breadcrumb.map((item, idx) => (
+              <span key={item.label} className="inline-flex items-center gap-2">
+                {idx > 0 && <span className="text-ink-dark-muted">/</span>}
+                {item.to ? (
+                  <Link
+                    to={item.to}
+                    className="text-champagne/90 transition-colors hover:text-champagne"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <span className="text-ink-dark-muted">{item.label}</span>
+                )}
+              </span>
+            ))}
+          </nav>
         )}
 
-        <div className="relative border border-gold/65 bg-ivory px-5 py-8 text-center">
-          {/* Four corner diamonds */}
-          <span className="ornament-diamond absolute -left-[3.5px] -top-[3.5px]" />
-          <span className="ornament-diamond absolute -right-[3.5px] -top-[3.5px]" />
-          <span className="ornament-diamond absolute -bottom-[3.5px] -left-[3.5px]" />
-          <span className="ornament-diamond absolute -bottom-[3.5px] -right-[3.5px]" />
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <div className="relative inline-flex items-center gap-2 overflow-clip rounded-full border border-gold/35 bg-cocoa/85 px-4 py-1.5">
+              <WarmAtmosphereBg variant="pill" />
+              <span className="ornament-diamond relative z-10" />
+              <span className="relative z-10 text-[11px] font-semibold uppercase tracking-[0.16em] text-champagne">
+                {eyebrow}
+              </span>
+            </div>
 
-          <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-6 bg-gold/60" />
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
-              {eyebrow}
+            <KineticRevealText
+              as="h1"
+              surface="dark"
+              immediate
+              segments={segments}
+              className="mt-4 font-serif text-3xl font-semibold leading-[1.12] tracking-tight text-ivory sm:text-4xl lg:text-5xl"
+            />
+
+            {subtitle && (
+              <p className="mt-2.5 font-serif text-lg text-champagne sm:text-xl lg:text-2xl">
+                {subtitle}
+              </p>
+            )}
+
+            <div className="my-5 h-px w-12 bg-gold/60" />
+
+            <p className="max-w-xl text-sm leading-relaxed text-ink-dark-muted lg:text-[15px]">
+              {description}
             </p>
-            <span className="h-px w-6 bg-gold/60" />
+
+            {actions && <div className="mt-7 flex flex-wrap items-center gap-3">{actions}</div>}
           </div>
 
-          <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight text-espresso">
-            {title}
-          </h1>
-
-          {subtitle && (
-            <p className="mt-1.5 font-serif text-base font-medium text-espresso/90">{subtitle}</p>
+          {rightNote && (
+            <div className="shrink-0 self-start lg:self-end lg:text-right">
+              <p className="inline-flex items-center rounded-full border border-gold/25 bg-espresso/60 px-4 py-2 text-xs text-ink-dark-muted backdrop-blur-md">
+                {rightNote}
+              </p>
+            </div>
           )}
-
-          <div className="my-4 flex items-center justify-center">
-            <span className="ornament-diamond" />
-          </div>
-
-          <p className="mx-auto max-w-xs text-sm leading-relaxed text-ink-muted">{description}</p>
-
-          {actions && <div className="mt-6 flex flex-col gap-2.5">{actions}</div>}
         </div>
       </div>
     </section>

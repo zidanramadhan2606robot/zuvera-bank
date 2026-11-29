@@ -43,7 +43,7 @@ export function ZuveraLogo({ variant = 'dark', size = 'md' }: ZuveraLogoProps) {
         </span>
         <span className="mt-1.5 flex w-full items-center gap-1.5">
           <span className="h-px flex-1 bg-gold/60" />
-          <span className={`text-[8px] font-medium tracking-[0.28em] ${subColor}`}>BANK</span>
+          <span className={`text-[11px] font-medium tracking-[0.22em] ${subColor}`}>BANK</span>
           <span className="h-px flex-1 bg-gold/60" />
         </span>
       </span>

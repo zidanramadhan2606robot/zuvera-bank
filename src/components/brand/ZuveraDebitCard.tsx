@@ -42,7 +42,7 @@ export function ZuveraDebitCard() {
         </p>
 
         {/* Footer Row */}
-        <div className="mt-4 flex items-end justify-between text-[11px]">
+        <div className="mt-4 flex items-end justify-between text-xs">
           <span className="text-ink-dark-muted">Nasabah ZUVÉRA Digital</span>
           <span className="font-medium text-champagne">Digital Debit</span>
         </div>

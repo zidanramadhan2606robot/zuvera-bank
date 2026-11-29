@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react'
 import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/layout/Footer'
@@ -30,27 +31,29 @@ function ScrollToTop() {
 
 export function App() {
   return (
-    <BrowserRouter>
-      <SimulationProvider>
-        <ScrollToTop />
-        <div className="flex min-h-screen flex-col bg-ivory text-espresso">
-          <Navbar />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<BerandaPage />} />
-              <Route path="/profil" element={<ProfilPage />} />
-              <Route path="/produk" element={<KatalogProdukPage />} />
-              <Route path="/produk/tabungan" element={<SavingsDetailPage />} />
-              <Route path="/produk/giro" element={<GiroDetailPage />} />
-              <Route path="/produk/deposito" element={<DepositDetailPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </main>
-          <Footer />
-          <BukaRekeningModal />
-        </div>
-      </SimulationProvider>
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <SimulationProvider>
+          <ScrollToTop />
+          <div className="flex min-h-screen flex-col gap-2.5 overflow-x-clip bg-ivory pb-0 pt-2.5 text-espresso">
+            <Navbar />
+            <main className="flex-1">
+              <Routes>
+                <Route path="/" element={<BerandaPage />} />
+                <Route path="/profil" element={<ProfilPage />} />
+                <Route path="/produk" element={<KatalogProdukPage />} />
+                <Route path="/produk/tabungan" element={<SavingsDetailPage />} />
+                <Route path="/produk/giro" element={<GiroDetailPage />} />
+                <Route path="/produk/deposito" element={<DepositDetailPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </main>
+            <Footer />
+            <BukaRekeningModal />
+          </div>
+        </SimulationProvider>
+      </BrowserRouter>
+    </MotionConfig>
   )
 }
 

@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { KineticRevealText } from '../components/motion/KineticRevealText'
+import { WarmAtmosphereBg } from '../components/motion/WarmAtmosphereBg'
 import { SavingsVariantsSection } from '../components/products/SavingsVariantsSection'
 import { FramedHeroCard } from '../components/ui/FramedHeroCard'
 import { useSimulation } from '../context/SimulationContext'
@@ -8,7 +10,8 @@ export function KatalogProdukPage() {
   const { openModal } = useSimulation()
 
   return (
-    <div>
+    <div className="flex flex-col gap-2.5">
+      {/* 1. Rounded Dark Hero */}
       <FramedHeroCard
         backgroundImage="/images/hero-teller.jpg"
         eyebrow="PRODUK SIMPANAN"
@@ -19,49 +22,57 @@ export function KatalogProdukPage() {
           <button
             type="button"
             onClick={() => openModal('savings')}
-            className="hidden cursor-pointer rounded-xs bg-ivory px-6 py-3 text-xs font-semibold text-espresso transition-colors hover:bg-sand md:inline-block"
+            className="btn-gold-glow inline-flex cursor-pointer items-center justify-center rounded-[14px] px-6 py-3 text-xs font-semibold tracking-wide"
           >
             Simulasi Buka Rekening
           </button>
         }
       />
 
-      {/* Perbandingan Langsung */}
-      <section className="bg-sand/85 py-14 md:bg-ivory md:py-20">
+      {/* 2. Light Perbandingan Langsung */}
+      <section className="bg-ivory py-14 md:py-20">
         <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
-          <div className="hidden items-end justify-between gap-6 md:flex">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-6">
             <div>
-              <h2 className="font-serif text-4xl font-semibold text-espresso">
-                Perbandingan Langsung
-              </h2>
+              <KineticRevealText
+                as="h2"
+                surface="light"
+                segments={[
+                  { text: 'Perbandingan ' },
+                  { text: 'Langsung', accent: true },
+                ]}
+                className="font-serif text-3xl font-semibold text-espresso md:text-4xl"
+              />
               <p className="mt-2 max-w-xl text-sm text-ink-muted">
                 Bandingkan setoran awal, saldo minimum, biaya administrasi, dan suku bunga indikatif
                 dari ketiga rekening simpanan ZUVÉRA BANK.
               </p>
             </div>
-            <span className="rounded-xs border border-taupe bg-tint px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-bronze">
+            <span className="self-start rounded-full border border-taupe bg-tint px-4 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-bronze md:self-auto">
               SIMULASI AKADEMIK
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:mt-10 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 md:mt-10 lg:grid-cols-3">
             {PRODUCT_LIST.map((prod) => {
               const featured = Boolean(prod.featured)
               return (
                 <article
                   key={prod.id}
-                  className={`flex flex-col justify-between rounded-sm p-6 sm:p-7 ${
+                  className={`relative flex flex-col justify-between overflow-clip rounded-[24px] p-6 sm:p-7 ${
                     featured
-                      ? 'border border-taupe bg-cream md:border-none md:bg-umber md:text-ivory md:shadow-xl'
-                      : 'border border-taupe bg-cream md:bg-white'
+                      ? 'border border-gold/50 bg-espresso text-ivory shadow-xl'
+                      : 'border border-taupe bg-cream text-espresso'
                   }`}
                 >
-                  <div>
+                  {featured && <WarmAtmosphereBg variant="pill" />}
+
+                  <div className="relative z-10">
                     <span
-                      className={`inline-block rounded-xs px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${
+                      className={`inline-block rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider ${
                         featured
-                          ? 'border border-taupe bg-tint text-bronze md:border-none md:bg-transparent md:p-0 md:text-champagne'
-                          : 'border border-taupe bg-tint text-bronze md:border-none md:bg-transparent md:p-0'
+                          ? 'border border-gold/40 bg-umber/80 text-champagne'
+                          : 'border border-taupe bg-tint text-bronze'
                       }`}
                     >
                       <span className="md:hidden">{prod.shortCategory}</span>
@@ -69,8 +80,8 @@ export function KatalogProdukPage() {
                     </span>
 
                     <h3
-                      className={`mt-2.5 font-serif text-2xl font-semibold ${
-                        featured ? 'text-espresso md:text-ivory' : 'text-espresso'
+                      className={`mt-3 font-serif text-2xl font-semibold ${
+                        featured ? 'text-ivory' : 'text-espresso'
                       }`}
                     >
                       {prod.name}
@@ -78,7 +89,7 @@ export function KatalogProdukPage() {
 
                     <p
                       className={`mt-2 text-xs leading-relaxed ${
-                        featured ? 'text-ink-muted md:text-ink-dark-muted' : 'text-ink-muted'
+                        featured ? 'text-ink-dark-muted' : 'text-ink-muted'
                       }`}
                     >
                       {prod.tagline}
@@ -87,7 +98,7 @@ export function KatalogProdukPage() {
                     {prod.id === 'savings' && (
                       <a
                         href="#varian-tabungan"
-                        className="mt-3 hidden border-b border-gold/70 pb-0.5 text-[11px] font-medium text-champagne hover:text-ivory md:inline-block"
+                        className="mt-3 inline-block border-b border-gold/70 pb-0.5 text-[11px] font-medium text-champagne hover:text-ivory"
                       >
                         4 varian tabungan ↓
                       </a>
@@ -96,17 +107,17 @@ export function KatalogProdukPage() {
                     <dl
                       className={`mt-6 divide-y border-t text-xs ${
                         featured
-                          ? 'divide-taupe/70 border-taupe/70 md:divide-dark-border md:border-dark-border'
+                          ? 'divide-dark-border border-dark-border'
                           : 'divide-taupe/70 border-taupe/70'
                       }`}
                     >
                       <div className="flex items-center justify-between py-3">
-                        <dt className={featured ? 'text-ink-muted md:text-ink-dark-muted' : 'text-ink-muted'}>
+                        <dt className={featured ? 'text-ink-dark-muted' : 'text-ink-muted'}>
                           {prod.id === 'deposito' ? 'Min. penempatan' : 'Setoran awal'}
                         </dt>
                         <dd
                           className={`font-semibold tabular-lining ${
-                            featured ? 'text-espresso md:text-ivory' : 'text-espresso'
+                            featured ? 'text-ivory' : 'text-espresso'
                           }`}
                         >
                           {prod.minDepositLabel}
@@ -122,12 +133,12 @@ export function KatalogProdukPage() {
                         </div>
                       ) : (
                         <div className="flex items-center justify-between py-3">
-                          <dt className={featured ? 'text-ink-muted md:text-ink-dark-muted' : 'text-ink-muted'}>
+                          <dt className={featured ? 'text-ink-dark-muted' : 'text-ink-muted'}>
                             Saldo minimum
                           </dt>
                           <dd
                             className={`font-semibold tabular-lining ${
-                              featured ? 'text-espresso md:text-ivory' : 'text-espresso'
+                              featured ? 'text-ivory' : 'text-espresso'
                             }`}
                           >
                             {prod.minBalanceLabel}
@@ -136,12 +147,12 @@ export function KatalogProdukPage() {
                       )}
 
                       <div className="flex items-start justify-between gap-4 py-3">
-                        <dt className={featured ? 'text-ink-muted md:text-ink-dark-muted' : 'text-ink-muted'}>
+                        <dt className={featured ? 'text-ink-dark-muted' : 'text-ink-muted'}>
                           Biaya administrasi
                         </dt>
                         <dd
                           className={`text-right font-semibold tabular-lining ${
-                            featured ? 'text-espresso md:text-ivory' : 'text-espresso'
+                            featured ? 'text-ivory' : 'text-espresso'
                           }`}
                         >
                           {prod.adminFeeNote ?? prod.adminFeeLabel}
@@ -149,12 +160,12 @@ export function KatalogProdukPage() {
                       </div>
 
                       <div className="flex items-center justify-between py-3">
-                        <dt className={featured ? 'text-ink-muted md:text-ink-dark-muted' : 'text-ink-muted'}>
+                        <dt className={featured ? 'text-ink-dark-muted' : 'text-ink-muted'}>
                           Suku bunga
                         </dt>
                         <dd
                           className={`font-semibold tabular-lining ${
-                            featured ? 'text-espresso md:text-ivory' : 'text-espresso'
+                            featured ? 'text-champagne' : 'text-espresso'
                           }`}
                         >
                           {prod.interestLabel}
@@ -164,19 +175,19 @@ export function KatalogProdukPage() {
 
                     <div
                       className={`mt-4 border-t pt-4 ${
-                        featured ? 'border-taupe/70 md:border-dark-border' : 'border-taupe/70'
+                        featured ? 'border-dark-border' : 'border-taupe/70'
                       }`}
                     >
                       <p
                         className={`text-[10px] font-semibold uppercase tracking-wider ${
-                          featured ? 'text-bronze md:text-champagne' : 'text-bronze'
+                          featured ? 'text-champagne' : 'text-bronze'
                         }`}
                       >
                         {prod.id === 'deposito' ? 'TARGET NASABAH' : 'Cocok untuk'}
                       </p>
                       <p
                         className={`mt-1 text-xs leading-relaxed ${
-                          featured ? 'text-ink-muted md:text-ink-dark-muted' : 'text-ink-muted'
+                          featured ? 'text-ink-dark-muted' : 'text-ink-muted'
                         }`}
                       >
                         {prod.targetShort}
@@ -186,9 +197,9 @@ export function KatalogProdukPage() {
 
                   <Link
                     to={prod.path}
-                    className={`mt-6 block w-full rounded-xs py-3 text-center text-[11px] font-semibold uppercase tracking-widest transition-colors ${
+                    className={`relative z-10 mt-6 block w-full rounded-[14px] py-3 text-center text-[11px] font-semibold uppercase tracking-widest transition-colors ${
                       featured
-                        ? 'bg-umber text-ivory hover:bg-espresso md:bg-ivory md:text-espresso md:hover:bg-champagne'
+                        ? 'btn-gold-glow'
                         : 'bg-umber text-ivory hover:bg-espresso'
                     }`}
                   >
@@ -212,18 +223,24 @@ export function KatalogProdukPage() {
         </div>
       </section>
 
-      {/* Satu Rumpun, Beberapa Pilihan */}
+      {/* 3. Dark SavingsVariantsSection */}
       <div id="varian-tabungan">
         <SavingsVariantsSection />
       </div>
 
-      {/* Panduan Memilih Simpanan */}
+      {/* 4. Light Panduan Memilih Simpanan */}
       <section className="bg-ivory py-16 md:py-20">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 md:grid-cols-12 md:px-6 lg:px-8">
           <div className="md:col-span-5">
-            <h2 className="font-serif text-3xl font-semibold text-espresso md:text-4xl">
-              Panduan Memilih Simpanan
-            </h2>
+            <KineticRevealText
+              as="h2"
+              surface="light"
+              segments={[
+                { text: 'Panduan Memilih ' },
+                { text: 'Simpanan', accent: true },
+              ]}
+              className="font-serif text-3xl font-semibold text-espresso md:text-4xl"
+            />
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               Tiga pendekatan sederhana untuk menyesuaikan produk simpanan dengan pola likuiditas
               dan target keuangan Anda.
@@ -231,13 +248,13 @@ export function KatalogProdukPage() {
             <button
               type="button"
               onClick={() => openModal('savings')}
-              className="mt-6 cursor-pointer rounded-xs bg-umber px-6 py-3 text-xs font-semibold text-ivory transition-colors hover:bg-espresso"
+              className="mt-6 cursor-pointer rounded-[14px] bg-umber px-6 py-3 text-xs font-semibold text-ivory transition-colors hover:bg-espresso"
             >
               Buka Simulasi Rekening
             </button>
           </div>
 
-          <div className="divide-y divide-taupe border-t border-taupe md:col-span-7">
+          <div className="divide-y divide-taupe rounded-[24px] border border-taupe bg-cream px-6 py-2 md:col-span-7">
             <div className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
               <h3 className="font-serif text-base font-semibold text-espresso sm:col-span-5">
                 Kebutuhan Harian &amp; Fleksibel

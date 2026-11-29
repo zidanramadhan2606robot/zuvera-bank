@@ -9,13 +9,26 @@ import {
   parseIDRInput,
   type DepositTenor,
 } from '../../utils/finance'
+import { KineticRevealText, type TextSegment } from '../motion/KineticRevealText'
 
 interface AccountSimulationSectionProps {
   product: ProductSpec
 }
 
+function splitHeadingSegments(title: string): TextSegment[] {
+  const trimmed = title.trim()
+  const lastSpace = trimmed.lastIndexOf(' ')
+  if (lastSpace === -1) {
+    return [{ text: trimmed, accent: true }]
+  }
+  return [
+    { text: trimmed.slice(0, lastSpace + 1) },
+    { text: trimmed.slice(lastSpace + 1), accent: true },
+  ]
+}
+
 /**
- * Reusable split panel for Product Detail pages:
+ * Reusable split panel for Product Detail pages inside the 97%-width rounded dark shell:
  * - Left: Validated Account Opening / Time Deposit Simulation Form
  * - Right: Dark "Informasi Saldo (Contoh)" / "Bilyet Deposito (Contoh)" with eye toggle & live receipt
  */
@@ -83,15 +96,18 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
   }
 
   return (
-    <section id="simulasi" className="bg-espresso py-16 text-ivory md:py-20">
+    <section id="simulasi" className="section-shell-dark py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Form Card */}
-          <div className="rounded-sm bg-white p-6 text-espresso shadow-lg sm:p-8 lg:col-span-7">
-            <h2 className="font-serif text-2xl font-semibold text-espresso sm:text-3xl">
-              {product.formTitle}
-            </h2>
-            <p className="mt-2 rounded-xs bg-tint px-3 py-2 text-xs italic text-ink-muted lg:hidden">
+          <div className="rounded-[24px] border border-taupe bg-cream p-6 text-espresso shadow-lg sm:p-8 lg:col-span-7">
+            <KineticRevealText
+              as="h2"
+              surface="light"
+              segments={splitHeadingSegments(product.formTitle)}
+              className="font-serif text-2xl font-semibold text-espresso sm:text-3xl"
+            />
+            <p className="mt-2 rounded-[14px] bg-tint px-3.5 py-2 text-xs italic text-ink-muted lg:hidden">
               Contoh tampilan akademik, bukan pembukaan rekening sungguhan.
             </p>
 
@@ -106,7 +122,7 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder={product.namePlaceholder}
-                    className="mt-1.5 w-full rounded-xs border border-taupe bg-tint px-3.5 py-2.5 text-sm text-espresso placeholder:text-ink-muted/60 focus:border-gold focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-[14px] border border-taupe bg-tint px-3.5 py-2.5 text-sm text-espresso placeholder:text-ink-muted/60 focus:border-gold focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -119,7 +135,7 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={product.emailPlaceholder}
-                    className="mt-1.5 w-full rounded-xs border border-taupe bg-tint px-3.5 py-2.5 text-sm text-espresso placeholder:text-ink-muted/60 focus:border-gold focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-[14px] border border-taupe bg-tint px-3.5 py-2.5 text-sm text-espresso placeholder:text-ink-muted/60 focus:border-gold focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -133,7 +149,7 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder={product.phonePlaceholder}
-                      className="mt-1.5 w-full rounded-xs border border-taupe bg-tint px-3.5 py-2.5 text-sm text-espresso placeholder:text-ink-muted/60 focus:border-gold focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-[14px] border border-taupe bg-tint px-3.5 py-2.5 text-sm text-espresso placeholder:text-ink-muted/60 focus:border-gold focus:bg-white focus:outline-none"
                     />
                   </div>
                 ) : (
@@ -144,7 +160,7 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
                     <select
                       value={tenor}
                       onChange={(e) => setTenor(Number(e.target.value) as DepositTenor)}
-                      className="mt-1.5 w-full rounded-xs border border-taupe bg-tint px-3.5 py-2.5 text-sm text-espresso focus:border-gold focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-[14px] border border-taupe bg-tint px-3.5 py-2.5 text-sm text-espresso focus:border-gold focus:bg-white focus:outline-none"
                     >
                       {DEPOSIT_TIER_CARDS.map((tier) => (
                         <option key={tier.tenor} value={tier.tenor}>
@@ -168,19 +184,19 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
                       setDepositRaw(val ? formatIDR(val) : '')
                     }}
                     placeholder={formatIDR(product.minDeposit)}
-                    className="mt-1.5 w-full rounded-xs border border-taupe bg-tint px-3.5 py-2.5 text-sm text-espresso tabular-lining focus:border-gold focus:bg-white focus:outline-none"
+                    className="mt-1.5 w-full rounded-[14px] border border-taupe bg-tint px-3.5 py-2.5 text-sm text-espresso tabular-lining focus:border-gold focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
 
               {error && (
-                <p className="rounded-xs border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-800">
+                <p className="rounded-[14px] border border-red-300 bg-red-50 px-3.5 py-2.5 text-xs text-red-800">
                   {error}
                 </p>
               )}
 
               {submittedRef && !error && (
-                <div className="flex items-start gap-2.5 rounded-xs border border-gold/60 bg-ivory px-3.5 py-3 text-xs text-espresso">
+                <div className="flex items-start gap-2.5 rounded-[14px] border border-gold/60 bg-ivory px-3.5 py-3 text-xs text-espresso">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-bronze" />
                   <div>
                     <p className="font-semibold">
@@ -197,7 +213,7 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
 
               <button
                 type="submit"
-                className="mt-2 w-full cursor-pointer rounded-xs bg-umber py-3 text-xs font-semibold tracking-wide text-ivory transition-colors hover:bg-espresso"
+                className="mt-2 w-full cursor-pointer rounded-[14px] bg-umber py-3 text-xs font-semibold tracking-wide text-ivory transition-colors hover:bg-espresso"
               >
                 {product.formSubmitLabel}
               </button>
@@ -205,7 +221,7 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
           </div>
 
           {/* Right Dark Preview Card */}
-          <div className="flex flex-col justify-between rounded-sm border border-dark-border bg-cocoa p-6 sm:p-8 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-[24px] border border-dark-border bg-cocoa p-6 sm:p-8 lg:col-span-5">
             <div>
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="text-ink-dark-muted">
@@ -249,7 +265,7 @@ export function AccountSimulationSection({ product }: AccountSimulationSectionPr
                   type="button"
                   onClick={() => setBalanceHidden((prev) => !prev)}
                   aria-label={balanceHidden ? 'Tampilkan saldo' : 'Sembunyikan saldo'}
-                  className="cursor-pointer rounded-xs border border-dark-border p-2.5 text-ink-dark-muted transition-colors hover:border-gold hover:text-gold"
+                  className="cursor-pointer rounded-[14px] border border-dark-border p-2.5 text-ink-dark-muted transition-colors hover:border-gold hover:text-gold"
                 >
                   {balanceHidden ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>

@@ -1,4 +1,5 @@
 import { Menu, X } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useSimulation } from '../../context/SimulationContext'
@@ -14,17 +15,20 @@ export function Navbar() {
   const { pathname } = useLocation()
   const { openModal } = useSimulation()
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     setDrawerOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (!drawerOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [drawerOpen])
 
   const isActive = (path: string) => {
     if (path === '/') return pathname === '/'
@@ -33,20 +37,25 @@ export function Navbar() {
 
   return (
     <>
-      {/* Desktop Sticky / Over-Hero Navbar */}
-      <header
-        className={`fixed inset-x-0 top-0 z-40 hidden transition-colors duration-200 md:block ${
-          scrolled
-            ? 'border-b border-dark-border/80 bg-[#1E1410]/95 backdrop-blur-md'
-            : 'bg-gradient-to-b from-[#1E1410]/85 to-transparent'
-        }`}
-      >
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6 lg:px-8">
-          <Link to="/" aria-label="Beranda ZUVÉRA BANK">
-            <ZuveraLogo variant="dark" />
+      {/* Fixed Floating Glassmorphic Pill Navbar (Lr -> Ir Entrance) */}
+      <header className="pointer-events-none fixed inset-x-0 top-2.5 z-40">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0.001, y: -150 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'tween', duration: 1, ease: [0, -0.02, 0, 0.98] }}
+          className="pointer-events-auto mx-auto flex h-16 w-[95%] items-center justify-between rounded-[12px] border border-gold/25 bg-espresso/80 px-3.5 text-ivory shadow-[0_14px_34px_-12px_rgba(30,20,16,0.55)] backdrop-blur-xl md:h-[72px] md:w-[97%] md:rounded-[24px] md:px-6 lg:px-8"
+        >
+          <Link to="/" aria-label="Beranda ZUVÉRA BANK" className="shrink-0">
+            <span className="md:hidden">
+              <ZuveraLogo variant="dark" size="sm" />
+            </span>
+            <span className="hidden md:inline-flex">
+              <ZuveraLogo variant="dark" size="md" />
+            </span>
           </Link>
 
-          <nav aria-label="Navigasi Utama" className="flex items-center gap-8">
+          {/* Desktop Navigation Links */}
+          <nav aria-label="Navigasi Utama" className="hidden items-center gap-7 md:flex lg:gap-9">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.path)
               return (
@@ -54,105 +63,138 @@ export function Navbar() {
                   key={item.path}
                   to={item.path}
                   className={`relative py-2 text-sm font-medium transition-colors ${
-                    active ? 'text-ivory' : 'text-ink-dark-muted hover:text-ivory'
+                    active ? 'text-champagne' : 'text-ink-dark-muted hover:text-champagne'
                   }`}
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-gold" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-champagne"
+                    />
                   )}
                 </Link>
               )
             })}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => openModal('savings')}
-            className="cursor-pointer rounded-sm bg-ivory px-5 py-2.5 text-xs font-semibold tracking-wide text-espresso transition-colors hover:bg-sand"
-          >
-            Buka Rekening
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile Sticky Ivory Header */}
-      <header className="sticky top-0 z-40 border-b border-taupe/80 bg-ivory/95 backdrop-blur-md md:hidden">
-        <div className="flex h-16 items-center justify-between px-4">
-          <Link to="/" aria-label="Beranda ZUVÉRA BANK">
-            <ZuveraLogo variant="light" size="sm" />
-          </Link>
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            aria-label="Buka menu navigasi"
-            className="cursor-pointer rounded p-2 text-espresso transition-colors hover:bg-sand/50"
-          >
-            <Menu className="h-6 w-6" strokeWidth={1.6} />
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile Full-Screen Cream Navigation Drawer */}
-      {drawerOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu Navigasi Mobile"
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-ivory px-5 py-4 md:hidden"
-        >
-          <div className="flex items-center justify-between border-b border-taupe pb-4">
-            <Link to="/" onClick={() => setDrawerOpen(false)}>
-              <ZuveraLogo variant="light" size="sm" />
-            </Link>
-            <button
+          {/* Desktop CTA */}
+          <div className="hidden md:flex md:items-center">
+            <motion.button
               type="button"
-              onClick={() => setDrawerOpen(false)}
-              aria-label="Tutup menu navigasi"
-              className="cursor-pointer rounded p-2 text-espresso hover:bg-sand/50"
+              onClick={() => openModal('savings')}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
+              className="btn-gold-glow cursor-pointer rounded-[14px] px-5 py-2.5 text-xs font-semibold tracking-wide text-espresso"
             >
-              <X className="h-6 w-6" strokeWidth={1.6} />
-            </button>
+              Buka Rekening
+            </motion.button>
           </div>
 
-          <nav className="mx-auto flex w-full max-w-xs flex-col items-center">
-            {NAV_ITEMS.map((item, idx) => {
-              const active = isActive(item.path)
-              return (
-                <div key={item.path} className="w-full text-center">
-                  {idx > 0 && <div className="mx-auto h-px w-48 bg-taupe/80" />}
-                  <Link
-                    to={item.path}
-                    onClick={() => setDrawerOpen(false)}
-                    className={`inline-flex items-center justify-center gap-2.5 py-5 font-serif text-2xl transition-colors ${
-                      active ? 'font-semibold text-espresso' : 'text-espresso/85 hover:text-espresso'
-                    }`}
-                  >
-                    {active && <span className="ornament-diamond" />}
-                    <span>{item.label}</span>
-                  </Link>
-                </div>
-              )
-            })}
-
+          {/* Mobile Compact CTA + Hamburger */}
+          <div className="flex shrink-0 items-center gap-2 md:hidden">
+            <motion.button
+              type="button"
+              onClick={() => openModal('savings')}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+              transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
+              className="btn-gold-glow shrink-0 cursor-pointer whitespace-nowrap rounded-[10px] px-3 py-1.5 text-[11px] font-semibold tracking-wide text-espresso"
+            >
+              Buka Rekening
+            </motion.button>
             <button
               type="button"
-              onClick={() => {
-                setDrawerOpen(false)
-                openModal('savings')
-              }}
-              className="mt-6 w-full cursor-pointer rounded-sm bg-umber py-3 text-sm font-semibold text-ivory transition-colors hover:bg-espresso"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Buka menu navigasi"
+              className="cursor-pointer rounded-[10px] border border-gold/25 bg-cocoa/70 p-2 text-ivory transition-colors hover:border-champagne/50 hover:text-champagne"
             >
-              Buka Rekening (Simulasi)
+              <Menu className="h-5 w-5" strokeWidth={1.7} />
             </button>
-          </nav>
+          </div>
+        </motion.div>
+      </header>
 
-          <p className="mx-auto max-w-xs pb-4 text-center text-xs leading-relaxed text-bronze">
-            <strong className="font-semibold">ZUVÉRA</strong> BANK adalah bank fiktif untuk
-            keperluan proyek akademik.
-          </p>
-        </div>
-      )}
+      {/* Mobile GPU Slide Drawer */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <div className="fixed inset-0 z-50 md:hidden">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={() => setDrawerOpen(false)}
+              className="fixed inset-0 bg-espresso/70 backdrop-blur-xs"
+              aria-hidden="true"
+            />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu Navigasi Mobile"
+              initial={{ opacity: 0, x: '100%' }}
+              animate={{ opacity: 1, x: '0%' }}
+              exit={{ opacity: 0, x: '100%' }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col justify-between border-l border-gold/25 bg-espresso px-5 py-5 text-ivory shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-dark-border pb-4">
+                <Link to="/" onClick={() => setDrawerOpen(false)}>
+                  <ZuveraLogo variant="dark" size="sm" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label="Tutup menu navigasi"
+                  className="cursor-pointer rounded-[10px] border border-gold/25 bg-cocoa/80 p-2 text-ivory transition-colors hover:border-champagne/50 hover:text-champagne"
+                >
+                  <X className="h-5 w-5" strokeWidth={1.7} />
+                </button>
+              </div>
+
+              <nav aria-label="Menu Mobile" className="mx-auto flex w-full max-w-xs flex-col items-center">
+                {NAV_ITEMS.map((item, idx) => {
+                  const active = isActive(item.path)
+                  return (
+                    <div key={item.path} className="w-full text-center">
+                      {idx > 0 && <div className="mx-auto h-px w-48 bg-dark-border" />}
+                      <Link
+                        to={item.path}
+                        onClick={() => setDrawerOpen(false)}
+                        className={`inline-flex items-center justify-center gap-2.5 py-5 font-serif text-2xl transition-colors ${
+                          active
+                            ? 'font-semibold text-champagne'
+                            : 'text-ivory/85 hover:text-champagne'
+                        }`}
+                      >
+                        {active && <span className="ornament-diamond" />}
+                        <span>{item.label}</span>
+                      </Link>
+                    </div>
+                  )
+                })}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerOpen(false)
+                    openModal('savings')
+                  }}
+                  className="btn-gold-glow mt-6 w-full cursor-pointer rounded-[14px] py-3.5 text-sm font-semibold text-espresso"
+                >
+                  Buka Rekening (Simulasi)
+                </button>
+              </nav>
+
+              <p className="mx-auto max-w-xs pb-2 text-center text-xs leading-relaxed text-ink-dark-muted">
+                <strong className="font-semibold text-champagne">ZUVÉRA</strong> BANK adalah bank
+                fiktif untuk keperluan proyek akademik.
+              </p>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </>
   )
 }
