@@ -28,14 +28,24 @@ const PRESETS = [
 
 interface SavingsProjectionCalculatorProps {
   embedded?: boolean
+  selectedId?: ProductId
+  onSelectProduct?: (id: ProductId) => void
 }
 
 export function SavingsProjectionCalculator({
   embedded = false,
+  selectedId: controlledSelectedId,
+  onSelectProduct,
 }: SavingsProjectionCalculatorProps) {
   const { openModal } = useSimulation()
-  const [selectedId, setSelectedId] = useState<ProductId>('deposito')
+  const [internalSelectedId, setInternalSelectedId] = useState<ProductId>('deposito')
   const [amount, setAmount] = useState<number>(25_000_000)
+
+  const selectedId = controlledSelectedId ?? internalSelectedId
+  const handleSelectProduct = (id: ProductId) => {
+    setInternalSelectedId(id)
+    onSelectProduct?.(id)
+  }
 
   const active = PLANNER_PRODUCTS.find((p) => p.id === selectedId) ?? PLANNER_PRODUCTS[2]
   const { interest, finalBalance } = calculateAnnualProjection(amount, active.rate)
@@ -50,7 +60,7 @@ export function SavingsProjectionCalculator({
             <button
               key={tab.id}
               type="button"
-              onClick={() => setSelectedId(tab.id)}
+              onClick={() => handleSelectProduct(tab.id)}
               className={`relative cursor-pointer pb-2 text-left transition-colors ${
                 isActive ? 'text-ivory' : 'text-ink-dark-muted hover:text-ivory'
               }`}

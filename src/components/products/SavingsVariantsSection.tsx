@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SAVINGS_VARIANTS } from '../../data/products'
 import { KineticRevealText } from '../motion/KineticRevealText'
@@ -85,7 +86,7 @@ export function SavingsVariantsSection({
                     <ul className="mt-5 space-y-2 text-xs text-ink-dark-muted">
                       {variant.bullets?.map((bullet) => (
                         <li key={bullet} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" strokeWidth={2} />
                           <span>{bullet}</span>
                         </li>
                       ))}

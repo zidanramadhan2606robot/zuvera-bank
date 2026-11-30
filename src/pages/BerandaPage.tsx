@@ -3,6 +3,7 @@ import {
   Building2,
   Eye,
   Gauge,
+  Landmark,
   Laptop,
   PiggyBank,
   ShieldCheck,
@@ -77,9 +78,9 @@ const HERO_ROW_ONE = [
 
 const HERO_ROW_TWO = [
   { kind: 'badge' as const, eyebrow: 'Mahasiswa', value: 'Rp0 Admin', sub: 'Bebas biaya bulanan' },
-  { kind: 'photo' as const, name: 'atrium-ceiling' as const, alt: 'Atrium ZUVÉRA BANK', label: 'Arsitektur Klasik' },
+  { kind: 'photo' as const, name: 'poster-vault' as const, alt: 'Infrastruktur presisi ZUVÉRA BANK', label: 'Arsitektur Presisi' },
   { kind: 'badge' as const, eyebrow: 'Akses Web', value: '24/7', sub: 'Digital-First Banking' },
-  { kind: 'photo' as const, name: 'hero-exterior' as const, alt: 'Kantor ZUVÉRA BANK', label: 'Kejelasan Biaya' },
+  { kind: 'photo' as const, name: 'poster-ecosystem' as const, alt: 'Koridor digital ZUVÉRA BANK', label: 'Ekosistem Terpadu' },
   { kind: 'badge' as const, eyebrow: 'Business Giro', value: '0,25%–1%', sub: 'Jasa giro usaha' },
   { kind: 'badge' as const, eyebrow: 'Tenor Fleksibel', value: '1–12 Bln', sub: 'ARO / Non-ARO' },
 ]
@@ -218,89 +219,43 @@ const POSTER_DECK: PosterDeckSpec[] = [
   },
 ]
 
+const POSTER_PHOTO_META: Record<
+  ExpandableDeckId,
+  { name: 'poster-savings' | 'hero-teller' | 'poster-vault' | 'poster-ecosystem'; alt: string }
+> = {
+  savings: {
+    name: 'poster-savings',
+    alt: 'Perangkat perbankan digital ZUVÉRA Savings',
+  },
+  giro: {
+    name: 'hero-teller',
+    alt: 'Ruang korporat kaca modern ZUVÉRA Business Giro',
+  },
+  deposito: {
+    name: 'poster-vault',
+    alt: 'Infrastruktur presisi ZUVÉRA Time Deposit',
+  },
+  variants: {
+    name: 'poster-ecosystem',
+    alt: 'Ekosistem arsitektur modern Varian Tabungan ZUVÉRA BANK',
+  },
+}
+
 function PosterArtwork({ id }: { id: ExpandableDeckId }) {
-  if (id === 'savings') {
-    return (
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-end justify-end md:items-center md:justify-center"
-      >
-        <div className="translate-x-[22%] translate-y-[16%] rotate-[-6deg] scale-[0.72] opacity-70 transition-transform duration-500 ease-out group-hover:rotate-[-2deg] md:translate-x-0 md:translate-y-0 md:scale-105 md:opacity-100 md:group-hover:scale-110">
-          <ZuveraDebitCard />
-        </div>
-      </div>
-    )
-  }
-
-  if (id === 'giro') {
-    return (
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <OptimizedImage
-          name="hero-teller"
-          alt="Layanan ZUVÉRA Business Giro"
-          width={1376}
-          height={768}
-          priority
-          sizes="100vw"
-          className="h-full w-full object-cover object-center opacity-20 mix-blend-luminosity transition-transform duration-700 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent" />
-        <svg
-          viewBox="0 0 420 420"
-          className="absolute -right-14 -bottom-14 h-[230px] w-[230px] opacity-60 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:opacity-100 text-champagne/20 transition-transform duration-700 group-hover:rotate-6 md:right-12 md:h-[400px] md:w-[400px]"
-          fill="none"
-        >
-          <rect x="60" y="60" width="300" height="300" rx="28" stroke="currentColor" strokeWidth="1.5" />
-          <rect x="100" y="100" width="220" height="220" rx="20" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="210" cy="210" r="76" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="210" cy="210" r="24" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M210 134V186M210 234V286M134 210H186M234 210H286" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-      </div>
-    )
-  }
-
-  if (id === 'deposito') {
-    return (
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <OptimizedImage
-          name="atrium-ceiling"
-          alt="Atrium ZUVÉRA Time Deposit"
-          width={1200}
-          height={896}
-          priority
-          sizes="100vw"
-          className="h-full w-full object-cover object-center opacity-20 mix-blend-luminosity transition-transform duration-700 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent" />
-        <svg
-          viewBox="0 0 420 420"
-          className="absolute -right-14 -bottom-14 h-[230px] w-[230px] opacity-60 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:opacity-100 text-gold/25 transition-transform duration-700 group-hover:-rotate-6 md:right-12 md:h-[400px] md:w-[400px]"
-          fill="none"
-        >
-          <circle cx="210" cy="210" r="150" stroke="currentColor" strokeWidth="1.2" strokeDasharray="6 8" />
-          <circle cx="210" cy="210" r="110" stroke="currentColor" strokeWidth="1.5" />
-          <polygon points="210,70 330,280 90,280" stroke="currentColor" strokeWidth="1.5" />
-          <polygon points="210,350 330,140 90,140" stroke="currentColor" strokeWidth="1" />
-          <path d="M210 210L265 155" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      </div>
-    )
-  }
-
+  const photo = POSTER_PHOTO_META[id]
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <svg
-        viewBox="0 0 420 420"
-        className="absolute -right-14 -bottom-14 h-[230px] w-[230px] opacity-60 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:opacity-100 text-champagne/25 transition-transform duration-700 group-hover:scale-105 md:right-12 md:h-[420px] md:w-[420px]"
-        fill="none"
-      >
-        <polygon points="210,48 352,130 210,212 68,130" stroke="currentColor" strokeWidth="1.6" fill="rgba(229,193,138,0.05)" />
-        <polygon points="68,130 210,212 210,372 68,290" stroke="currentColor" strokeWidth="1.6" fill="rgba(194,161,108,0.04)" />
-        <polygon points="352,130 210,212 210,372 352,290" stroke="currentColor" strokeWidth="1.6" fill="rgba(233,221,201,0.06)" />
-        <polygon points="210,104 294,152 210,200 126,152" stroke="currentColor" strokeWidth="1.1" />
-        <path d="M210 48V212M210 212V372" stroke="currentColor" strokeWidth="1.2" strokeDasharray="4 6" />
-      </svg>
+      <OptimizedImage
+        name={photo.name}
+        alt={photo.alt}
+        width={1400}
+        height={900}
+        priority
+        sizes="(max-width: 767px) 100vw, 1024px"
+        className="h-full w-full object-cover object-center opacity-45 transition-transform duration-700 group-hover:scale-105"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/75 to-espresso/30" />
+      <div className="absolute inset-0 bg-gradient-to-r from-espresso/85 via-espresso/40 to-transparent" />
     </div>
   )
 }
@@ -308,6 +263,7 @@ function PosterArtwork({ id }: { id: ExpandableDeckId }) {
 export function BerandaPage() {
   const { openModal } = useSimulation()
   const [activeSheetId, setActiveSheetId] = useState<ExpandableDeckId | null>(null)
+  const [plannerProduct, setPlannerProduct] = useState<ProductId>('savings')
   const [activeSegmentId, setActiveSegmentId] = useState<string>(SEGMENT_RECOMMENDATIONS[0].id)
   const [hoveredCard, setHoveredCard] = useState<ExpandableDeckId | null>(null)
   const [isPressed, setIsPressed] = useState(false)
@@ -391,7 +347,7 @@ export function BerandaPage() {
             className="relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-gold/30 bg-cocoa/85 px-4 py-1.5 shadow-sm"
           >
             <PaperEdgeShader variant="checks" className="absolute inset-0" />
-            <span className="ornament-diamond relative z-10" />
+            <Landmark className="relative z-10 h-3.5 w-3.5 text-champagne" strokeWidth={1.75} />
             <span className="relative z-10 text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
               BANK KONVENSIONAL DIGITAL
             </span>
@@ -486,18 +442,50 @@ export function BerandaPage() {
                     </span>
                   </div>
                 ) : tile.kind === 'debit' ? (
-                  <div className="flex h-40 w-40 flex-col justify-between rounded-[12px] border border-gold/40 bg-gradient-to-br from-umber via-cocoa to-espresso p-4 md:h-[188px] md:w-[188px]">
-                    <div className="flex items-center justify-between">
-                      <span className="flex h-6 w-6 items-center justify-center border border-gold/70 font-display text-xs font-semibold text-gold">
+                  <div
+                    className="relative flex h-40 w-40 flex-col justify-between overflow-hidden rounded-[12px] border border-gold/40 p-4 md:h-[188px] md:w-[188px]"
+                    style={{
+                      backgroundImage:
+                        'linear-gradient(135deg, #281B14 0%, #170F0B 55%, #0D0806 100%)',
+                      boxShadow: 'inset 0 1px 0 rgba(229,193,138,0.38)',
+                    }}
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-40"
+                      style={{
+                        WebkitMaskImage: "url('/images/card-songket-foil.svg')",
+                        maskImage: "url('/images/card-songket-foil.svg')",
+                        WebkitMaskSize: '155% 100%',
+                        maskSize: '155% 100%',
+                        WebkitMaskPosition: 'right center',
+                        maskPosition: 'right center',
+                        WebkitMaskRepeat: 'no-repeat',
+                        maskRepeat: 'no-repeat',
+                        background: 'linear-gradient(135deg, #F5DFAF 0%, #C2A16C 60%, #806044 100%)',
+                      }}
+                    />
+                    <div className="relative z-10 flex items-center justify-between">
+                      <span className="flex h-6 w-6 items-center justify-center border border-gold/75 font-display text-xs font-semibold text-champagne">
                         Z
                       </span>
-                      <span className="text-xs font-medium text-champagne">Gold Debit</span>
+                      <span className="rounded-full border border-gold/35 bg-espresso/70 px-2 py-0.5 text-[11px] font-semibold tracking-[0.1em] text-champagne">
+                        SIGNATURE
+                      </span>
                     </div>
-                    <div>
-                      <p className="font-display text-sm tracking-[0.14em] text-ivory tabular-lining">
-                        4532 · 8910
+                    <img
+                      src="/images/emv-chip-gold.svg"
+                      alt=""
+                      aria-hidden="true"
+                      width={34}
+                      height={24}
+                      className="relative z-10 my-auto h-6 w-8 select-none drop-shadow-sm"
+                    />
+                    <div className="relative z-10">
+                      <p className="font-display text-xs font-medium tracking-[0.18em] text-ivory tabular-lining">
+                        •••• 2406
                       </p>
-                      <p className="mt-1 text-xs text-ink-dark-muted">ZUVÉRA Digital</p>
+                      <p className="mt-0.5 text-[11px] text-ink-dark-muted">Songket Edition</p>
                     </div>
                   </div>
                 ) : (
@@ -591,7 +579,7 @@ export function BerandaPage() {
             >
               <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
                 <div className="flex flex-col items-center justify-center border-b border-dark-border pb-8 lg:col-span-5 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
-                  <ZuveraDebitCard />
+                  <ZuveraDebitCard activeProduct={plannerProduct} />
                   <p className="mt-5 max-w-xs text-center text-xs leading-relaxed text-ink-dark-muted">
                     Bandingkan proyeksi bunga tahunan antara Tabungan, Giro Usaha, dan Deposito
                     secara langsung sebelum membuka rekening.
@@ -599,7 +587,11 @@ export function BerandaPage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <SavingsProjectionCalculator embedded />
+                  <SavingsProjectionCalculator
+                    embedded
+                    selectedId={plannerProduct}
+                    onSelectProduct={setPlannerProduct}
+                  />
                 </div>
               </div>
             </motion.div>

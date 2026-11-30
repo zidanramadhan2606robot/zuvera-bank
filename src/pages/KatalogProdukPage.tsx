@@ -1,3 +1,4 @@
+import { ArrowDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { KineticRevealText } from '../components/motion/KineticRevealText'
 import { WarmAtmosphereBg } from '../components/motion/WarmAtmosphereBg'
@@ -98,9 +99,10 @@ export function KatalogProdukPage() {
                     {prod.id === 'savings' && (
                       <a
                         href="#varian-tabungan"
-                        className="mt-3 inline-block border-b border-gold/70 pb-0.5 text-[11px] font-medium text-champagne hover:text-ivory"
+                        className="mt-3 inline-flex items-center gap-1 border-b border-gold/70 pb-0.5 text-[11px] font-medium text-champagne hover:text-ivory"
                       >
-                        4 varian tabungan ↓
+                        <span>4 varian tabungan</span>
+                        <ArrowDown className="h-3 w-3" strokeWidth={2} />
                       </a>
                     )}
 

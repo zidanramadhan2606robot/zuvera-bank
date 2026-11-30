@@ -1,4 +1,4 @@
-import { Menu, X } from 'lucide-react'
+import { ChevronRight, Menu, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -168,7 +168,7 @@ export function Navbar() {
                             : 'text-ivory/85 hover:text-champagne'
                         }`}
                       >
-                        {active && <span className="ornament-diamond" />}
+                        {active && <ChevronRight className="h-4 w-4 text-champagne" strokeWidth={2} />}
                         <span>{item.label}</span>
                       </Link>
                     </div>

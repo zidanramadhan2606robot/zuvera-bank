@@ -1,5 +1,13 @@
+export type OptimizedImageName =
+  | 'hero-exterior'
+  | 'hero-teller'
+  | 'atrium-ceiling'
+  | 'poster-savings'
+  | 'poster-vault'
+  | 'poster-ecosystem'
+
 export interface OptimizedImageProps {
-  name: 'hero-exterior' | 'hero-teller' | 'atrium-ceiling'
+  name: OptimizedImageName
   alt: string
   width: number
   height: number

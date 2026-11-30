@@ -1,12 +1,13 @@
+import { Landmark } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { KineticRevealText, type TextSegment } from '../motion/KineticRevealText'
 import { WarmAtmosphereBg } from '../motion/WarmAtmosphereBg'
-import { OptimizedImage } from './OptimizedImage'
+import { OptimizedImage, type OptimizedImageName } from './OptimizedImage'
 
 interface FramedHeroCardProps {
   backgroundImage?: string
-  imageName?: 'hero-exterior' | 'hero-teller'
+  imageName?: OptimizedImageName
   eyebrow: string
   title: string
   titleSegments?: TextSegment[]
@@ -90,7 +91,7 @@ export function FramedHeroCard({
           <div className="max-w-2xl">
             <div className="relative inline-flex items-center gap-2 overflow-clip rounded-full border border-gold/35 bg-cocoa/85 px-4 py-1.5">
               <WarmAtmosphereBg variant="pill" />
-              <span className="ornament-diamond relative z-10" />
+              <Landmark className="relative z-10 h-3.5 w-3.5 text-champagne" strokeWidth={1.75} />
               <span className="relative z-10 text-[11px] font-semibold uppercase tracking-[0.16em] text-champagne">
                 {eyebrow}
               </span>

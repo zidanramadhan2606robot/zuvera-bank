@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 64" width="88" height="64" fill="none">
+  <defs>
+    <linearGradient id="chipBase" x1="0" y1="0" x2="88" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E0B5"/>
+      <stop offset="28%" stop-color="#DFBE84"/>
+      <stop offset="58%" stop-color="#C39B5E"/>
+      <stop offset="85%" stop-color="#E8CB96"/>
+      <stop offset="100%" stop-color="#9B7542"/>
+    </linearGradient>
+    <linearGradient id="chipCenter" x1="24" y1="10" x2="64" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECD2A0"/>
+      <stop offset="50%" stop-color="#CCA56A"/>
+      <stop offset="100%" stop-color="#A67F49"/>
+    </linearGradient>
+    <linearGradient id="chipRim" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4DA" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#5C4021" stop-opacity="0.78"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="86" height="62" rx="10" fill="url(#chipBase)" stroke="url(#chipRim)" stroke-width="1.5"/>
+  <g stroke="#FFF8E7" stroke-opacity="0.24" stroke-width="0.7">
+    <line x1="4" y1="12" x2="84" y2="12"/>
+    <line x1="4" y1="24" x2="84" y2="24"/>
+    <line x1="4" y1="36" x2="84" y2="36"/>
+    <line x1="4" y1="48" x2="84" y2="48"/>
+  </g>
+  <rect x="29" y="13" width="30" height="38" rx="7" fill="url(#chipCenter)" stroke="#5A3E20" stroke-opacity="0.7" stroke-width="1.35"/>
+  <g stroke="#5A3E20" stroke-opacity="0.75" stroke-width="1.35" stroke-linecap="round">
+    <path d="M36 2V13"/>
+    <path d="M52 2V13"/>
+    <path d="M36 51V62"/>
+    <path d="M52 51V62"/>
+    <path d="M2 22H29"/>
+    <path d="M2 42H29"/>
+    <path d="M59 22H86"/>
+    <path d="M59 42H86"/>
+    <path d="M35 32H53" stroke-opacity="0.48"/>
+  </g>
+</svg>

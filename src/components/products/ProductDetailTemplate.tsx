@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check, CheckCircle2, ChevronRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { ProductSpec } from '../../data/products'
@@ -119,7 +119,7 @@ export function ProductDetailTemplate({
                       key={benefit}
                       className="flex items-start gap-3 py-4 text-sm leading-relaxed text-espresso/90"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-bronze" strokeWidth={1.75} />
                       <span>{benefit}</span>
                     </li>
                   ))}
@@ -132,7 +132,7 @@ export function ProductDetailTemplate({
                   <ul className="mt-4 divide-y divide-taupe/80 rounded-[24px] border border-taupe bg-cream px-6">
                     {product.characteristics.map((char) => (
                       <li key={char} className="flex items-start gap-3 py-3.5 text-sm text-espresso">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
+                        <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-bronze" strokeWidth={2} />
                         <span>{char}</span>
                       </li>
                     ))}

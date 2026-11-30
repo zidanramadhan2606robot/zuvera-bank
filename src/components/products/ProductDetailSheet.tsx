@@ -1,4 +1,13 @@
-import { ArrowRight, CheckCircle2, Sparkles, X } from 'lucide-react'
+import {
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  FileCheck2,
+  Info,
+  X,
+} from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
@@ -150,7 +159,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
                         : product.highlights.map((item) => `${item.label}: ${item.value}`)
                       ).map((entry) => (
                         <li key={entry} className="flex items-start gap-2.5">
-                          <span className="ornament-diamond mt-1.5" />
+                          <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-gold" strokeWidth={2} />
                           <span>{entry}</span>
                         </li>
                       ))}
@@ -169,7 +178,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
                   <ul className="mt-3 grid grid-cols-1 gap-2 border-t border-dark-border pt-3 text-xs text-ivory/90 sm:grid-cols-2">
                     {product.requirements.map((req) => (
                       <li key={req} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-champagne" />
+                        <FileCheck2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-champagne" strokeWidth={1.75} />
                         <span>{req}</span>
                       </li>
                     ))}
@@ -184,7 +193,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
                   <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-ink-dark-muted">
                     {product.otherTerms.map((term) => (
                       <li key={term} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold" />
+                        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold/85" strokeWidth={1.75} />
                         <span>{term}</span>
                       </li>
                     ))}
@@ -211,7 +220,11 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
                             : 'border border-gold/30 bg-umber/70 text-champagne'
                         }`}
                       >
-                        <Sparkles className="h-3 w-3" />
+                        {variant.available ? (
+                          <CheckCircle2 className="h-3 w-3" strokeWidth={2} />
+                        ) : (
+                          <Clock className="h-3 w-3" strokeWidth={2} />
+                        )}
                         {variant.badge}
                       </span>
                       <h3 className="mt-3 font-display text-xl font-semibold text-ivory">
@@ -238,7 +251,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
                         <ul className="mt-3 space-y-1.5 border-t border-dark-border pt-3 text-xs text-ink-dark-muted">
                           {variant.bullets.map((bullet) => (
                             <li key={bullet} className="flex items-start gap-2">
-                              <span className="ornament-diamond mt-1.5" />
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" strokeWidth={2} />
                               <span>{bullet}</span>
                             </li>
                           ))}

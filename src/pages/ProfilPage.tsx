@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   BookOpen,
   Briefcase,
   Building2,
@@ -190,9 +191,10 @@ export function ProfilPage() {
                 </p>
                 <Link
                   to="/produk/giro"
-                  className="mt-4 inline-flex items-center rounded-[14px] border border-gold/45 bg-espresso/75 px-4 py-2 text-xs font-semibold text-champagne transition-colors hover:border-champagne hover:text-ivory"
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-[14px] border border-gold/45 bg-espresso/75 px-4 py-2 text-xs font-semibold text-champagne transition-colors hover:border-champagne hover:text-ivory"
                 >
-                  Lihat Business Giro →
+                  <span>Lihat Business Giro</span>
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
                 </Link>
               </article>
             </div>

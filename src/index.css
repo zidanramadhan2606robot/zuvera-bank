@@ -89,15 +89,6 @@
   background: #806044;
 }
 
-.ornament-diamond {
-  width: 6px;
-  height: 6px;
-  background-color: #C2A16C;
-  transform: rotate(45deg);
-  display: inline-block;
-  flex-shrink: 0;
-}
-
 .tabular-lining {
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "tnum" 1, "lnum" 1, "case" 1;

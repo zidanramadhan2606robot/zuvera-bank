@@ -28,10 +28,9 @@ export function ZuveraLogo({ variant = 'dark', size = 'md' }: ZuveraLogoProps) {
         </span>
       </span>
 
-      {/* Vertical hairline separator with tiny center diamond */}
+      {/* Vertical hairline separator */}
       <span className="relative flex h-8 w-px items-center justify-center">
         <span className={`h-full w-px ${dividerBg}`} />
-        <span className="absolute h-1.5 w-1.5 rotate-45 bg-gold" />
       </span>
 
       {/* Wordmark */}
