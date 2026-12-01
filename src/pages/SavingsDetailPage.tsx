@@ -6,9 +6,9 @@ export function SavingsDetailPage() {
   return (
     <ProductDetailTemplate
       product={PRODUCTS.savings}
-      heroCtaLabel="Simulasi Buka Rekening"
-      heroSubnote="Pembukaan digital · Setoran awal Rp100.000"
-      afterSimulation={<SavingsVariantsSection currentDetailPage />}
+      heroCtaLabel="Buka ZUVÉRA Savings"
+      heroSubnote="e-KYC 100% digital · Dijamin LPS hingga Rp2 Miliar"
+      afterRateTable={<SavingsVariantsSection currentDetailPage />}
     />
   )
 }

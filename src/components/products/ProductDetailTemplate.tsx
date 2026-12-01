@@ -1,26 +1,29 @@
-import { Check, CheckCircle2, ChevronRight } from 'lucide-react'
+import { ArrowLeft, Check, CheckCircle2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { useOnboarding } from '../../context/useOnboarding'
 import type { ProductSpec } from '../../data/products'
 import { KineticRevealText } from '../motion/KineticRevealText'
 import { FramedHeroCard } from '../ui/FramedHeroCard'
-import { AccountSimulationSection } from './AccountSimulationSection'
+import { ProductRateAndFeeSection } from './ProductRateAndFeeSection'
 
 interface ProductDetailTemplateProps {
   product: ProductSpec
   heroCtaLabel: string
   heroSubnote: string
-  beforeSimulation?: ReactNode
-  afterSimulation?: ReactNode
+  beforeRateTable?: ReactNode
+  afterRateTable?: ReactNode
 }
 
 export function ProductDetailTemplate({
   product,
   heroCtaLabel,
   heroSubnote,
-  beforeSimulation,
-  afterSimulation,
+  beforeRateTable,
+  afterRateTable,
 }: ProductDetailTemplateProps) {
+  const { openModal } = useOnboarding()
+
   return (
     <div className="flex flex-col gap-2.5">
       <FramedHeroCard
@@ -34,13 +37,22 @@ export function ProductDetailTemplate({
         ]}
         rightNote={heroSubnote}
         actions={
-          <a
-            href="#simulasi"
-            className="btn-gold-glow inline-flex items-center justify-center rounded-[14px] px-6 py-3 text-xs font-semibold tracking-wide"
-          >
-            <span className="md:hidden">Buka Rekening</span>
-            <span className="hidden md:inline">{heroCtaLabel}</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => openModal(product.id)}
+              className="btn-gold-glow inline-flex cursor-pointer items-center justify-center rounded-[8px] px-6 py-3 text-xs font-semibold tracking-wide text-espresso"
+            >
+              <span className="md:hidden">Buka Rekening</span>
+              <span className="hidden md:inline">{heroCtaLabel}</span>
+            </button>
+            <a
+              href="#tarif-bunga"
+              className="inline-flex items-center justify-center rounded-[8px] border border-gold/40 bg-ivory/5 px-5 py-3 text-xs font-semibold tracking-wide text-ivory transition-colors hover:border-champagne hover:bg-ivory/10"
+            >
+              Lihat Tabel Bunga &amp; Tarif
+            </a>
+          </div>
         }
       />
 
@@ -57,18 +69,14 @@ export function ProductDetailTemplate({
               ]}
               className="font-display text-3xl font-semibold text-espresso md:text-4xl"
             />
-            <p className="mt-2 hidden text-sm text-ink-muted md:block">
-              Struktur biaya dan parameter rekening {product.name} yang ringkas dan dapat dievaluasi
-              sebelum pembukaan.
-            </p>
           </div>
 
           {/* Mobile Stacked Key-Value Summary */}
-          <div className="mt-6 rounded-[24px] border border-taupe bg-cream p-5 shadow-xs md:hidden">
+          <div className="mt-6 rounded-[16px] border border-taupe bg-cream p-5 shadow-xs md:hidden">
             <dl className="divide-y divide-taupe/70 text-xs">
               {product.highlights.map((item) => (
                 <div key={item.label} className="flex items-center justify-between gap-4 py-3">
-                  <dt className="text-[10px] font-semibold uppercase tracking-wider text-bronze">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-bronze">
                     {item.label}
                   </dt>
                   <dd className="text-right font-semibold text-espresso tabular-lining">
@@ -80,7 +88,7 @@ export function ProductDetailTemplate({
           </div>
 
           {/* Desktop 5-Column Cards */}
-          <div className="mt-8 hidden grid-cols-5 divide-x divide-taupe overflow-clip rounded-[24px] border border-taupe bg-cream md:grid">
+          <div className="mt-8 hidden grid-cols-5 divide-x divide-taupe overflow-clip rounded-[16px] border border-taupe bg-cream md:grid">
             {product.highlights.map((item) => (
               <div key={item.label} className="p-6">
                 <p className="text-[11px] text-ink-muted">{item.label}</p>
@@ -90,10 +98,6 @@ export function ProductDetailTemplate({
               </div>
             ))}
           </div>
-
-          <p className="mt-4 text-center font-display text-xs italic text-ink-muted md:hidden">
-            Angka bersifat asumsi simulasi akademik.
-          </p>
         </div>
       </section>
 
@@ -126,20 +130,6 @@ export function ProductDetailTemplate({
                 </ul>
               </div>
 
-              {product.characteristics && (
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-espresso">Karakteristik</h3>
-                  <ul className="mt-4 divide-y divide-taupe/80 rounded-[24px] border border-taupe bg-cream px-6">
-                    {product.characteristics.map((char) => (
-                      <li key={char} className="flex items-start gap-3 py-3.5 text-sm text-espresso">
-                        <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-bronze" strokeWidth={2} />
-                        <span>{char}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-espresso">
                   Ketentuan Lain
@@ -154,7 +144,7 @@ export function ProductDetailTemplate({
 
             {/* Right Column: Target Nasabah & Persyaratan Card */}
             <aside className="lg:col-span-5">
-              <div className="rounded-[24px] border border-taupe bg-sand/70 p-7 sm:p-8">
+              <div className="rounded-[16px] border border-taupe bg-sand/70 p-7 sm:p-8">
                 <h2 className="font-display text-2xl font-semibold text-espresso">
                   Target Nasabah &amp; Persyaratan
                 </h2>
@@ -181,9 +171,10 @@ export function ProductDetailTemplate({
                 <div className="mt-7 border-t border-taupe pt-5">
                   <Link
                     to="/produk"
-                    className="inline-flex items-center text-xs font-semibold text-bronze underline-offset-4 hover:text-espresso hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-bronze underline-offset-4 hover:text-espresso hover:underline"
                   >
-                    ← Bandingkan dengan produk simpanan lain
+                    <ArrowLeft className="h-3.5 w-3.5" strokeWidth={2} />
+                    <span>Bandingkan dengan produk simpanan lain</span>
                   </Link>
                 </div>
               </div>
@@ -192,11 +183,11 @@ export function ProductDetailTemplate({
         </div>
       </section>
 
-      {beforeSimulation}
+      {beforeRateTable}
 
-      <AccountSimulationSection product={product} />
+      <ProductRateAndFeeSection product={product} />
 
-      {afterSimulation}
+      {afterRateTable}
     </div>
   )
 }

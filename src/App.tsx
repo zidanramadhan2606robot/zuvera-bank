@@ -3,8 +3,8 @@ import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
-import { BukaRekeningModal } from './components/modals/BukaRekeningModal'
-import { SimulationProvider } from './context/SimulationContext'
+import { AccountOpeningModal } from './components/modals/AccountOpeningModal'
+import { OnboardingProvider } from './context/OnboardingContext'
 import { BerandaPage } from './pages/BerandaPage'
 import { DepositDetailPage } from './pages/DepositDetailPage'
 import { GiroDetailPage } from './pages/GiroDetailPage'
@@ -33,7 +33,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <SimulationProvider>
+        <OnboardingProvider>
           <ScrollToTop />
           <div className="flex min-h-screen flex-col gap-2.5 overflow-x-clip bg-ivory pb-0 pt-2.5 text-espresso">
             <Navbar />
@@ -49,9 +49,9 @@ export function App() {
               </Routes>
             </main>
             <Footer />
-            <BukaRekeningModal />
+            <AccountOpeningModal />
           </div>
-        </SimulationProvider>
+        </OnboardingProvider>
       </BrowserRouter>
     </MotionConfig>
   )

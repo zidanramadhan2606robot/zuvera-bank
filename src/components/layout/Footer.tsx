@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { Link, useLocation } from 'react-router-dom'
-import { useSimulation } from '../../context/SimulationContext'
+import { useOnboarding } from '../../context/useOnboarding'
+import { ZuveraMark } from '../brand/ZuveraLogo'
 import { PaperEdgeShader } from '../motion/PaperEdgeShader'
 
 const FOOTER_LINKS = [
@@ -13,7 +14,7 @@ const FOOTER_LINKS = [
 ]
 
 export function Footer() {
-  const { openModal } = useSimulation()
+  const { openModal } = useOnboarding()
   const { pathname } = useLocation()
   const prefersReducedMotion = useReducedMotion()
 
@@ -26,13 +27,7 @@ export function Footer() {
       <div className="relative z-10 mx-auto flex min-h-[640px] max-w-5xl flex-col items-center justify-end px-6 pb-10 pt-36 text-center md:min-h-[820px] md:px-8 md:pt-56">
         {/* Oversized Crest + Display Wordmark */}
         <div className="flex flex-col items-center">
-          <div className="relative flex h-14 w-14 items-center justify-center border border-gold/80 bg-espresso/85 p-1.5 md:h-16 md:w-16">
-            <div className="flex h-full w-full items-center justify-center border border-gold/45">
-              <span className="font-display text-2xl font-semibold leading-none text-ivory md:text-3xl">
-                Z
-              </span>
-            </div>
-          </div>
+          <ZuveraMark variant="dark" size="lg" />
 
           <p className="mt-5 whitespace-nowrap font-display text-[clamp(1.75rem,8.4vw,2.25rem)] font-semibold tracking-[0.14em] text-ivory sm:text-5xl sm:tracking-[0.22em] md:text-6xl">
             ZUVÉRA BANK
@@ -68,7 +63,7 @@ export function Footer() {
           })}
         </nav>
 
-        {/* Centered Pill CTA */}
+        {/* Centered CTA */}
         <div className="mt-8 flex justify-center">
           <motion.button
             type="button"
@@ -77,26 +72,26 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ type: 'tween', duration: 1, ease: [0, -0.02, 0, 0.98] }}
-            whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
-            className="btn-gold-glow cursor-pointer rounded-full px-8 py-3.5 text-xs font-semibold tracking-wide text-espresso"
+            whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+            className="btn-gold-glow cursor-pointer rounded-[14px] px-8 py-3.5 text-xs font-semibold tracking-wide text-espresso"
           >
             Buka Rekening
           </motion.button>
         </div>
 
-        {/* Bottom Copyright & Palembang Academic Disclaimer Bar */}
+        {/* Bottom Copyright & Official Institutional Regulatory Bar */}
         <div className="mt-10 w-full space-y-2 border-t border-dark-border/70 pt-6 text-xs leading-relaxed text-ink-dark-muted">
           <p className="flex flex-col items-center gap-1 font-medium text-ivory/90 sm:block">
-            <span>Kantor Pusat Palembang · halo@zuverabank.id</span>
+            <span>Menara Zuvéra Palembang · ZUVÉRA Care 1500-988 · halo@zuverabank.id</span>
             <span className="hidden sm:inline"> · </span>
-            <span>© 2026 ZUVÉRA BANK</span>
+            <span>© 2026 PT Bank Zuvéra Indonesia Tbk</span>
           </p>
-          <p className="mx-auto max-w-[65ch] text-ink-dark-muted/85">
-            ZUVÉRA BANK adalah bank konseptual yang dibuat khusus untuk keperluan proyek akademik.
-            Seluruh angka suku bunga, biaya administrasi, setoran awal, saldo contoh, dan alamat
-            kantor merupakan ilustrasi simulasi akademik serta bukan penawaran layanan keuangan
-            sungguhan.
+          <p className="mx-auto max-w-[68ch] text-ink-dark-muted/85">
+            PT Bank Zuvéra Indonesia Tbk berizin dan diawasi oleh Otoritas Jasa Keuangan (OJK)
+            serta Bank Indonesia, dan merupakan peserta penjaminan Lembaga Penjamin Simpanan (LPS).
+            Maksimum nilai simpanan yang dijamin LPS per nasabah pada satu bank adalah
+            Rp2.000.000.000 dengan tingkat bunga tidak melebihi Tingkat Bunga Penjaminan LPS.
           </p>
         </div>
       </div>

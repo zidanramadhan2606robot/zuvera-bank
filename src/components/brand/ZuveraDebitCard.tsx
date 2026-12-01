@@ -2,6 +2,7 @@ import { Wifi } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useRef, type CSSProperties, type PointerEvent } from 'react'
 import type { ProductId } from '../../data/products'
+import { ZuveraLogo } from './ZuveraLogo'
 
 interface CardEdition {
   badge: string
@@ -153,7 +154,7 @@ export function ZuveraDebitCard({ activeProduct = 'savings' }: ZuveraDebitCardPr
             '--glare-op': '0.55',
           } as CSSProperties
         }
-        className="relative flex aspect-[1.586/1] w-full max-w-[360px] select-none flex-col justify-between overflow-hidden rounded-[16px] p-5 sm:p-6"
+        className="relative flex aspect-[1.586/1] w-full max-w-[360px] select-none flex-col justify-between overflow-hidden rounded-[12px] p-5 sm:p-6"
       >
         {/* Layer 1: Ambient Hot-Stamped Songket Palembang × Guilloché Foil */}
         <div
@@ -187,30 +188,13 @@ export function ZuveraDebitCard({ activeProduct = 'savings' }: ZuveraDebitCardPr
           }}
         />
 
-        {/* Top Row: ZUVÉRA Monogram + Wordmark & Tier Pill */}
+        {/* Top Row: Official ZUVÉRA Logo v2 Lockup & Tracked Tier Mark */}
         <div className="relative z-10 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`flex h-7 w-7 items-center justify-center border font-display text-xs font-semibold ${
-                isGold ? 'border-espresso/65 text-espresso' : 'border-gold/75 text-champagne'
-              }`}
-            >
-              Z
-            </span>
-            <span
-              className={`font-display text-xs font-semibold tracking-[0.26em] ${
-                isGold ? 'text-espresso' : 'text-ivory'
-              }`}
-            >
-              ZUVÉRA
-            </span>
-          </div>
+          <ZuveraLogo variant={isGold ? 'light' : 'dark'} className="h-7 w-auto sm:h-8" />
 
           <span
-            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.14em] ${
-              isGold
-                ? 'border-espresso/30 bg-espresso/85 text-champagne'
-                : 'border-gold/40 bg-espresso/65 text-champagne'
+            className={`text-[10.5px] font-semibold uppercase tracking-[0.22em] ${
+              isGold ? 'text-espresso/85' : 'text-champagne/90'
             }`}
           >
             {edition.badge}

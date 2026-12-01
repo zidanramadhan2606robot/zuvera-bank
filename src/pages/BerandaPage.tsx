@@ -3,23 +3,22 @@ import {
   Building2,
   Eye,
   Gauge,
-  Landmark,
   Laptop,
   PiggyBank,
   ShieldCheck,
 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ZuveraDebitCard } from '../components/brand/ZuveraDebitCard'
+import { ZuveraMark } from '../components/brand/ZuveraLogo'
 import { SavingsProjectionCalculator } from '../components/calculators/SavingsProjectionCalculator'
 import { KineticRevealText } from '../components/motion/KineticRevealText'
 import { MarqueeTrack } from '../components/motion/MarqueeTrack'
-import { PaperEdgeShader } from '../components/motion/PaperEdgeShader'
 import { StickyStackCard } from '../components/motion/StickyStackCard'
 import { ProductDetailSheet, type ExpandableDeckId } from '../components/products/ProductDetailSheet'
 import { OptimizedImage } from '../components/ui/OptimizedImage'
-import { useSimulation } from '../context/SimulationContext'
+import { useOnboarding } from '../context/useOnboarding'
 import { BANK_ADVANTAGES, PRODUCTS, SERVICE_SEGMENTS, type ProductId } from '../data/products'
 
 const ADVANTAGE_ICONS = [Building2, PiggyBank, Eye, Laptop, Gauge, ShieldCheck]
@@ -32,10 +31,10 @@ const PROOF_CARDS = [
     icon: ADVANTAGE_ICONS[idx % ADVANTAGE_ICONS.length],
   })),
   {
-    id: 'digital-first',
-    title: 'Digital-First 24/7',
+    id: 'flexible-deposit',
+    title: 'Pencairan Deposito Tanpa Potongan Pokok',
     description:
-      'Akses perbandingan produk, kalkulator proyeksi bunga, hingga simulasi pembukaan rekening kapan saja dalam satu ekosistem digital terpadu.',
+      'Bila deposito dicairkan sebelum jatuh tempo, dana pokok kembali 100% utuh dan bilyet tetap bisa menjadi agunan kredit tunai hingga 90%.',
     icon: ShieldCheck,
   },
 ]
@@ -44,14 +43,14 @@ const HERO_ROW_ONE = [
   {
     kind: 'photo' as const,
     name: 'hero-exterior' as const,
-    alt: 'Fasad kantor modern ZUVÉRA BANK',
+    alt: 'Fasad arsitektur neoklasik ZUVÉRA BANK',
     label: 'Warisan Kepercayaan',
   },
   {
     kind: 'badge' as const,
     eyebrow: 'ZUVÉRA Savings',
-    value: '1,50%',
-    sub: 'Bunga tahunan',
+    value: '2,50%',
+    sub: 'Bunga hingga / thn',
   },
   {
     kind: 'debit' as const,
@@ -59,30 +58,30 @@ const HERO_ROW_ONE = [
   {
     kind: 'photo' as const,
     name: 'hero-teller' as const,
-    alt: 'Pendampingan nasabah ZUVÉRA BANK',
+    alt: 'Ruang layanan nasabah eksklusif ZUVÉRA BANK',
     label: 'Layanan Terbuka',
   },
   {
     kind: 'badge' as const,
     eyebrow: 'Time Deposit',
-    value: '3,50%',
-    sub: 'Imbal hasil hingga',
+    value: '4,25%',
+    sub: 'Plafon maksimal LPS',
   },
   {
     kind: 'photo' as const,
     name: 'atrium-ceiling' as const,
-    alt: 'Atrium arsitektur modern ZUVÉRA BANK',
+    alt: 'Atrium kubah kaca perunggu ZUVÉRA BANK',
     label: 'Transparansi Penuh',
   },
 ]
 
 const HERO_ROW_TWO = [
-  { kind: 'badge' as const, eyebrow: 'Mahasiswa', value: 'Rp0 Admin', sub: 'Bebas biaya bulanan' },
-  { kind: 'photo' as const, name: 'poster-vault' as const, alt: 'Infrastruktur presisi ZUVÉRA BANK', label: 'Arsitektur Presisi' },
-  { kind: 'badge' as const, eyebrow: 'Akses Web', value: '24/7', sub: 'Digital-First Banking' },
-  { kind: 'photo' as const, name: 'poster-ecosystem' as const, alt: 'Koridor digital ZUVÉRA BANK', label: 'Ekosistem Terpadu' },
-  { kind: 'badge' as const, eyebrow: 'Business Giro', value: '0,25%–1%', sub: 'Jasa giro usaha' },
-  { kind: 'badge' as const, eyebrow: 'Tenor Fleksibel', value: '1–12 Bln', sub: 'ARO / Non-ARO' },
+  { kind: 'badge' as const, eyebrow: 'Biaya Admin', value: 'Rp0', sub: 'Bebas potongan bulanan' },
+  { kind: 'photo' as const, name: 'poster-vault' as const, alt: 'Brankas perunggu klasik ZUVÉRA BANK', label: 'Keamanan Berlapis' },
+  { kind: 'badge' as const, eyebrow: 'Transfer BI-FAST', value: 'Gratis 25×', sub: 'Setiap bulan (Savings)' },
+  { kind: 'photo' as const, name: 'poster-ecosystem' as const, alt: 'Galeri klasik pilar emas ZUVÉRA BANK', label: 'Layanan 24/7' },
+  { kind: 'badge' as const, eyebrow: 'Business Giro', value: '2,25%', sub: 'Jasa giro hingga / thn' },
+  { kind: 'badge' as const, eyebrow: 'Penjaminan', value: '100% LPS', sub: 'Hingga Rp2 Miliar' },
 ]
 
 interface SegmentRecommendation {
@@ -101,14 +100,14 @@ const SEGMENT_RECOMMENDATIONS: SegmentRecommendation[] = [
     label: 'Mahasiswa',
     description:
       SERVICE_SEGMENTS.find((s) => s.id === 'mahasiswa')?.description ??
-      'Rekening tabungan perorangan dengan setoran awal terjangkau Rp100.000 dan bebas biaya administrasi bulanan.',
-    recommendedProduct: PRODUCTS.savings.name,
+      'ZUVÉRA Tunas & Savings bebas biaya admin selamanya tanpa saldo mengendap dan bunga harian kompetitif.',
+    recommendedProduct: 'ZUVÉRA Tunas / ZUVÉRA Savings',
     modalProduct: 'savings',
     productPath: PRODUCTS.savings.path,
     metrics: [
-      { label: 'Setoran awal', value: PRODUCTS.savings.minDepositLabel },
-      { label: 'Biaya admin', value: 'Gratis (Mahasiswa)' },
-      { label: 'Suku bunga', value: PRODUCTS.savings.interestLabel },
+      { label: 'Setoran awal', value: 'Rp0 (Tunas)' },
+      { label: 'Biaya admin', value: 'Rp0 selamanya' },
+      { label: 'Suku bunga', value: '2,00%–2,50% p.a.' },
     ],
   },
   {
@@ -116,14 +115,14 @@ const SEGMENT_RECOMMENDATIONS: SegmentRecommendation[] = [
     label: 'Profesional Muda',
     description:
       SERVICE_SEGMENTS.find((s) => s.id === 'profesional')?.description ??
-      'Pengelolaan gaji bulanan, dana darurat harian, serta penempatan likuiditas yang rapi melalui satu alur digital.',
-    recommendedProduct: 'ZUVÉRA Savings + Time Deposit',
+      'Bebas admin bulanan, gratis 25× BI-FAST, dan bunga harian hingga 2,50% p.a. plus ZUVÉRA Impian 3,25% p.a.',
+    recommendedProduct: 'ZUVÉRA Savings + Impian',
     modalProduct: 'savings',
     productPath: '/produk',
     metrics: [
       { label: 'Bunga tabungan', value: PRODUCTS.savings.interestLabel },
-      { label: 'Bunga deposito', value: PRODUCTS.deposito.interestLabel },
-      { label: 'Tenor deposito', value: '1, 3, 6, 12 bln' },
+      { label: 'Bunga Impian', value: '3,25% / thn' },
+      { label: 'Gratis BI-FAST', value: '25× / bulan' },
     ],
   },
   {
@@ -131,29 +130,29 @@ const SEGMENT_RECOMMENDATIONS: SegmentRecommendation[] = [
     label: 'Karyawan',
     description:
       SERVICE_SEGMENTS.find((s) => s.id === 'karyawan')?.description ??
-      'Kombinasi tabungan rutin berbiaya ringan dan deposito berjangka dengan tenor tetap 1 hingga 12 bulan.',
+      'Kombinasi rekening gaji harian tanpa potongan admin dan e-Deposito hingga 4,25% p.a. tanpa penalti pokok.',
     recommendedProduct: 'ZUVÉRA Savings + Time Deposit',
     modalProduct: 'deposito',
     productPath: PRODUCTS.deposito.path,
     metrics: [
       { label: 'Min. deposito', value: PRODUCTS.deposito.minDepositLabel },
-      { label: 'Admin deposito', value: PRODUCTS.deposito.adminFeeLabel },
-      { label: 'Jatuh tempo', value: PRODUCTS.deposito.maturityOption ?? 'ARO / Non-ARO' },
+      { label: 'Bunga deposito', value: PRODUCTS.deposito.interestLabel },
+      { label: 'Penalti pokok', value: 'Rp0 (utuh 100%)' },
     ],
   },
   {
-    id: 'lulusan',
-    label: 'Lulusan Baru',
+    id: 'prioritas',
+    label: 'Nasabah Prioritas',
     description:
-      SERVICE_SEGMENTS.find((s) => s.id === 'lulusan')?.description ??
-      'Langkah awal membangun disiplin menabung saat memasuki fase awal karier dengan informasi biaya yang mudah dipahami.',
-    recommendedProduct: PRODUCTS.savings.name,
-    modalProduct: 'savings',
-    productPath: PRODUCTS.savings.path,
+      SERVICE_SEGMENTS.find((s) => s.id === 'prioritas')?.description ??
+      'Layanan ZUVÉRA Prestise untuk saldo gabungan mulai Rp250 juta dengan bunga 3,50% p.a. dan Kartu Metal Songket.',
+    recommendedProduct: 'ZUVÉRA Prestise + Time Deposit',
+    modalProduct: 'deposito',
+    productPath: '/produk#varian-tabungan',
     metrics: [
-      { label: 'Setoran awal', value: PRODUCTS.savings.minDepositLabel },
-      { label: 'Saldo minimum', value: PRODUCTS.savings.minBalanceLabel },
-      { label: 'Biaya admin', value: PRODUCTS.savings.adminFeeLabel },
+      { label: 'Min. saldo gabungan', value: 'Rp250 Juta' },
+      { label: 'Bunga Prestise', value: '3,50% / thn' },
+      { label: 'BI-FAST & ATM', value: 'Gratis tanpa batas' },
     ],
   },
   {
@@ -166,7 +165,7 @@ const SEGMENT_RECOMMENDATIONS: SegmentRecommendation[] = [
     metrics: [
       { label: 'Setoran awal', value: PRODUCTS.giro.minDepositLabel },
       { label: 'Jasa giro', value: PRODUCTS.giro.interestLabel },
-      { label: 'Biaya admin', value: PRODUCTS.giro.adminFeeLabel },
+      { label: 'Gratis BI-FAST', value: '50× / bulan' },
     ],
   },
 ]
@@ -176,7 +175,7 @@ interface PosterDeckSpec {
   indexLabel: string
   title: string
   subtitle: string
-  pills: string[]
+  specs: string[]
   glowStyle: string
 }
 
@@ -185,17 +184,17 @@ const POSTER_DECK: PosterDeckSpec[] = [
     id: 'savings',
     indexLabel: '01 · Tabungan Perorangan',
     title: 'ZUVÉRA Savings',
-    subtitle: 'Tabungan harian fleksibel dengan bunga dihitung harian dan gratis biaya admin mahasiswa.',
-    pills: ['Setoran Rp100rb', 'Bunga 1,50%/thn', 'Gratis Admin Mahasiswa', 'Digital'],
+    subtitle: 'Rekening harian untuk transaksi rutin, pembayaran QRIS, dan tabungan berbunga harian.',
+    specs: ['Setoran Rp50rb', 'Hingga 2,50% p.a.', 'Admin Rp0', 'Gratis 25× BI-FAST'],
     glowStyle:
       'radial-gradient(circle at 88% 18%, rgba(229,193,138,0.42) 0%, rgba(194,161,108,0.18) 38%, rgba(30,20,16,0) 72%)',
   },
   {
     id: 'giro',
-    indexLabel: '02 · Giro Usaha',
+    indexLabel: '02 · Giro Usaha & Korporasi',
     title: 'ZUVÉRA Business Giro',
-    subtitle: 'Rekening giro terstruktur untuk kelancaran arus kas operasional bisnis dan transaksi rutin.',
-    pills: ['Setoran Rp1 Juta', 'Jasa Giro 0,25%–1%', 'Cek & Bilyet Giro', 'Arus Kas Usaha'],
+    subtitle: 'Rekening operasional untuk memisahkan kas bisnis dengan kontrol persetujuan tim.',
+    specs: ['Setoran Rp500rb', 'Jasa Giro 0,50% - 2,25%', 'Gratis 50× BI-FAST', 'Bulk Payroll'],
     glowStyle:
       'radial-gradient(circle at 86% 20%, rgba(194,161,108,0.4) 0%, rgba(128,96,68,0.22) 42%, rgba(30,20,16,0) 74%)',
   },
@@ -203,17 +202,17 @@ const POSTER_DECK: PosterDeckSpec[] = [
     id: 'deposito',
     indexLabel: '03 · Deposito Berjangka',
     title: 'ZUVÉRA Time Deposit',
-    subtitle: 'Simpanan berjangka dengan imbal hasil kompetitif hingga 3,50% per tahun dan biaya admin Rp0.',
-    pills: ['Min. Rp5 Juta', 'Hingga 3,50%/thn', 'Admin Rp0', 'ARO / Non-ARO'],
+    subtitle: 'Simpanan berjangka berbunga tetap dengan pilihan tenor 1 sampai 12 bulan.',
+    specs: ['Mulai Rp1 Juta', 'Hingga 4,25% p.a.', 'Rp0 Penalti Pokok', '100% Dijamin LPS'],
     glowStyle:
       'radial-gradient(circle at 85% 22%, rgba(229,193,138,0.34) 0%, rgba(143,115,89,0.22) 40%, rgba(30,20,16,0) 74%)',
   },
   {
     id: 'variants',
-    indexLabel: '04 · Peta Pengembangan',
+    indexLabel: '04 · Lini Tabungan Lengkap',
     title: 'Varian Tabungan',
-    subtitle: 'Empat varian tabungan ZUVÉRA yang dirancang untuk setiap tujuan dan tahap kehidupan finansial.',
-    pills: ['Tabungan Reguler', 'Tabungan Impian', 'Tabungan Prestise', 'Tabungan Tunas'],
+    subtitle: 'Empat pilihan rekening tabungan aktif mulai dari pelajar hingga nasabah prioritas Prestise.',
+    specs: ['Savings Reguler', 'ZUVÉRA Impian', 'ZUVÉRA Prestise', 'ZUVÉRA Tunas'],
     glowStyle:
       'radial-gradient(circle at 86% 18%, rgba(233,221,201,0.34) 0%, rgba(194,161,108,0.2) 38%, rgba(30,20,16,0) 74%)',
   },
@@ -225,19 +224,19 @@ const POSTER_PHOTO_META: Record<
 > = {
   savings: {
     name: 'poster-savings',
-    alt: 'Perangkat perbankan digital ZUVÉRA Savings',
+    alt: 'Ornamen marmer klasik dan folio kulit ZUVÉRA Savings',
   },
   giro: {
     name: 'hero-teller',
-    alt: 'Ruang korporat kaca modern ZUVÉRA Business Giro',
+    alt: 'Ruang layanan privat kayu kenari ZUVÉRA Business Giro',
   },
   deposito: {
     name: 'poster-vault',
-    alt: 'Infrastruktur presisi ZUVÉRA Time Deposit',
+    alt: 'Brankas perunggu klasik ZUVÉRA Time Deposit',
   },
   variants: {
     name: 'poster-ecosystem',
-    alt: 'Ekosistem arsitektur modern Varian Tabungan ZUVÉRA BANK',
+    alt: 'Galeri pilar klasik bersepuh emas Varian Tabungan ZUVÉRA BANK',
   },
 }
 
@@ -261,18 +260,10 @@ function PosterArtwork({ id }: { id: ExpandableDeckId }) {
 }
 
 export function BerandaPage() {
-  const { openModal } = useSimulation()
+  const { openModal } = useOnboarding()
   const [activeSheetId, setActiveSheetId] = useState<ExpandableDeckId | null>(null)
   const [plannerProduct, setPlannerProduct] = useState<ProductId>('savings')
   const [activeSegmentId, setActiveSegmentId] = useState<string>(SEGMENT_RECOMMENDATIONS[0].id)
-  const [hoveredCard, setHoveredCard] = useState<ExpandableDeckId | null>(null)
-  const [isPressed, setIsPressed] = useState(false)
-  // Cursor position lives in a ref and is written straight to the DOM: zero React re-renders per pointermove.
-  const cursorRef = useRef<HTMLDivElement>(null)
-  const moveCursor = useCallback((x: number, y: number) => {
-    const el = cursorRef.current
-    if (el) el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
-  }, [])
   const closeSheet = useCallback(() => setActiveSheetId(null), [])
 
   const prefersReducedMotion = useReducedMotion()
@@ -281,52 +272,17 @@ export function BerandaPage() {
       ? window.matchMedia('(min-width: 768px)').matches
       : true,
   )
-  const [isFinePointer, setIsFinePointer] = useState(() =>
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia('(pointer: fine)').matches
-      : false,
-  )
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return
     const mqDesktop = window.matchMedia('(min-width: 768px)')
-    const mqPointer = window.matchMedia('(pointer: fine)')
-    const update = () => {
-      setIsDesktop(mqDesktop.matches)
-      setIsFinePointer(mqPointer.matches)
-    }
+    const update = () => setIsDesktop(mqDesktop.matches)
     update()
     mqDesktop.addEventListener('change', update)
-    mqPointer.addEventListener('change', update)
     return () => {
       mqDesktop.removeEventListener('change', update)
-      mqPointer.removeEventListener('change', update)
     }
   }, [])
-
-  useEffect(() => {
-    if (!hoveredCard || !isFinePointer) return
-    let frame = 0
-    let lastX = 0
-    let lastY = 0
-    const onPointerMove = (e: PointerEvent) => {
-      lastX = e.clientX
-      lastY = e.clientY
-      if (frame) return
-      frame = requestAnimationFrame(() => {
-        frame = 0
-        moveCursor(lastX, lastY)
-      })
-    }
-    const onPointerUp = () => setIsPressed(false)
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
-    window.addEventListener('pointerup', onPointerUp, { passive: true })
-    return () => {
-      if (frame) cancelAnimationFrame(frame)
-      window.removeEventListener('pointermove', onPointerMove)
-      window.removeEventListener('pointerup', onPointerUp)
-    }
-  }, [hoveredCard, isFinePointer, moveCursor])
 
   const leftProofCards = PROOF_CARDS.slice(0, 3)
   const rightProofCards = PROOF_CARDS.slice(3, 6)
@@ -339,20 +295,7 @@ export function BerandaPage() {
       {/* SECTION 1: Minimalist Dark Hero + Delayed Rising Dual Opposing Marquees */}
       <section className="section-shell-dark flex min-h-[92vh] flex-col justify-between overflow-hidden">
         {/* Centered Headline Stack */}
-        <div className="relative z-10 mx-auto max-w-4xl px-6 pb-10 pt-36 text-center md:pt-44">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0.001, y: -150 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'tween', duration: 1, ease: [0, -0.02, 0, 0.98] }}
-            className="relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-gold/30 bg-cocoa/85 px-4 py-1.5 shadow-sm"
-          >
-            <PaperEdgeShader variant="checks" className="absolute inset-0" />
-            <Landmark className="relative z-10 h-3.5 w-3.5 text-champagne" strokeWidth={1.75} />
-            <span className="relative z-10 text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
-              BANK KONVENSIONAL DIGITAL
-            </span>
-          </motion.div>
-
+        <div className="relative z-10 mx-auto max-w-4xl px-6 pb-10 pt-36 text-center md:pt-48">
           <KineticRevealText
             as="h1"
             surface="dark"
@@ -361,12 +304,12 @@ export function BerandaPage() {
               { text: 'A Legacy of Trust. A Future of ' },
               { text: 'Possibilities.', accent: true },
             ]}
-            className="mt-6 font-display text-[clamp(2.4rem,5.6vw,4.5rem)] font-semibold leading-[1.06] tracking-tight text-ivory"
+            className="font-display text-[clamp(2.4rem,5.6vw,4.5rem)] font-semibold leading-[1.06] tracking-tight text-ivory"
           />
 
           <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-ink-dark-muted md:text-base">
-            Layanan simpanan digital yang transparan, tertata, dan mudah diakses untuk setiap
-            kebutuhan tabungan, giro usaha, maupun deposito berjangka Anda.
+            Tabungan harian, giro usaha, dan deposito berjangka dengan bunga kompetitif dalam batas
+            penjaminan LPS dan tanpa potongan biaya bulanan.
           </p>
 
           <motion.div
@@ -466,12 +409,7 @@ export function BerandaPage() {
                       }}
                     />
                     <div className="relative z-10 flex items-center justify-between">
-                      <span className="flex h-6 w-6 items-center justify-center border border-gold/75 font-display text-xs font-semibold text-champagne">
-                        Z
-                      </span>
-                      <span className="rounded-full border border-gold/35 bg-espresso/70 px-2 py-0.5 text-[11px] font-semibold tracking-[0.1em] text-champagne">
-                        SIGNATURE
-                      </span>
+                      <ZuveraMark variant="dark" className="h-6 w-6 md:h-7 md:w-7" />
                     </div>
                     <img
                       src="/images/emv-chip-gold.svg"
@@ -575,15 +513,11 @@ export function BerandaPage() {
               whileInView={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ type: 'tween', duration: 1.5, ease: [0, -0.01, 0, 0.99] }}
-              className="mx-auto max-w-5xl origin-center rounded-[24px] border border-gold/25 bg-espresso p-6 text-ivory shadow-2xl md:p-10"
+              className="mx-auto max-w-5xl origin-center rounded-[16px] border border-gold/25 bg-espresso p-6 text-ivory shadow-2xl md:p-10"
             >
               <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
                 <div className="flex flex-col items-center justify-center border-b border-dark-border pb-8 lg:col-span-5 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
                   <ZuveraDebitCard activeProduct={plannerProduct} />
-                  <p className="mt-5 max-w-xs text-center text-xs leading-relaxed text-ink-dark-muted">
-                    Bandingkan proyeksi bunga tahunan antara Tabungan, Giro Usaha, dan Deposito
-                    secara langsung sebelum membuka rekening.
-                  </p>
                 </div>
 
                 <div className="lg:col-span-7">
@@ -623,13 +557,13 @@ export function BerandaPage() {
                     }
                     viewport={{ once: true, amount: 0.35 }}
                     transition={{ type: 'tween', duration: 1, ease: [0, -0.01, 0, 0.97] }}
-                    className="relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] border border-ivory/10 bg-gradient-to-b from-cocoa-light/85 to-espresso/95 p-8 shadow-[inset_0_1px_0_rgba(229,193,138,0.18)] md:min-h-[290px] md:p-10"
+                    className="relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[16px] border border-ivory/10 bg-gradient-to-b from-cocoa-light/85 to-espresso/95 p-8 shadow-[inset_0_1px_0_rgba(229,193,138,0.18)] md:min-h-[290px] md:p-10"
                   >
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute left-1/2 top-0 h-px w-[170px] -translate-x-1/2 bg-gradient-to-r from-transparent via-gold to-transparent"
                     />
-                    <span className="flex h-11 w-11 items-center justify-center rounded-[14px] border border-gold/35 bg-umber/70 text-champagne">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-[8px] border border-gold/35 bg-umber/70 text-champagne">
                       <Icon className="h-5 w-5" strokeWidth={1.6} />
                     </span>
                     <div className="mt-6">
@@ -656,8 +590,8 @@ export function BerandaPage() {
                 className="font-display text-3xl font-semibold leading-tight text-ivory sm:text-4xl"
               />
               <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-ink-dark-muted">
-                Perbankan konvensional yang dirancang ulang agar suku bunga, biaya administrasi,
-                dan ketentuan produk mudah dipahami sejak hari pertama.
+                Bunga kompetitif, biaya admin Rp0, dan hitungan pajak bersih yang ditampilkan jelas
+                sebelum Anda membuka rekening.
               </p>
               <div className="mt-7 flex justify-center">
                 <motion.div
@@ -667,7 +601,7 @@ export function BerandaPage() {
                 >
                   <Link
                     to="/produk"
-                    className="btn-gold-glow inline-flex items-center gap-2 rounded-[14px] px-6 py-3 text-xs font-semibold tracking-wide text-espresso"
+                    className="btn-gold-glow inline-flex items-center gap-2 rounded-[8px] px-6 py-3 text-xs font-semibold tracking-wide text-espresso"
                   >
                     <span>Bandingkan Seluruh Produk</span>
                     <ArrowRight className="h-4 w-4" />
@@ -691,13 +625,13 @@ export function BerandaPage() {
                     }
                     viewport={{ once: true, amount: 0.35 }}
                     transition={{ type: 'tween', duration: 1, ease: [0, -0.01, 0, 0.97] }}
-                    className="relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[24px] border border-ivory/10 bg-gradient-to-b from-cocoa-light/85 to-espresso/95 p-8 shadow-[inset_0_1px_0_rgba(229,193,138,0.18)] md:min-h-[290px] md:p-10"
+                    className="relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[16px] border border-ivory/10 bg-gradient-to-b from-cocoa-light/85 to-espresso/95 p-8 shadow-[inset_0_1px_0_rgba(229,193,138,0.18)] md:min-h-[290px] md:p-10"
                   >
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute left-1/2 top-0 h-px w-[170px] -translate-x-1/2 bg-gradient-to-r from-transparent via-gold to-transparent"
                     />
-                    <span className="flex h-11 w-11 items-center justify-center rounded-[14px] border border-gold/35 bg-umber/70 text-champagne">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-[8px] border border-gold/35 bg-umber/70 text-champagne">
                       <Icon className="h-5 w-5" strokeWidth={1.6} />
                     </span>
                     <div className="mt-6">
@@ -744,7 +678,7 @@ export function BerandaPage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveSegmentId(segment.id)}
-                  className={`cursor-pointer rounded-[12px] px-4 py-2 text-xs font-semibold tracking-wide transition-colors ${
+                  className={`cursor-pointer rounded-[8px] px-4 py-2 text-xs font-semibold tracking-wide transition-colors ${
                     isSelected
                       ? 'bg-espresso text-ivory'
                       : 'text-ink-muted hover:bg-sand/50 hover:text-espresso'
@@ -803,7 +737,7 @@ export function BerandaPage() {
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <Link
                       to={activeSegment.productPath}
-                      className="inline-flex items-center gap-2 rounded-[14px] border border-espresso/25 px-5 py-3 text-xs font-semibold text-espresso transition-colors hover:border-espresso hover:bg-sand/45"
+                      className="inline-flex items-center gap-2 rounded-[8px] border border-espresso/25 px-5 py-3 text-xs font-semibold text-espresso transition-colors hover:border-espresso hover:bg-sand/45"
                     >
                       <span>Lihat Detail Produk</span>
                       <ArrowRight className="h-4 w-4" />
@@ -811,9 +745,9 @@ export function BerandaPage() {
                     <button
                       type="button"
                       onClick={() => openModal(activeSegment.modalProduct)}
-                      className="cursor-pointer rounded-[14px] bg-umber px-6 py-3 text-xs font-semibold tracking-wide text-ivory transition-colors hover:bg-espresso"
+                      className="cursor-pointer rounded-[8px] bg-umber px-6 py-3 text-xs font-semibold tracking-wide text-ivory transition-colors hover:bg-espresso"
                     >
-                      Mulai Simulasi Rekening
+                      Buka Rekening Sekarang
                     </button>
                   </div>
                 </div>
@@ -823,7 +757,7 @@ export function BerandaPage() {
         </div>
       </section>
 
-      {/* SECTION 5: Cinematic 4 Clickable Sticky Product Posters + Verbatim Custom Cursor */}
+      {/* SECTION 5: Cinematic 4 Clickable Sticky Product Posters */}
       <section
         className="relative mx-auto w-full overflow-x-clip rounded-b-[24px] pt-20 text-ivory md:w-[97%] md:rounded-[24px] md:pt-28"
         style={{
@@ -842,33 +776,19 @@ export function BerandaPage() {
               className="font-display text-3xl font-semibold leading-tight text-ivory sm:text-4xl md:text-5xl"
             />
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-dark-muted">
-              Pilih poster produk di bawah ini untuk membuka rincian manfaat, karakteristik,
-              ketentuan suku bunga, dan simulasi pembukaan rekening.
+              Klik setiap kartu untuk melihat tabel bunga berjenjang, syarat pembukaan, dan
+              ketentuan rekening.
             </p>
           </div>
 
-          <div className="cursor-none-zone mx-auto mt-14 flex max-w-5xl flex-col gap-10 pb-10 md:pb-16">
+          <div className="mx-auto mt-14 flex max-w-5xl flex-col gap-10 pb-10 md:pb-16">
             {POSTER_DECK.map((poster, i) => (
               <StickyStackCard key={poster.id} index={i} total={POSTER_DECK.length}>
                 <button
                   type="button"
-                  onClick={() => {
-                    setHoveredCard(null)
-                    setIsPressed(false)
-                    setActiveSheetId(poster.id)
-                  }}
-                  onMouseEnter={(e) => {
-                    moveCursor(e.clientX, e.clientY)
-                    setHoveredCard(poster.id)
-                  }}
-                  onMouseLeave={() => {
-                    setHoveredCard((prev) => (prev === poster.id ? null : prev))
-                    setIsPressed(false)
-                  }}
-                  onMouseDown={() => setIsPressed(true)}
-                  onMouseUp={() => setIsPressed(false)}
+                  onClick={() => setActiveSheetId(poster.id)}
                   aria-label={`Buka detail ${poster.title}`}
-                  className="poster-card group relative flex h-[340px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[24px] border border-ivory/20 bg-espresso p-6 text-left text-ivory shadow-[0_20px_40px_-18px_rgba(0,0,0,0.7)] transition-colors hover:border-champagne/60 md:h-[548px] md:p-9"
+                  className="poster-card group relative flex h-[340px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[16px] border border-ivory/20 bg-espresso p-6 text-left text-ivory shadow-[0_20px_40px_-18px_rgba(0,0,0,0.7)] transition-colors hover:border-champagne/60 md:h-[548px] md:p-9"
                 >
                   {/* Warm Corner Radial Glow */}
                   <div
@@ -877,7 +797,7 @@ export function BerandaPage() {
                     style={{ background: poster.glowStyle }}
                   />
 
-                  {/* Filter-free Sheen (replaces SVG feTurbulence grain) */}
+                  {/* Filter-free Sheen */}
                   <div aria-hidden="true" className="poster-sheen absolute inset-0" />
 
                   {/* Focal Visual Artwork */}
@@ -896,16 +816,27 @@ export function BerandaPage() {
                     </p>
                   </div>
 
-                  {/* Bottom-Right Pills (solid fill, no backdrop-filter) */}
-                  <div className="relative z-10 flex flex-wrap items-end justify-end gap-2">
-                    {poster.pills.map((pill) => (
-                      <span
-                        key={pill}
-                        className="rounded-full border border-gold/45 bg-espresso/90 px-3.5 py-1.5 text-xs font-medium text-champagne"
-                      >
-                        {pill}
-                      </span>
-                    ))}
+                  {/* Bottom Hairline Tabular Spec Bar + Inline Detail Cue */}
+                  <div className="relative z-10 flex flex-col gap-3 border-t border-ivory/15 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-ivory/90 tabular-lining">
+                      {poster.specs.map((spec, specIdx) => (
+                        <span key={spec} className="inline-flex items-center gap-3">
+                          {specIdx > 0 && (
+                            <span aria-hidden="true" className="text-gold/55">
+                              ·
+                            </span>
+                          )}
+                          <span>{spec}</span>
+                        </span>
+                      ))}
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-champagne">
+                      <span>Lihat Detail</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                        strokeWidth={2}
+                      />
+                    </span>
                   </div>
                 </button>
               </StickyStackCard>
@@ -914,30 +845,6 @@ export function BerandaPage() {
           </div>
         </div>
       </section>
-
-      {/* Verbatim Custom Cursor Pill (Gn/yy) — outside transformed ancestors */}
-      {isFinePointer && !prefersReducedMotion && (
-        <div
-          ref={cursorRef}
-          aria-hidden="true"
-          className="pointer-events-none fixed left-0 top-0 z-50"
-          style={{ transform: 'translate3d(-200px, -200px, 0)' }}
-        >
-          <motion.div
-            animate={{
-              opacity: hoveredCard ? 1 : 0,
-              scale: isPressed ? 0.92 : 1,
-            }}
-            transition={{
-              opacity: { type: 'tween', duration: 0.2 },
-              scale: { type: 'spring', bounce: 0.2, duration: 0.4 },
-            }}
-            className="flex h-6 items-center whitespace-nowrap rounded-full border border-gold/40 bg-espresso px-[18px] text-[10.5px] font-medium text-ivory shadow-xl"
-          >
-            Lihat Detail Produk
-          </motion.div>
-        </div>
-      )}
 
       <ProductDetailSheet activeId={activeSheetId} onClose={closeSheet} />
     </div>

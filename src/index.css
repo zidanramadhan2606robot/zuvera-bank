@@ -226,13 +226,6 @@ html[data-sheet-open] {
   overflow: hidden;
 }
 
-@media (pointer: fine) {
-  .cursor-none-zone,
-  .cursor-none-zone * {
-    cursor: none !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

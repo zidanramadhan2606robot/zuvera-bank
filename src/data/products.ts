@@ -2,6 +2,13 @@ import type { DepositTenor } from '../utils/finance'
 
 export type ProductId = 'savings' | 'giro' | 'deposito'
 
+/**
+ * URL Google Form pengajuan pembukaan rekening ZUVÉRA BANK.
+ * Dapat diganti langsung di sini atau melalui environment variable VITE_ACCOUNT_OPENING_FORM_URL.
+ */
+export const ACCOUNT_OPENING_FORM_URL: string =
+  import.meta.env.VITE_ACCOUNT_OPENING_FORM_URL || 'https://forms.gle/zuvera-bank-buka-rekening'
+
 export interface ProductSpec {
   id: ProductId
   slug: string
@@ -26,24 +33,13 @@ export interface ProductSpec {
   targetShort: string
   featured?: boolean
   highlights: { label: string; value: string }[]
+  rateTiers: { tier: string; rate: string; note?: string }[]
+  feeSchedule: { item: string; fee: string }[]
   benefits: string[]
-  characteristics?: string[]
   otherTerms: string[]
   targetAudienceDesc: string
   requirements: string[]
-  sampleBalanceTitle: string
-  sampleBalanceAmount: number
-  sampleBalanceCaption: string
-  formTitle: string
-  formSubmitLabel: string
-  nameLabel: string
-  namePlaceholder: string
-  emailLabel: string
-  emailPlaceholder: string
-  phoneLabel?: string
-  phonePlaceholder?: string
-  depositLabel: string
-  defaultDeposit: number
+  onboardingSteps: string[]
 }
 
 export const PRODUCTS: Record<ProductId, ProductSpec> = {
@@ -55,124 +51,129 @@ export const PRODUCTS: Record<ProductId, ProductSpec> = {
     shortCategory: 'TABUNGAN',
     name: 'ZUVÉRA Savings',
     tagline:
-      'Tabungan perorangan untuk kebutuhan transaksi dan penyimpanan dana sehari-hari dengan bunga dihitung dari saldo harian, dikreditkan setiap bulan, serta pembukaan rekening secara digital.',
+      'Rekening harian untuk transaksi rutin, pembayaran QRIS, dan tabungan berbunga harian tanpa potongan bulanan.',
     summary:
-      'Tabungan perorangan yang dirancang untuk kebutuhan menabung dan transaksi harian dengan perhitungan bunga dari saldo harian, biaya administrasi ringan, serta ketentuan produk yang transparan.',
-    minDeposit: 100_000,
-    minDepositLabel: 'Rp100.000',
-    minBalance: 50_000,
-    minBalanceLabel: 'Rp50.000',
-    adminFee: 3_000,
-    adminFeeLabel: 'Rp3.000 / bln',
-    adminFeeNote: 'Rp3.000 per bulan, gratis admin jika mahasiswa.',
-    interestRatePercent: 1.5,
-    interestLabel: '1,50% / thn',
-    closingFeeLabel: 'Rp25.000',
-    targetShort: 'Mahasiswa, lulusan baru, karyawan, dan profesional muda yang menginginkan rekening fleksibel.',
+      'Tabungan perorangan dengan bunga harian hingga 2,50% p.a., bebas biaya admin untuk saldo rata-rata mulai Rp500.000 atau pelajar, serta gratis 25× transfer BI-FAST setiap bulan.',
+    minDeposit: 50_000,
+    minDepositLabel: 'Rp50.000',
+    minBalance: 25_000,
+    minBalanceLabel: 'Rp25.000',
+    adminFee: 0,
+    adminFeeLabel: 'Rp0 / bln',
+    adminFeeNote: 'Rp0 (saldo rata-rata ≥ Rp500rb atau Mahasiswa; di bawah itu Rp2.500/bln)',
+    interestRatePercent: 2.5,
+    interestLabel: 'Hingga 2,50% / thn',
+    closingFeeLabel: 'Rp0 (via aplikasi/web)',
+    targetShort: 'Mahasiswa, karyawan, dan rumah tangga yang butuh rekening transaksi harian tanpa potongan admin.',
     featured: true,
     highlights: [
-      { label: 'Setoran awal', value: 'Rp100.000' },
-      { label: 'Saldo minimum', value: 'Rp50.000' },
-      { label: 'Biaya administrasi', value: 'Rp3.000 per bulan, gratis admin jika mahasiswa.' },
-      { label: 'Suku bunga', value: '1,50% / thn — Bunga dihitung harian, dikreditkan bulanan' },
-      { label: 'Biaya penutupan', value: 'Rp25.000' },
+      { label: 'Setoran awal', value: 'Rp50.000' },
+      { label: 'Saldo minimum', value: 'Rp25.000' },
+      { label: 'Biaya administrasi', value: 'Rp0 (saldo ≥ Rp500rb)' },
+      { label: 'Suku bunga', value: '0,50% - 2,50% p.a.' },
+      { label: 'Gratis BI-FAST', value: '25× / bulan' },
+    ],
+    rateTiers: [
+      { tier: 'Saldo < Rp1.000.000', rate: '0,50% p.a.', note: 'Mulai dari rupiah pertama' },
+      { tier: 'Rp1.000.000 s.d. < Rp50.000.000', rate: '2,00% p.a.', note: 'Dihitung harian, dibayar bulanan' },
+      { tier: 'Saldo ≥ Rp50.000.000', rate: '2,50% p.a.', note: 'Tier bunga tertinggi Savings Reguler' },
+    ],
+    feeSchedule: [
+      { item: 'Biaya administrasi bulanan', fee: 'Rp0 (saldo rata-rata ≥ Rp500rb) · Rp2.500 jika di bawah' },
+      { item: 'Transfer antarbank BI-FAST', fee: 'Rp0 hingga 25×/bln (selanjutnya Rp2.500)' },
+      { item: 'Tarik tunai ATM Bersama / Prima', fee: 'Rp0 hingga 10×/bln (saldo ≥ Rp1 juta)' },
+      { item: 'Iuran kartu debit Songket Edition', fee: 'Rp0' },
+      { item: 'Penutupan rekening digital', fee: 'Rp0' },
     ],
     benefits: [
-      'Persyaratan pembukaan ringan dengan setoran awal mulai Rp100.000',
-      'Biaya administrasi bulanan dan ketentuan saldo minimum disajikan transparan',
-      'Bunga dihitung dari saldo harian dan dikreditkan secara rutin setiap bulan',
-      'Pengajuan pembukaan rekening dapat disimulasikan langsung melalui kanal digital',
+      'Bunga dihitung dari saldo harian sejak rupiah pertama dan masuk otomatis ke rekening setiap akhir bulan.',
+      'Gratis tarik tunai hingga 10× per bulan di jaringan ATM Prima dan Bersama untuk saldo mulai Rp1.000.000.',
+      'Mendukung QRIS domestik serta lintas negara, ditambah kartu debit fisik dan virtual Signature Songket tanpa iuran bulanan.',
+      'Pembebasan biaya admin berlaku otomatis bagi mahasiswa maupun nasabah dengan saldo rata-rata minimal Rp500.000.',
     ],
     otherTerms: [
-      'Pajak atas bunga tabungan mengikuti ketentuan perpajakan yang berlaku di Indonesia.',
-      'Rekening yang berada di bawah saldo minimum Rp50.000 dapat dikenakan ketentuan khusus sesuai kebijakan bank.',
+      'Pajak PPh Final 20% berlaku atas bunga simpanan untuk total saldo nasabah di atas Rp7.500.000 sesuai ketentuan perpajakan Indonesia.',
+      'Simpanan dijamin Lembaga Penjamin Simpanan (LPS) hingga Rp2.000.000.000 per nasabah per bank selama suku bunga berada dalam batas TBP LPS.',
     ],
     targetAudienceDesc:
-      'Mahasiswa, lulusan baru, karyawan, dan profesional muda yang menginginkan rekening tabungan harian yang tertata.',
+      'Mahasiswa, karyawan, dan rumah tangga yang ingin menyimpan dana harian dengan bunga kompetitif tanpa potongan biaya bulanan.',
     requirements: [
-      'Warga Negara Indonesia (WNI)',
-      'Usia minimal 17 tahun',
-      'Kartu Tanda Penduduk (KTP) yang masih berlaku',
+      'Warga Negara Indonesia (WNI), usia minimal 17 tahun',
+      'e-KTP asli yang masih berlaku',
+      'NPWP (opsional bagi wajib pajak)',
       'Nomor HP dan alamat email aktif',
     ],
-    sampleBalanceTitle: 'ZUVÉRA Savings',
-    sampleBalanceAmount: 1_250_000,
-    sampleBalanceCaption: 'Suku bunga 1,50% per tahun',
-    formTitle: 'Simulasi Pembukaan Rekening',
-    formSubmitLabel: 'Buka Rekening (Simulasi)',
-    nameLabel: 'Nama lengkap',
-    namePlaceholder: 'Contoh Nasabah',
-    emailLabel: 'Email',
-    emailPlaceholder: 'contoh@email.com',
-    phoneLabel: 'Nomor HP',
-    phonePlaceholder: '08xxxxxxxxxx',
-    depositLabel: 'Rencana setoran awal',
-    defaultDeposit: 100_000,
+    onboardingSteps: [
+      'Isi data diri singkat dan pilih ZUVÉRA Savings pada formulir pengajuan.',
+      'Selesaikan verifikasi e-KTP dan biometrik dari ponsel tanpa datang ke cabang.',
+      'Lakukan setoran awal minimal Rp50.000 agar rekening dan kartu virtual langsung aktif.',
+    ],
   },
   giro: {
     id: 'giro',
     slug: 'giro',
     path: '/produk/giro',
-    category: 'Giro Usaha',
+    category: 'Giro Usaha & Korporasi',
     shortCategory: 'GIRO',
     name: 'ZUVÉRA Business Giro',
     tagline:
-      'Rekening giro yang dirancang untuk mendukung kelancaran transaksi operasional usaha yang rutin, bernilai lebih besar, serta mudah dipantau.',
+      'Rekening operasional untuk memisahkan arus kas usaha dari keuangan pribadi, lengkap dengan akses multi-pengguna.',
     summary:
-      'Rekening giro usaha yang dirancang untuk mendukung kelancaran transaksi operasional bisnis yang rutin, bernilai lebih besar, serta terpisah rapi dari rekening pribadi.',
-    minDeposit: 1_000_000,
-    minDepositLabel: 'Rp1.000.000',
-    minBalance: 500_000,
-    minBalanceLabel: 'Rp500.000',
-    adminFee: 15_000,
-    adminFeeLabel: 'Rp15.000 / bln',
-    interestRatePercent: 0.25,
-    interestLabel: '0,25%–1,00% / thn',
-    closingFeeLabel: 'Rp50.000',
-    targetShort: 'Pemilik usaha kecil, wiraswasta, dan profesional bisnis dengan frekuensi transaksi usaha aktif.',
+      'Giro bisnis untuk UMKM hingga PT/CV dengan jasa giro 0,50%-2,25% p.a., bebas biaya admin untuk saldo rata-rata mulai Rp5 juta, serta gratis 50× BI-FAST bisnis setiap bulan.',
+    minDeposit: 500_000,
+    minDepositLabel: 'Rp500.000',
+    minBalance: 250_000,
+    minBalanceLabel: 'Rp250.000',
+    adminFee: 0,
+    adminFeeLabel: 'Rp0 / bln',
+    adminFeeNote: 'Rp0 (saldo rata-rata ≥ Rp5 juta; di bawah itu Rp10.000/bln)',
+    interestRatePercent: 1.5,
+    interestLabel: '0,50% - 2,25% / thn',
+    closingFeeLabel: 'Rp25.000',
+    targetShort: 'Pemilik UMKM, wiraswasta, CV, PT, dan tim keuangan dengan frekuensi pembayaran rutin tinggi.',
     highlights: [
-      { label: 'Setoran awal', value: 'Rp1.000.000' },
-      { label: 'Saldo minimum', value: 'Rp500.000' },
-      { label: 'Biaya administrasi', value: 'Rp15.000 / bln' },
-      { label: 'Suku bunga', value: '0,25%–1,00% / thn' },
-      { label: 'Biaya penutupan', value: 'Rp50.000' },
+      { label: 'Setoran awal', value: 'Rp500rb (UMKM) · Rp1 jt (PT/CV)' },
+      { label: 'Saldo minimum', value: 'Rp250.000' },
+      { label: 'Biaya administrasi', value: 'Rp0 (saldo ≥ Rp5 juta)' },
+      { label: 'Jasa giro', value: '0,50% - 2,25% p.a.' },
+      { label: 'Gratis BI-FAST Bisnis', value: '50× / bulan' },
+    ],
+    rateTiers: [
+      { tier: 'Saldo < Rp10.000.000', rate: '0,50% p.a.', note: 'Kas operasional harian' },
+      { tier: 'Rp10.000.000 s.d. < Rp100.000.000', rate: '1,25% p.a.', note: 'Tier UMKM berkembang' },
+      { tier: 'Rp100.000.000 s.d. < Rp1.000.000.000', rate: '1,75% p.a.', note: 'Tier usaha menengah' },
+      { tier: 'Saldo ≥ Rp1.000.000.000', rate: '2,25% p.a.', note: 'Tier korporasi dan treasury' },
+    ],
+    feeSchedule: [
+      { item: 'Biaya administrasi bulanan', fee: 'Rp0 (saldo rata-rata ≥ Rp5 juta) · Rp10.000 jika di bawah' },
+      { item: 'Transfer BI-FAST Bisnis & Bulk Payroll', fee: 'Rp0 hingga 50×/bln (selanjutnya Rp2.500)' },
+      { item: 'Penerbitan buku Cek / Bilyet Giro', fee: 'Rp35.000 / buku (25 lembar)' },
+      { item: 'Integrasi QRIS Bisnis Dinamis', fee: 'Sesuai tarif MDR Bank Indonesia (0% UMI)' },
+      { item: 'e-Statement CSV/PDF & akses multi-pengguna', fee: 'Rp0' },
     ],
     benefits: [
-      'Pemisahan arus kas operasional usaha dari rekening pribadi secara terstruktur',
-      'Mendukung transaksi bisnis rutin dengan kapasitas nominal yang lebih besar',
-      'Penarikan fleksibel dengan dukungan cek atau bilyet giro (Rp50.000 / buku 25 lembar)',
-      'Laporan mutasi transaksi dan rincian biaya administrasi bulanan disajikan terbuka',
-    ],
-    characteristics: [
-      'Penarikan memakai cek atau bilyet giro',
-      'Jasa giro kompetitif sesuai saldo rata-rata harian',
-      'Fokus pada kelancaran dan ketertiban transaksi usaha',
+      'Pembayaran gaji (Bulk Payroll) dan tagihan ke banyak vendor cukup lewat satu unggahan berkas CSV.',
+      'Kontrol persetujuan berjenjang Maker-Checker-Approver menjaga pemisahan tugas tim keuangan.',
+      'Tetap mendukung penarikan menggunakan Cek dan Bilyet Giro selain kanal transaksi digital 24/7.',
+      'Ekspor mutasi e-Statement bulanan dalam format PDF dan CSV untuk mempercepat rekonsiliasi pembukuan.',
     ],
     otherTerms: [
-      'Pajak atas jasa giro mengikuti ketentuan perpajakan yang berlaku di Indonesia.',
-      'Rekening yang berada di bawah saldo minimum Rp500.000 dapat dikenakan ketentuan khusus sesuai kebijakan bank.',
+      'Setoran awal Rp500.000 berlaku bagi usaha perorangan ber-NIB; Rp1.000.000 bagi badan usaha CV atau PT.',
+      'Jasa giro dikenakan PPh Final 20% sesuai ketentuan perpajakan Indonesia dan dijamin LPS hingga Rp2.000.000.000 per nasabah per bank.',
     ],
     targetAudienceDesc:
-      'Pemilik usaha kecil, wiraswasta, dan profesional dengan aktivitas transaksi usaha aktif yang membutuhkan pencatatan kas rapi.',
+      'Pemilik UMKM, wiraswasta, dan badan usaha (CV/PT) yang membutuhkan rekening transaksi terpisah dengan kontrol persetujuan tim.',
     requirements: [
-      'Warga Negara Indonesia (WNI) / Pemilik Usaha',
-      'Usia minimal 21 tahun atau cakap hukum',
-      'Kartu Tanda Penduduk (KTP) & NPWP aktif',
-      'Nomor Induk Berusaha (NIB) / Keterangan Usaha & email aktif',
+      'e-KTP pengurus/pemilik usaha dan NPWP aktif',
+      'Nomor Induk Berusaha (NIB) atau Surat Keterangan Usaha',
+      'Akta Pendirian dan SK Kemenkumham (khusus PT/CV)',
+      'Email bisnis dan nomor HP penanggung jawab aktif',
     ],
-    sampleBalanceTitle: 'ZUVÉRA Business Giro',
-    sampleBalanceAmount: 18_500_000,
-    sampleBalanceCaption: 'Jasa giro 0,25%–1,00% per tahun · Admin Rp15.000 / bln',
-    formTitle: 'Simulasi Pembukaan Giro Usaha',
-    formSubmitLabel: 'Buka Rekening Giro (Simulasi)',
-    nameLabel: 'Nama pemilik / usaha',
-    namePlaceholder: 'CV Arta Mandiri',
-    emailLabel: 'Email bisnis',
-    emailPlaceholder: 'keuangan@usaha.id',
-    phoneLabel: 'Nomor HP penanggung jawab',
-    phonePlaceholder: '08xxxxxxxxxx',
-    depositLabel: 'Rencana setoran awal',
-    defaultDeposit: 1_000_000,
+    onboardingSteps: [
+      'Siapkan NIB/NPWP lalu isi profil usaha pada formulir pengajuan Business Giro.',
+      'Tim Relationship Manager bisnis ZUVÉRA memverifikasi kelengkapan dokumen perusahaan.',
+      'Rekening aktif dan Anda dapat langsung mengatur peran Maker-Checker untuk tim keuangan.',
+    ],
   },
   deposito: {
     id: 'deposito',
@@ -182,58 +183,64 @@ export const PRODUCTS: Record<ProductId, ProductSpec> = {
     shortCategory: 'DEPOSITO',
     name: 'ZUVÉRA Time Deposit',
     tagline:
-      'Simpanan berjangka dengan pilihan tenor tetap dan suku bunga lebih tinggi dibandingkan tabungan reguler, bebas biaya administrasi bulanan.',
+      'Simpanan berjangka berbunga tetap dengan pencairan fleksibel tanpa potongan dana pokok.',
     summary:
-      'Simpanan berjangka dengan pilihan tenor tetap 1, 3, 6, dan 12 bulan serta imbal hasil lebih tinggi hingga 3,50% per tahun tanpa biaya administrasi bulanan.',
-    minDeposit: 5_000_000,
-    minDepositLabel: 'Rp5.000.000',
+      'e-Deposito dengan suku bunga tetap 3,50%-4,25% p.a. untuk tenor 1 hingga 12 bulan, penempatan mulai Rp1.000.000, bebas biaya admin, dan Rp0 penalti pokok.',
+    minDeposit: 1_000_000,
+    minDepositLabel: 'Rp1.000.000',
     minBalance: null,
-    minBalanceLabel: 'Rp5.000.000',
+    minBalanceLabel: 'Rp1.000.000',
     adminFee: 0,
     adminFeeLabel: 'Rp0',
-    interestRatePercent: 3.5,
-    interestLabel: 'Hingga 3,50% / thn',
-    closingFeeLabel: 'Penalti 1% pencairan dini',
+    interestRatePercent: 4.25,
+    interestLabel: '3,50% - 4,25% / thn',
+    closingFeeLabel: 'Rp0 penalti pokok',
     tenorLabel: '1, 3, 6, 12 bln',
-    maturityOption: 'ARO / Non-ARO',
-    targetShort: 'Karyawan, profesional, dan pemilik usaha dengan dana cadangan yang dapat ditempatkan berjangka.',
+    maturityOption: 'Non-ARO / ARO Pokok / ARO+Bunga',
+    targetShort: 'Individu, keluarga, maupun kas perusahaan yang mengincar imbal hasil tetap di batas aman LPS.',
     highlights: [
-      { label: 'Min. penempatan', value: 'Rp5.000.000' },
+      { label: 'Min. penempatan', value: 'Rp1.000.000' },
       { label: 'Pilihan tenor', value: '1, 3, 6, 12 bln' },
-      { label: 'Biaya administrasi', value: 'Rp0' },
-      { label: 'Suku bunga', value: 'Hingga 3,50%' },
-      { label: 'Jatuh tempo', value: 'ARO / Non-ARO' },
+      { label: 'Suku bunga', value: '3,50% - 4,25% p.a.' },
+      { label: 'Penalti pencairan dini', value: 'Rp0 potongan pokok' },
+      { label: 'Penjaminan', value: '100% Dijamin LPS' },
+    ],
+    rateTiers: [
+      { tier: 'Tenor 1 Bulan', rate: '3,50% p.a.', note: 'Untuk dana cadangan jangka pendek' },
+      { tier: 'Tenor 3 Bulan', rate: '3,75% p.a.', note: 'Cocok untuk kas kuartalan' },
+      { tier: 'Tenor 6 Bulan', rate: '4,00% p.a.', note: 'Untuk target simpanan semesteran' },
+      { tier: 'Tenor 12 Bulan', rate: '4,25% p.a.', note: 'Suku bunga tertinggi di plafon LPS' },
+    ],
+    feeSchedule: [
+      { item: 'Pembukaan dan administrasi e-Deposito', fee: 'Rp0' },
+      { item: 'Penerbitan e-Bilyet digital', fee: 'Rp0' },
+      { item: 'Penalti pokok pencairan sebelum jatuh tempo', fee: 'Rp0 (pokok kembali 100%)' },
+      { item: 'Ubah instruksi jatuh tempo (Non-ARO / ARO)', fee: 'Rp0' },
+      { item: 'Fasilitas Back-to-Back Cash Collateral', fee: 'Hingga 90% nilai bilyet' },
     ],
     benefits: [
-      'Imbal hasil tetap hingga 3,50% per tahun sesuai pilihan tenor penempatan dana',
-      'Bebas biaya administrasi bulanan (Rp0) selama masa penempatan berlangsung',
-      'Pilihan jangka waktu fleksibel mulai 1, 3, 6, hingga 12 bulan',
-      'Tersedia opsi perpanjangan otomatis (ARO) atau pencairan pokok ke rekening tujuan',
+      'Pencairan sebelum tanggal jatuh tempo mengembalikan 100% dana pokok; hanya bunga pada bulan berjalan yang tidak dibayarkan.',
+      'Tiga pilihan instruksi jatuh tempo: Non-ARO, ARO Pokok, atau ARO Pokok + Bunga (compounding).',
+      'Bilyet deposito dapat dijadikan agunan fasilitas kredit tunai (Back-to-Back Cash Collateral) hingga 90% tanpa memecah pokok.',
+      'e-Bilyet diterbitkan langsung di aplikasi segera setelah penempatan efektif.',
     ],
     otherTerms: [
-      'Pajak atas bunga deposito mengikuti ketentuan perpajakan yang berlaku di Indonesia.',
-      'Pencairan dana sebelum tanggal jatuh tempo mengikuti ketentuan deposito berjangka yang berlaku.',
-      'Pencairan deposito sebelum tanggal jatuh tempo dikenakan penalti sebesar 1% dari nominal penempatan.',
+      'Bunga deposito dikenakan PPh Final 20% sesuai PP No. 123/2015 bagi nasabah dengan total simpanan di atas Rp7.500.000.',
+      'Penempatan deposito Rupiah hingga Rp2.000.000.000 per nasabah per bank dijamin penuh oleh LPS.',
     ],
     targetAudienceDesc:
-      'Karyawan, profesional, dan pemilik usaha yang memiliki dana cadangan untuk ditempatkan secara terencana dalam jangka waktu tertentu.',
+      'Nasabah individu, keluarga, dan pengelola kas perusahaan yang menyimpan dana mengendap dengan bunga tetap dan kepastian jaminan LPS.',
     requirements: [
-      'Warga Negara Indonesia (WNI)',
-      'Usia minimal 17 tahun',
-      'Kartu Tanda Penduduk (KTP) yang masih berlaku',
-      'Rekening sumber dana (Savings / Giro) & email aktif',
+      'Warga Negara Indonesia (WNI) atau Badan Usaha terdaftar',
+      'Memiliki rekening sumber dana ZUVÉRA Savings atau Business Giro',
+      'e-KTP yang masih berlaku dan NPWP (bila ada)',
+      'Penempatan awal minimal Rp1.000.000',
     ],
-    sampleBalanceTitle: 'ZUVÉRA Time Deposit',
-    sampleBalanceAmount: 5_175_000,
-    sampleBalanceCaption: 'Tenor 12 bulan · Suku bunga 2,75%–3,50% per tahun · Admin Rp0',
-    formTitle: 'Simulasi Penempatan Deposito',
-    formSubmitLabel: 'Ajukan Deposito (Simulasi)',
-    nameLabel: 'Nama lengkap',
-    namePlaceholder: 'Contoh Nasabah',
-    emailLabel: 'Email',
-    emailPlaceholder: 'contoh@email.com',
-    depositLabel: 'Nominal penempatan',
-    defaultDeposit: 5_000_000,
+    onboardingSteps: [
+      'Tentukan nominal penempatan, pilihan tenor (1-12 bulan), dan instruksi jatuh tempo.',
+      'Konfirmasi rekening sumber dana pada formulir penempatan e-Deposito.',
+      'e-Bilyet terbit otomatis dan bunga mulai terhitung sejak tanggal penempatan efektif.',
+    ],
   },
 }
 
@@ -249,110 +256,161 @@ export interface SavingsVariant {
   badge: string
   available: boolean
   description: string
-  specs?: { label: string; value: string }[]
-  bullets?: string[]
-  audience?: string
+  specs: { label: string; value: string }[]
+  audience: string
 }
 
 export const SAVINGS_VARIANTS: SavingsVariant[] = [
   {
     id: 'reguler',
-    name: 'Tabungan Reguler',
-    badge: 'TERSEDIA SEKARANG',
+    name: 'ZUVÉRA Savings Reguler',
+    badge: 'REKENING UTAMA',
     available: true,
-    description: 'Tabungan harian yang tertata, produk inti ZUVÉRA Savings.',
+    description:
+      'Rekening serbaguna untuk gaji, belanja QRIS, dan transfer harian bebas potongan bulanan.',
     specs: [
-      { label: 'Setoran awal', value: 'Rp100.000' },
-      { label: 'Saldo minimum', value: 'Rp50.000' },
-      { label: 'Biaya admin', value: 'Rp3.000 / bln, gratis admin jika mahasiswa' },
-      { label: 'Suku bunga', value: '1,50% / thn' },
+      { label: 'Setoran awal', value: 'Rp50.000' },
+      { label: 'Biaya admin', value: 'Rp0 (saldo ≥ Rp500rb)' },
+      { label: 'Suku bunga', value: 'Hingga 2,50% p.a.' },
+      { label: 'Gratis BI-FAST', value: '25× / bulan' },
     ],
+    audience: 'Karyawan, profesional muda, dan kebutuhan transaksi harian.',
   },
   {
     id: 'impian',
-    name: 'Tabungan Impian',
-    badge: 'Rencana pengembangan',
-    available: false,
-    description: 'Menabung per tujuan, misalnya dana darurat, kuliah, atau liburan.',
-    bullets: [
-      'Pilih tujuan menabung sendiri',
-      'Simulasi target dan perkiraan lama menabung',
-      'Tampilan progres contoh menuju target',
+    name: 'ZUVÉRA Impian',
+    badge: 'GOAL & AUTODEBIT',
+    available: true,
+    description:
+      'Tabungan berjangka autodebit per kantong tujuan seperti dana darurat, pendidikan, atau perjalanan.',
+    specs: [
+      { label: 'Setoran rutin', value: 'Mulai Rp100.000 / bln' },
+      { label: 'Pilihan tenor', value: '6 - 60 bulan' },
+      { label: 'Biaya admin', value: 'Rp0 / bulan' },
+      { label: 'Suku bunga', value: '3,25% p.a.' },
     ],
-    audience: 'Mahasiswa dan profesional muda dengan target tertentu.',
+    audience: 'Nasabah yang ingin menabung rutin secara otomatis sesuai target.',
   },
   {
     id: 'prestise',
-    name: 'Tabungan Prestise',
-    badge: 'Rencana pengembangan',
-    available: false,
-    description: 'Untuk nasabah dengan saldo besar yang menginginkan layanan lebih istimewa.',
-    bullets: [
-      'Bunga bertingkat sesuai besar saldo',
-      'Tampilan layanan yang lebih eksklusif',
-      'Cocok untuk dana cadangan jangka panjang',
+    name: 'ZUVÉRA Prestise',
+    badge: 'PRIORITY WEALTH',
+    available: true,
+    description:
+      'Layanan prioritas dengan kartu fisik Anodized Metal Songket, kurs valas khusus, dan Relationship Manager.',
+    specs: [
+      { label: 'Min. saldo gabungan', value: 'Rp250.000.000' },
+      { label: 'Biaya admin', value: 'Rp0 / bulan' },
+      { label: 'Suku bunga', value: '3,50% p.a.' },
+      { label: 'BI-FAST & ATM', value: 'Gratis tanpa batas' },
     ],
-    audience: 'Nasabah dengan saldo besar.',
+    audience: 'Nasabah prioritas, eksekutif, dan pemilik usaha mapan.',
   },
   {
     id: 'tunas',
-    name: 'Tabungan Tunas',
-    badge: 'Rencana pengembangan',
-    available: false,
-    description: 'Untuk remaja dan anak yang belajar menabung sejak dini.',
-    bullets: [
-      'Dibuka dengan didampingi wali',
-      'Persyaratan disesuaikan dengan usia',
-      'Membiasakan menabung dan memantau saldo',
+    name: 'ZUVÉRA Tunas',
+    badge: 'PELAJAR & MAHASISWA',
+    available: true,
+    description:
+      'Tabungan khusus usia di bawah 23 tahun tanpa setoran awal, tanpa saldo mengendap, dan gratis admin selamanya.',
+    specs: [
+      { label: 'Setoran awal', value: 'Rp0' },
+      { label: 'Saldo minimum', value: 'Rp0' },
+      { label: 'Biaya admin', value: 'Rp0 selamanya' },
+      { label: 'Suku bunga', value: '2,00% p.a.' },
     ],
-    audience: 'Remaja, anak, dan orang tua atau wali.',
+    audience: 'Mahasiswa, pelajar, dan anak (< 17 thn dengan kendali orang tua).',
+  },
+]
+
+export interface CompetitorComparisonRow {
+  metric: string
+  himbaraAvg: string
+  zuveraValue: string
+  highlight?: boolean
+}
+
+export const HIMBARA_COMPARISON_ROWS: CompetitorComparisonRow[] = [
+  {
+    metric: 'Bunga Tabungan Reguler',
+    himbaraAvg: '0,00% - 0,75% p.a.',
+    zuveraValue: '0,50% - 2,50% p.a.',
+    highlight: true,
+  },
+  {
+    metric: 'Biaya Admin + Kartu Bulanan',
+    himbaraAvg: 'Rp15.000 - Rp22.000 / bln',
+    zuveraValue: 'Rp0 (saldo ≥ Rp500rb / Mahasiswa)',
+    highlight: true,
+  },
+  {
+    metric: 'Transfer Antarbank BI-FAST',
+    himbaraAvg: 'Rp2.500 / transaksi',
+    zuveraValue: 'Gratis 25×/bln (Savings) · 50×/bln (Giro)',
+  },
+  {
+    metric: 'Suku Bunga Deposito (12 Bln)',
+    himbaraAvg: '2,50% - 3,00% p.a.',
+    zuveraValue: '4,25% p.a. (Plafon Maks. LPS)',
+    highlight: true,
+  },
+  {
+    metric: 'Pencairan Dini Deposito',
+    himbaraAvg: 'Penalti 0,5% - 1,0% pokok',
+    zuveraValue: 'Rp0 Penalti Pokok (pokok kembali 100%)',
+  },
+  {
+    metric: 'Jasa Giro Usaha & Admin',
+    himbaraAvg: '0,00% - 1,50% · Admin Rp25-35rb',
+    zuveraValue: '0,50% - 2,25% · Admin Rp0 (≥ Rp5 jt)',
+  },
+  {
+    metric: 'Perlindungan Dana LPS',
+    himbaraAvg: 'Dijamin LPS (maks. Rp2 Miliar)',
+    zuveraValue: '100% Dijamin LPS (semua rate ≤ 4,25%)',
   },
 ]
 
 export const BANK_ADVANTAGES = [
   {
-    id: 'elegant',
-    title: 'Pengalaman Perbankan Elegan',
-    mobileTitle: 'Elegant Banking Experience',
+    id: 'lps-yield',
+    title: 'Bunga Maksimal dalam Batas LPS',
     description:
-      'Antarmuka perbankan digital yang tenang, profesional, dan konsisten agar pengelolaan simpanan harian terasa nyaman serta bebas gangguan visual.',
+      'Suku bunga tabungan, giro, dan deposito hingga 4,25% p.a. seluruhnya masuk dalam batas Tingkat Bunga Penjaminan LPS hingga Rp2 Miliar per nasabah.',
   },
   {
-    id: 'flexible',
-    title: 'Simpanan Fleksibel',
-    mobileTitle: 'Flexible Savings',
+    id: 'zero-leakage',
+    title: 'Tanpa Potongan Bulanan',
     description:
-      'Rangkaian produk tabungan harian, giro operasional usaha, hingga deposito berjangka dengan pilihan tenor 1 hingga 12 bulan sesuai horizon dana Anda.',
+      'Biaya admin rekening dan iuran kartu Rp0, ditambah kuota gratis transfer BI-FAST hingga 50× setiap bulan agar saldo tidak berkurang oleh biaya rutin.',
   },
   {
     id: 'transparent',
-    title: 'Informasi Transparan',
-    mobileTitle: 'Transparent Information',
+    title: 'Tarif & Pajak Ditampilkan di Depan',
     description:
-      'Suku bunga tahunan, setoran awal, saldo minimum, dan biaya administrasi bulanan disajikan secara terbuka di setiap halaman katalog maupun detail produk.',
+      'Setiap jenjang suku bunga, potongan PPh Final 20%, dan syarat pembebasan admin tertulis lengkap sebelum Anda membuka rekening.',
   },
   {
     id: 'digital',
-    title: 'Layanan Digital Praktis',
-    mobileTitle: 'Convenient Digital Services',
+    title: 'Pengajuan & Transaksi 24/7',
     description:
-      'Akses perbandingan produk, kalkulator proyeksi bunga, hingga simulasi pembukaan rekening langsung dari satu kanal web tanpa langkah berlapis.',
+      'Buka rekening lewat e-KYC, tempatkan e-Deposito mulai Rp1 juta, hingga kelola payroll CSV kapan saja tanpa perlu antre di kantor cabang.',
   },
   {
     id: 'customer',
-    title: 'Berorientasi Nasabah',
-    mobileTitle: 'Customer-Oriented',
+    title: 'Tersedia untuk Pelajar hingga Korporasi',
     description:
-      'Disusun untuk menjawab kebutuhan mahasiswa, lulusan baru, profesional muda, karyawan, dan pemilik usaha kecil melalui bahasa yang lugas.',
+      'Mulai dari ZUVÉRA Tunas tanpa saldo mengendap bagi pelajar sampai ZUVÉRA Prestise dan Business Giro untuk kebutuhan bisnis.',
   },
 ]
 
 export const BANK_IDENTITY = [
-  { label: 'Nama bank', value: 'ZUVÉRA BANK' },
+  { label: 'Nama institusi', value: 'PT Bank Zuvéra Indonesia Tbk (ZUVÉRA BANK)' },
   { label: 'Tagline institusi', value: 'A Legacy of Trust. A Future of Possibilities.' },
-  { label: 'Jenis bank', value: 'Bank Konvensional Digital' },
-  { label: 'Model layanan', value: 'Digital-first banking' },
-  { label: 'Fokus produk', value: 'Tabungan, Giro Usaha & Deposito Berjangka' },
+  { label: 'Kategori bank', value: 'Bank Umum Konvensional Digital-First' },
+  { label: 'Kantor pusat', value: 'Menara Zuvéra, Jl. Jend. Sudirman, Palembang' },
+  { label: 'Layanan nasabah', value: 'ZUVÉRA Care 24/7 · 1500-988 · halo@zuverabank.id' },
+  { label: 'Perlindungan dana', value: 'Peserta Penjaminan LPS (maks. Rp2 Miliar · TBP ≤ 4,25% p.a.)' },
 ]
 
 export const SERVICE_SEGMENTS = [
@@ -360,49 +418,49 @@ export const SERVICE_SEGMENTS = [
     id: 'profesional',
     title: 'Profesional Muda',
     description:
-      'Pengelolaan gaji bulanan, dana darurat harian, serta penempatan likuiditas yang rapi melalui satu alur digital.',
+      'Rekening harian bebas biaya admin dengan gratis 25× BI-FAST per bulan dan kantong autodebit ZUVÉRA Impian 3,25% p.a.',
   },
   {
     id: 'karyawan',
-    title: 'Karyawan',
+    title: 'Karyawan & Keluarga',
     description:
-      'Kombinasi tabungan rutin berbiaya ringan dan deposito berjangka dengan tenor tetap 1 hingga 12 bulan.',
+      'Gabungan rekening gaji tanpa potongan bulanan dan e-Deposito hingga 4,25% p.a. mulai Rp1 juta tanpa penalti pokok.',
   },
   {
     id: 'mahasiswa',
-    title: 'Mahasiswa',
+    title: 'Mahasiswa & Pelajar',
     description:
-      'Rekening tabungan perorangan dengan setoran awal terjangkau Rp100.000 dan bebas biaya administrasi bulanan.',
+      'ZUVÉRA Tunas untuk usia di bawah 23 tahun dengan setoran awal Rp0, tanpa saldo mengendap, bebas admin selamanya, dan bunga 2,00% p.a.',
   },
   {
-    id: 'lulusan',
-    title: 'Lulusan Perguruan Tinggi',
+    id: 'prioritas',
+    title: 'Nasabah Prioritas (Prestise)',
     description:
-      'Langkah awal membangun disiplin menabung saat memasuki fase awal karier dengan informasi biaya yang mudah dipahami.',
+      'Layanan khusus untuk saldo gabungan mulai Rp250 juta dengan bunga 3,50% p.a., bebas biaya BI-FAST dan ATM tanpa batas, serta Kartu Metal Songket.',
   },
 ]
 
 export const DIGITAL_PILLARS = [
   {
-    title: 'Transparansi Penuh',
+    title: 'Pembukaan Rekening & e-KYC Cepat',
     description:
-      'Seluruh suku bunga tahunan, setoran awal, saldo minimum, dan biaya penutupan rekening dijabarkan lugas tanpa istilah tersembunyi.',
+      'Verifikasi e-KTP dan biometrik dilakukan langsung dari ponsel sehingga nasabah perorangan maupun usaha tidak perlu antre di kantor cabang.',
   },
   {
-    title: 'Akses Digital Menyeluruh',
+    title: 'Jaringan Pembayaran Nasional & Keamanan Berlapis',
     description:
-      'Perbandingan produk, simulasi pembukaan rekening, dan rincian persyaratan nasabah tersedia langsung dalam satu ekosistem web.',
+      'Terhubung ke BI-FAST, QRIS domestik dan lintas negara, serta ATM Prima/Bersama dengan autentikasi biometrik dan persetujuan Maker-Checker.',
   },
   {
-    title: 'Fleksibilitas Simpanan',
+    title: 'Pendampingan ZUVÉRA Care 24/7',
     description:
-      'Pilihan tabungan harian, rekening giro untuk aktivitas usaha, hingga deposito berjangka dengan imbal hasil hingga 3,50% per tahun.',
+      'Tim layanan nasabah siaga sepanjang hari melalui panggilan 1500-988 dan email halo@zuverabank.id untuk transaksi individu maupun korporasi.',
   },
 ]
 
 export const DEPOSIT_TIER_CARDS: { tenor: DepositTenor; label: string; rateLabel: string }[] = [
-  { tenor: 1, label: '1 bulan', rateLabel: '2,75%' },
-  { tenor: 3, label: '3 bulan', rateLabel: '3,00%' },
-  { tenor: 6, label: '6 bulan', rateLabel: '3,25%' },
-  { tenor: 12, label: '12 bulan', rateLabel: '3,50%' },
+  { tenor: 1, label: '1 bulan', rateLabel: '3,50%' },
+  { tenor: 3, label: '3 bulan', rateLabel: '3,75%' },
+  { tenor: 6, label: '6 bulan', rateLabel: '4,00%' },
+  { tenor: 12, label: '12 bulan', rateLabel: '4,25%' },
 ]

@@ -2,7 +2,7 @@ import { ChevronRight, Menu, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { useSimulation } from '../../context/SimulationContext'
+import { useOnboarding } from '../../context/useOnboarding'
 import { ZuveraLogo } from '../brand/ZuveraLogo'
 
 const NAV_ITEMS = [
@@ -13,7 +13,7 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const { pathname } = useLocation()
-  const { openModal } = useSimulation()
+  const { openModal } = useOnboarding()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const prefersReducedMotion = useReducedMotion()
 
@@ -43,9 +43,9 @@ export function Navbar() {
           initial={prefersReducedMotion ? false : { opacity: 0.001, y: -150 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: 'tween', duration: 1, ease: [0, -0.02, 0, 0.98] }}
-          className="pointer-events-auto mx-auto flex h-16 w-[95%] items-center justify-between rounded-[12px] border border-gold/25 bg-espresso/80 px-3.5 text-ivory shadow-[0_14px_34px_-12px_rgba(30,20,16,0.55)] backdrop-blur-xl md:h-[72px] md:w-[97%] md:rounded-[24px] md:px-6 lg:px-8"
+          className="pointer-events-auto mx-auto flex h-16 w-[95%] items-center justify-between rounded-[12px] border border-gold/25 bg-espresso/80 px-3.5 text-ivory shadow-[0_14px_34px_-12px_rgba(30,20,16,0.55)] backdrop-blur-xl md:grid md:h-[72px] md:w-[97%] md:grid-cols-[1fr_auto_1fr] md:items-center md:rounded-[24px] md:px-6 lg:px-8"
         >
-          <Link to="/" aria-label="Beranda ZUVÉRA BANK" className="shrink-0">
+          <Link to="/" aria-label="Beranda ZUVÉRA BANK" className="shrink-0 md:justify-self-start">
             <span className="md:hidden">
               <ZuveraLogo variant="dark" size="sm" />
             </span>
@@ -55,7 +55,10 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label="Navigasi Utama" className="hidden items-center gap-7 md:flex lg:gap-9">
+          <nav
+            aria-label="Navigasi Utama"
+            className="hidden items-center gap-7 md:flex md:justify-self-center lg:gap-10"
+          >
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.path)
               return (
@@ -79,7 +82,7 @@ export function Navbar() {
           </nav>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex md:items-center">
+          <div className="hidden md:flex md:items-center md:justify-self-end">
             <motion.button
               type="button"
               onClick={() => openModal('savings')}
@@ -183,13 +186,13 @@ export function Navbar() {
                   }}
                   className="btn-gold-glow mt-6 w-full cursor-pointer rounded-[14px] py-3.5 text-sm font-semibold text-espresso"
                 >
-                  Buka Rekening (Simulasi)
+                  Buka Rekening
                 </button>
               </nav>
 
               <p className="mx-auto max-w-xs pb-2 text-center text-xs leading-relaxed text-ink-dark-muted">
-                <strong className="font-semibold text-champagne">ZUVÉRA</strong> BANK adalah bank
-                fiktif untuk keperluan proyek akademik.
+                <strong className="font-semibold text-champagne">ZUVÉRA Care 24/7</strong> · 1500-988
+                · halo@zuverabank.id
               </p>
             </motion.div>
           </div>

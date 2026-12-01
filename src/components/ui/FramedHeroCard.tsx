@@ -1,8 +1,7 @@
-import { Landmark } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { ZuveraMark } from '../brand/ZuveraLogo'
 import { KineticRevealText, type TextSegment } from '../motion/KineticRevealText'
-import { WarmAtmosphereBg } from '../motion/WarmAtmosphereBg'
 import { OptimizedImage, type OptimizedImageName } from './OptimizedImage'
 
 interface FramedHeroCardProps {
@@ -31,8 +30,8 @@ function splitTitleSegments(title: string): TextSegment[] {
 }
 
 /**
- * Editorial dark rounded-shell hero (`97%` width, `24px` radius on md+) with WebP OptimizedImage
- * backdrop, shader-backed eyebrow pill, kinetic serif display reveal, and warm espresso overlays.
+ * Full-bleed dark editorial hero with WebP OptimizedImage backdrop, plain tracked eyebrow,
+ * kinetic display reveal, and warm espresso overlays.
  */
 export function FramedHeroCard({
   backgroundImage,
@@ -51,7 +50,7 @@ export function FramedHeroCard({
   const segments = titleSegments ?? splitTitleSegments(title)
 
   return (
-    <section className="section-shell-dark relative min-h-[420px] overflow-clip pt-28 pb-16 md:pt-32 lg:min-h-[470px]">
+    <section className="section-shell-dark relative min-h-[420px] overflow-clip pb-16 pt-28 md:pt-32 lg:min-h-[470px]">
       <div className="pointer-events-none absolute inset-0">
         <OptimizedImage
           name={resolvedImageName}
@@ -89,10 +88,9 @@ export function FramedHeroCard({
 
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="relative inline-flex items-center gap-2 overflow-clip rounded-full border border-gold/35 bg-cocoa/85 px-4 py-1.5">
-              <WarmAtmosphereBg variant="pill" />
-              <Landmark className="relative z-10 h-3.5 w-3.5 text-champagne" strokeWidth={1.75} />
-              <span className="relative z-10 text-[11px] font-semibold uppercase tracking-[0.16em] text-champagne">
+            <div className="inline-flex items-center gap-2.5">
+              <ZuveraMark variant="dark" className="h-4 w-4" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne">
                 {eyebrow}
               </span>
             </div>
@@ -122,7 +120,7 @@ export function FramedHeroCard({
 
           {rightNote && (
             <div className="shrink-0 self-start lg:self-end lg:text-right">
-              <p className="inline-flex items-center rounded-full border border-gold/25 bg-espresso/60 px-4 py-2 text-xs text-ink-dark-muted backdrop-blur-md">
+              <p className="border-l border-gold/45 pl-3.5 text-xs leading-relaxed text-ink-dark-muted lg:border-l-0 lg:border-r lg:pl-0 lg:pr-3.5">
                 {rightNote}
               </p>
             </div>

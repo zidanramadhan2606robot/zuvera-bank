@@ -1,14 +1,13 @@
-import { ArrowDown } from 'lucide-react'
+import { ArrowDown, CheckCircle2, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { KineticRevealText } from '../components/motion/KineticRevealText'
-import { WarmAtmosphereBg } from '../components/motion/WarmAtmosphereBg'
 import { SavingsVariantsSection } from '../components/products/SavingsVariantsSection'
 import { FramedHeroCard } from '../components/ui/FramedHeroCard'
-import { useSimulation } from '../context/SimulationContext'
-import { PRODUCT_LIST } from '../data/products'
+import { useOnboarding } from '../context/useOnboarding'
+import { HIMBARA_COMPARISON_ROWS, PRODUCT_LIST } from '../data/products'
 
 export function KatalogProdukPage() {
-  const { openModal } = useSimulation()
+  const { openModal } = useOnboarding()
 
   return (
     <div className="flex flex-col gap-2.5">
@@ -17,15 +16,15 @@ export function KatalogProdukPage() {
         backgroundImage="/images/hero-teller.jpg"
         eyebrow="PRODUK SIMPANAN"
         title="Katalog Produk Simpanan"
-        description="Pilih produk simpanan ZUVÉRA BANK yang paling selaras dengan kebutuhan harian, arus kas usaha, atau rencana penempatan dana jangka panjang Anda. Seluruh bunga, biaya administrasi, dan ketentuan disajikan terbuka."
-        rightNote="3 Produk Utama · Informasi Transparan"
+        description="Tiga produk simpanan untuk transaksi harian, arus kas bisnis, dan penempatan berjangka dengan suku bunga efektif dalam batas penjaminan LPS."
+        rightNote="Dijamin LPS hingga Rp2 Miliar · Pengajuan 100% digital"
         actions={
           <button
             type="button"
             onClick={() => openModal('savings')}
-            className="btn-gold-glow inline-flex cursor-pointer items-center justify-center rounded-[14px] px-6 py-3 text-xs font-semibold tracking-wide"
+            className="btn-gold-glow inline-flex cursor-pointer items-center justify-center rounded-[8px] px-6 py-3 text-xs font-semibold tracking-wide text-espresso"
           >
-            Simulasi Buka Rekening
+            Buka Rekening Sekarang
           </button>
         }
       />
@@ -44,14 +43,11 @@ export function KatalogProdukPage() {
                 ]}
                 className="font-display text-3xl font-semibold text-espresso md:text-4xl"
               />
-              <p className="mt-2 max-w-xl text-sm text-ink-muted">
-                Bandingkan setoran awal, saldo minimum, biaya administrasi, dan suku bunga indikatif
-                dari ketiga rekening simpanan ZUVÉRA BANK.
-              </p>
             </div>
-            <span className="self-start rounded-full border border-taupe bg-tint px-4 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-bronze md:self-auto">
-              SIMULASI AKADEMIK
-            </span>
+            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+              <span>Suku Bunga Efektif · Dijamin LPS</span>
+            </p>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:mt-10 lg:grid-cols-3">
@@ -60,28 +56,24 @@ export function KatalogProdukPage() {
               return (
                 <article
                   key={prod.id}
-                  className={`relative flex flex-col justify-between overflow-clip rounded-[24px] p-6 sm:p-7 ${
+                  className={`relative flex flex-col justify-between overflow-clip rounded-[16px] p-6 sm:p-7 ${
                     featured
-                      ? 'border border-gold/50 bg-espresso text-ivory shadow-xl'
+                      ? 'border border-gold/45 bg-espresso text-ivory shadow-xl'
                       : 'border border-taupe bg-cream text-espresso'
                   }`}
                 >
-                  {featured && <WarmAtmosphereBg variant="pill" />}
-
                   <div className="relative z-10">
-                    <span
-                      className={`inline-block rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider ${
-                        featured
-                          ? 'border border-gold/40 bg-umber/80 text-champagne'
-                          : 'border border-taupe bg-tint text-bronze'
+                    <p
+                      className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                        featured ? 'text-champagne' : 'text-bronze'
                       }`}
                     >
                       <span className="md:hidden">{prod.shortCategory}</span>
                       <span className="hidden md:inline">{prod.category}</span>
-                    </span>
+                    </p>
 
                     <h3
-                      className={`mt-3 font-display text-2xl font-semibold ${
+                      className={`mt-2.5 font-display text-2xl font-semibold ${
                         featured ? 'text-ivory' : 'text-espresso'
                       }`}
                     >
@@ -101,7 +93,7 @@ export function KatalogProdukPage() {
                         href="#varian-tabungan"
                         className="mt-3 inline-flex items-center gap-1 border-b border-gold/70 pb-0.5 text-[11px] font-medium text-champagne hover:text-ivory"
                       >
-                        <span>4 varian tabungan</span>
+                        <span>4 varian tabungan aktif</span>
                         <ArrowDown className="h-3 w-3" strokeWidth={2} />
                       </a>
                     )}
@@ -181,11 +173,11 @@ export function KatalogProdukPage() {
                       }`}
                     >
                       <p
-                        className={`text-[10px] font-semibold uppercase tracking-wider ${
+                        className={`text-[11px] font-semibold uppercase tracking-wider ${
                           featured ? 'text-champagne' : 'text-bronze'
                         }`}
                       >
-                        {prod.id === 'deposito' ? 'TARGET NASABAH' : 'Cocok untuk'}
+                        {prod.id === 'deposito' ? 'Target nasabah' : 'Cocok untuk'}
                       </p>
                       <p
                         className={`mt-1 text-xs leading-relaxed ${
@@ -199,9 +191,9 @@ export function KatalogProdukPage() {
 
                   <Link
                     to={prod.path}
-                    className={`relative z-10 mt-6 block w-full rounded-[14px] py-3 text-center text-[11px] font-semibold uppercase tracking-widest transition-colors ${
+                    className={`relative z-10 mt-6 block w-full rounded-[8px] py-3 text-center text-[11px] font-semibold uppercase tracking-widest transition-colors ${
                       featured
-                        ? 'btn-gold-glow'
+                        ? 'btn-gold-glow text-espresso'
                         : 'bg-umber text-ivory hover:bg-espresso'
                     }`}
                   >
@@ -218,10 +210,6 @@ export function KatalogProdukPage() {
               )
             })}
           </div>
-
-          <p className="mt-6 text-center font-display text-xs italic text-ink-muted">
-            Angka suku bunga, biaya administrasi, dan setoran bersifat asumsi simulasi akademik.
-          </p>
         </div>
       </section>
 
@@ -230,8 +218,63 @@ export function KatalogProdukPage() {
         <SavingsVariantsSection />
       </div>
 
-      {/* 4. Light Panduan Memilih Simpanan */}
+      {/* 4. Benchmark Table: ZUVÉRA vs Rata-Rata Bank Himbara & Konvensional */}
       <section className="bg-ivory py-16 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-bronze">
+              BENCHMARK NILAI NASABAH
+            </p>
+            <KineticRevealText
+              as="h2"
+              surface="light"
+              segments={[
+                { text: 'ZUVÉRA vs Rata-Rata ' },
+                { text: 'Bank Himbara', accent: true },
+              ]}
+              className="mt-2 font-display text-3xl font-semibold text-espresso md:text-4xl"
+            />
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+              Perbandingan langsung suku bunga, biaya bulanan, transfer antarbank, dan ketentuan
+              deposito terhadap rata-rata bank konvensional di Indonesia.
+            </p>
+          </div>
+
+          <div className="mt-10 overflow-x-auto rounded-[16px] border border-taupe bg-cream shadow-sm">
+            <table className="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b border-taupe bg-sand/55">
+                  <th className="px-6 py-4 font-semibold text-espresso">Parameter Layanan</th>
+                  <th className="px-6 py-4 font-medium text-ink-muted">
+                    Rata-Rata Himbara &amp; Konvensional
+                  </th>
+                  <th className="px-6 py-4 font-semibold text-espresso">ZUVÉRA BANK</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-taupe/75">
+                {HIMBARA_COMPARISON_ROWS.map((row) => (
+                  <tr key={row.metric} className={row.highlight ? 'bg-ivory/75' : ''}>
+                    <td className="px-6 py-4 font-medium text-espresso">{row.metric}</td>
+                    <td className="px-6 py-4 text-ink-muted tabular-lining">{row.himbaraAvg}</td>
+                    <td className="px-6 py-4 font-semibold text-espresso tabular-lining">
+                      <span className="inline-flex items-center gap-2">
+                        <CheckCircle2
+                          className="h-4 w-4 shrink-0 text-bronze"
+                          strokeWidth={1.75}
+                        />
+                        <span>{row.zuveraValue}</span>
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Light Panduan Memilih Simpanan */}
+      <section className="bg-ivory pb-20 pt-4">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 md:grid-cols-12 md:px-6 lg:px-8">
           <div className="md:col-span-5">
             <KineticRevealText
@@ -244,44 +287,45 @@ export function KatalogProdukPage() {
               className="font-display text-3xl font-semibold text-espresso md:text-4xl"
             />
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-              Tiga pendekatan sederhana untuk menyesuaikan produk simpanan dengan pola likuiditas
-              dan target keuangan Anda.
+              Sesuaikan pilihan rekening dengan seberapa sering dana akan ditarik dan tujuan
+              penggunaannya.
             </p>
             <button
               type="button"
               onClick={() => openModal('savings')}
-              className="mt-6 cursor-pointer rounded-[14px] bg-umber px-6 py-3 text-xs font-semibold text-ivory transition-colors hover:bg-espresso"
+              className="mt-6 cursor-pointer rounded-[8px] bg-umber px-6 py-3 text-xs font-semibold text-ivory transition-colors hover:bg-espresso"
             >
-              Buka Simulasi Rekening
+              Buka Rekening Sekarang
             </button>
           </div>
 
-          <div className="divide-y divide-taupe rounded-[24px] border border-taupe bg-cream px-6 py-2 md:col-span-7">
+          <div className="divide-y divide-taupe rounded-[16px] border border-taupe bg-cream px-6 py-2 md:col-span-7">
             <div className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
               <h3 className="font-display text-base font-semibold text-espresso sm:col-span-5">
-                Kebutuhan Harian &amp; Fleksibel
+                Dana Harian &amp; Transaksi Rutin
               </h3>
               <p className="text-xs leading-relaxed text-ink-muted sm:col-span-7">
-                Gunakan ZUVÉRA Savings bila Anda mengutamakan akses penarikan kapan saja dengan
-                setoran awal ringan Rp100.000 dan perhitungan bunga dari saldo harian.
+                Gunakan ZUVÉRA Savings untuk rekening gaji, pembayaran QRIS, dan dana yang
+                sewaktu-waktu perlu ditarik tanpa terikat jangka waktu.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
               <h3 className="font-display text-base font-semibold text-espresso sm:col-span-5">
-                Arus Kas &amp; Transaksi Usaha
+                Kas Usaha &amp; Pembayaran Tim
               </h3>
               <p className="text-xs leading-relaxed text-ink-muted sm:col-span-7">
-                Pilih ZUVÉRA Business Giro untuk memisahkan pencatatan transaksi bisnis dengan
-                kapasitas saldo minimum Rp500.000 yang tertata rapi.
+                Pilih ZUVÉRA Business Giro saat transaksi usaha mulai rutin dan Anda perlu memisahkan
+                kas bisnis dari rekening pribadi dengan persetujuan berjenjang.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:gap-6">
               <h3 className="font-display text-base font-semibold text-espresso sm:col-span-5">
-                Optimalisasi Imbal Hasil
+                Dana Cadangan Berjangka
               </h3>
               <p className="text-xs leading-relaxed text-ink-muted sm:col-span-7">
-                Tempatkan dana cadangan pada ZUVÉRA Time Deposit dengan tenor 1, 3, 6, atau 12 bulan
-                untuk imbal hasil hingga 3,50% per tahun dan biaya admin Rp0.
+                Tempatkan dana yang tidak dipakai dalam 1 sampai 12 bulan ke ZUVÉRA Time Deposit
+                untuk mendapatkan bunga tetap lebih tinggi tanpa risiko potongan pokok jika dicairkan
+                lebih awal.
               </p>
             </div>
           </div>

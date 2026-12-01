@@ -6,7 +6,7 @@ import { Footer } from '../components/layout/Footer'
 import { Navbar } from '../components/layout/Navbar'
 import { KineticRevealText } from '../components/motion/KineticRevealText'
 import { PaperEdgeShader } from '../components/motion/PaperEdgeShader'
-import { SimulationProvider } from '../context/SimulationContext'
+import { OnboardingProvider } from '../context/OnboardingContext'
 import { BerandaPage } from '../pages/BerandaPage'
 
 describe('ZUVÉRA BANK Redesign Components & Interactions', () => {
@@ -59,9 +59,9 @@ describe('ZUVÉRA BANK Redesign Components & Interactions', () => {
 
     render(
       <MemoryRouter>
-        <SimulationProvider>
+        <OnboardingProvider>
           <Footer />
-        </SimulationProvider>
+        </OnboardingProvider>
       </MemoryRouter>,
     )
     expect(screen.getByText('ZUVÉRA BANK')).toBeInTheDocument()
@@ -70,15 +70,15 @@ describe('ZUVÉRA BANK Redesign Components & Interactions', () => {
   it('switches recommendations cleanly in the interactive static segment selector', async () => {
     render(
       <MemoryRouter>
-        <SimulationProvider>
+        <OnboardingProvider>
           <BerandaPage />
-        </SimulationProvider>
+        </OnboardingProvider>
       </MemoryRouter>,
     )
 
-    // Default active tab is Mahasiswa -> ZUVÉRA Savings
+    // Default active tab is Mahasiswa -> ZUVÉRA Tunas / ZUVÉRA Savings
     const panelInitial = screen.getByRole('tabpanel', { name: 'Mahasiswa' })
-    expect(within(panelInitial).getByText('ZUVÉRA Savings')).toBeInTheDocument()
+    expect(within(panelInitial).getByText('ZUVÉRA Tunas / ZUVÉRA Savings')).toBeInTheDocument()
 
     // Click Pemilik Usaha Kecil -> swaps to ZUVÉRA Business Giro
     fireEvent.click(screen.getByRole('tab', { name: 'Pemilik Usaha Kecil' }))
@@ -95,9 +95,9 @@ describe('ZUVÉRA BANK Redesign Components & Interactions', () => {
   it('opens ProductDetailSheet when clicking a sticky product poster card and closes on Escape or close button', async () => {
     render(
       <MemoryRouter>
-        <SimulationProvider>
+        <OnboardingProvider>
           <BerandaPage />
-        </SimulationProvider>
+        </OnboardingProvider>
       </MemoryRouter>,
     )
 
@@ -119,7 +119,7 @@ describe('ZUVÉRA BANK Redesign Components & Interactions', () => {
       ).not.toBeInTheDocument()
     })
 
-    // Re-open variants poster card and close via close button
+    // Re-open variants poster card showing all 4 active variants
     const variantsPoster = screen.getByRole('button', {
       name: 'Buka detail Varian Tabungan',
     })
@@ -128,10 +128,18 @@ describe('ZUVÉRA BANK Redesign Components & Interactions', () => {
       name: 'Varian Tabungan & Ekosistem Digital ZUVÉRA BANK',
     })
     expect(variantsDialog).toBeInTheDocument()
-    expect(within(variantsDialog).getByRole('heading', { name: 'Tabungan Reguler' })).toBeInTheDocument()
-    expect(within(variantsDialog).getByRole('heading', { name: 'Tabungan Impian' })).toBeInTheDocument()
-    expect(within(variantsDialog).getByRole('heading', { name: 'Tabungan Prestise' })).toBeInTheDocument()
-    expect(within(variantsDialog).getByRole('heading', { name: 'Tabungan Tunas' })).toBeInTheDocument()
+    expect(
+      within(variantsDialog).getByRole('heading', { name: 'ZUVÉRA Savings Reguler' }),
+    ).toBeInTheDocument()
+    expect(
+      within(variantsDialog).getByRole('heading', { name: 'ZUVÉRA Impian' }),
+    ).toBeInTheDocument()
+    expect(
+      within(variantsDialog).getByRole('heading', { name: 'ZUVÉRA Prestise' }),
+    ).toBeInTheDocument()
+    expect(
+      within(variantsDialog).getByRole('heading', { name: 'ZUVÉRA Tunas' }),
+    ).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: 'Tutup detail produk' }))
     await waitFor(() => {
@@ -146,9 +154,9 @@ describe('ZUVÉRA BANK Redesign Components & Interactions', () => {
   it('opens and closes the mobile navbar drawer', async () => {
     render(
       <MemoryRouter>
-        <SimulationProvider>
+        <OnboardingProvider>
           <Navbar />
-        </SimulationProvider>
+        </OnboardingProvider>
       </MemoryRouter>,
     )
 
@@ -157,10 +165,9 @@ describe('ZUVÉRA BANK Redesign Components & Interactions', () => {
     ).not.toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: 'Buka menu navigasi' }))
-    expect(
-      screen.getByRole('dialog', { name: 'Menu Navigasi Mobile' }),
-    ).toBeInTheDocument()
-    expect(screen.getByText('Buka Rekening (Simulasi)')).toBeInTheDocument()
+    const drawer = screen.getByRole('dialog', { name: 'Menu Navigasi Mobile' })
+    expect(drawer).toBeInTheDocument()
+    expect(within(drawer).getByRole('button', { name: 'Buka Rekening' })).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('button', { name: 'Tutup menu navigasi' }))
     await waitFor(() => {

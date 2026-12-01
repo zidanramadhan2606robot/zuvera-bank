@@ -6,9 +6,9 @@ export function DepositDetailPage() {
   return (
     <ProductDetailTemplate
       product={PRODUCTS.deposito}
-      heroCtaLabel="Simulasi Penempatan Deposito"
-      heroSubnote="Min. penempatan Rp5.000.000 · Biaya admin Rp0"
-      beforeSimulation={<DepositMaturityCalculator />}
+      heroCtaLabel="Buka Time Deposit"
+      heroSubnote="e-Bilyet otomatis · Dijamin LPS hingga Rp2 Miliar"
+      beforeRateTable={<DepositMaturityCalculator />}
     />
   )
 }

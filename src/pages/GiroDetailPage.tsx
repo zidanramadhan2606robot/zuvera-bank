@@ -5,8 +5,8 @@ export function GiroDetailPage() {
   return (
     <ProductDetailTemplate
       product={PRODUCTS.giro}
-      heroCtaLabel="Simulasi Buka Giro"
-      heroSubnote="Pembukaan digital · Setoran awal Rp1.000.000"
+      heroCtaLabel="Ajukan Business Giro"
+      heroSubnote="Kontrol Maker-Checker · Dijamin LPS hingga Rp2 Miliar"
     />
   )
 }

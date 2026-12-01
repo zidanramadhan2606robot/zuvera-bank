@@ -1,11 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="6" fill="#1E1410" />
-  <rect x="4" y="4" width="56" height="56" rx="3" stroke="#C2A16C" stroke-width="1.5" />
-  <rect x="8" y="8" width="48" height="48" rx="1" stroke="#C2A16C" stroke-opacity="0.55" stroke-width="1" />
-  <path
-    d="M21 19H43V21.5L26.2 42.5H39.2C41.1 42.5 42.1 41.2 42.7 38.6H44.2L43.6 45H19.8V42.5L36.5 21.5H24.6C22.8 21.5 21.9 22.6 21.3 25.1H19.8L20.4 19H21Z"
-    fill="#F8F5EF"
-  />
-  <rect x="30.5" y="12.5" width="3" height="3" transform="rotate(45 32 14)" fill="#C2A16C" />
-  <rect x="30.5" y="48.5" width="3" height="3" transform="rotate(45 32 50)" fill="#C2A16C" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="22" fill="#1E1410" />
+  <g transform="translate(8 8)">
+    <rect x="0.75" y="0.75" width="102.5" height="102.5" stroke-width="1.5" stroke="url(#fav_gold_0)" />
+    <path d="M15 7H89L97 15V89L89 97H15L7 89V15L15 7Z" stroke-width="0.75" stroke="url(#fav_gold_1)" />
+    <path d="M5 2.5L7.5 5L5 7.5L2.5 5L5 2.5Z" fill="url(#fav_gold_2)" />
+    <path d="M99 2.5L101.5 5L99 7.5L96.5 5L99 2.5Z" fill="url(#fav_gold_3)" />
+    <path d="M5 96.5L7.5 99L5 101.5L2.5 99L5 96.5Z" fill="url(#fav_gold_4)" />
+    <path d="M99 96.5L101.5 99L99 101.5L96.5 99L99 96.5Z" fill="url(#fav_gold_5)" />
+    <circle cx="52" cy="52" r="35.7" stroke-width="0.6" stroke="url(#fav_gold_6)" stroke-opacity="0.7" />
+    <path
+      d="M36.596 71.194L59.288 34.8C59.4533 34.5933 59.5153 34.4693 59.474 34.428C59.4327 34.3453 59.2673 34.304 58.978 34.304C55.9193 34.304 53.2947 34.3453 51.104 34.428C48.9133 34.5107 47.0533 34.6967 45.524 34.986C44.036 35.234 42.7753 35.6473 41.742 36.226C40.75 36.7633 39.882 37.5073 39.138 38.458C38.4353 39.3673 37.774 40.5247 37.154 41.93C37.1127 42.054 36.968 42.0953 36.72 42.054C36.472 41.9713 36.3687 41.8887 36.41 41.806L38.89 31.39C38.9313 31.3073 39.076 31.2867 39.324 31.328C39.572 31.3693 39.6753 31.4313 39.634 31.514C39.51 32.258 39.6753 32.7333 40.13 32.94C40.5847 33.1467 41.5973 33.25 43.168 33.25C45.648 33.25 48.686 33.25 52.282 33.25C55.878 33.25 60.3833 33.25 65.798 33.25C66.0047 33.25 66.1493 33.3533 66.232 33.56C66.356 33.7667 66.356 33.932 66.232 34.056L43.85 70.326C43.6847 70.5327 43.6227 70.6773 43.664 70.76C43.7053 70.8013 43.85 70.822 44.098 70.822C47.074 70.822 49.74 70.822 52.096 70.822C54.452 70.822 56.3533 70.822 57.8 70.822C59.412 70.822 60.8793 70.4913 62.202 69.83C63.566 69.1273 64.7027 68.1973 65.612 67.04C66.5213 65.8413 67.1 64.4567 67.348 62.886C67.3893 62.8033 67.5133 62.762 67.72 62.762C67.9267 62.762 68.03 62.8033 68.03 62.886L67.162 71.504C67.162 71.628 67.1207 71.7727 67.038 71.938C66.9553 72.062 66.8107 72.124 66.604 72.124C63.5453 72.0827 60.3007 72.0413 56.87 72C53.4807 72 50.0707 72 46.64 72C43.2507 72 40.0267 72 36.968 72C36.8027 72 36.658 71.9173 36.534 71.752C36.4513 71.5453 36.472 71.3593 36.596 71.194Z"
+      fill="url(#fav_gold_7)"
+    />
+  </g>
+  <defs>
+    <linearGradient id="fav_gold_0" x1="15.2301" y1="15.2301" x2="88.7699" y2="88.7699" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#927544" />
+      <stop offset="0.35" stop-color="#CEB27C" />
+      <stop offset="0.65" stop-color="#B2925C" />
+      <stop offset="1" stop-color="#84683C" />
+    </linearGradient>
+    <linearGradient id="fav_gold_1" x1="20.1799" y1="20.1799" x2="83.8201" y2="83.8201" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#927544" />
+      <stop offset="0.35" stop-color="#CEB27C" />
+      <stop offset="0.65" stop-color="#B2925C" />
+      <stop offset="1" stop-color="#84683C" />
+    </linearGradient>
+    <linearGradient id="fav_gold_2" x1="3.23222" y1="3.23222" x2="6.76778" y2="6.76778" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#927544" />
+      <stop offset="0.35" stop-color="#CEB27C" />
+      <stop offset="0.65" stop-color="#B2925C" />
+      <stop offset="1" stop-color="#84683C" />
+    </linearGradient>
+    <linearGradient id="fav_gold_3" x1="97.2322" y1="3.23222" x2="100.768" y2="6.76778" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#927544" />
+      <stop offset="0.35" stop-color="#CEB27C" />
+      <stop offset="0.65" stop-color="#B2925C" />
+      <stop offset="1" stop-color="#84683C" />
+    </linearGradient>
+    <linearGradient id="fav_gold_4" x1="3.23222" y1="97.2322" x2="6.76778" y2="100.768" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#927544" />
+      <stop offset="0.35" stop-color="#CEB27C" />
+      <stop offset="0.65" stop-color="#B2925C" />
+      <stop offset="1" stop-color="#84683C" />
+    </linearGradient>
+    <linearGradient id="fav_gold_5" x1="97.2322" y1="97.2322" x2="100.768" y2="100.768" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#927544" />
+      <stop offset="0.35" stop-color="#CEB27C" />
+      <stop offset="0.65" stop-color="#B2925C" />
+      <stop offset="1" stop-color="#84683C" />
+    </linearGradient>
+    <linearGradient id="fav_gold_6" x1="26.5439" y1="26.5439" x2="77.4561" y2="77.4561" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#927544" />
+      <stop offset="0.35" stop-color="#CEB27C" />
+      <stop offset="0.65" stop-color="#B2925C" />
+      <stop offset="1" stop-color="#84683C" />
+    </linearGradient>
+    <linearGradient id="fav_gold_7" x1="38.5648" y1="30.0795" x2="77.6305" y2="54.0229" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#927544" />
+      <stop offset="0.35" stop-color="#CEB27C" />
+      <stop offset="0.65" stop-color="#B2925C" />
+      <stop offset="1" stop-color="#84683C" />
+    </linearGradient>
+  </defs>
 </svg>

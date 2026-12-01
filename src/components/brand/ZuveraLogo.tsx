@@ -1,51 +1,69 @@
 interface ZuveraLogoProps {
   variant?: 'light' | 'dark'
-  size?: 'sm' | 'md'
+  size?: 'sm' | 'md' | 'lg'
+  className?: string
+}
+
+interface ZuveraMarkProps {
+  variant?: 'light' | 'dark'
+  size?: 'xs' | 'sm' | 'md' | 'lg'
+  className?: string
+  decorative?: boolean
+}
+
+const LOGO_SIZE_CLASS: Record<NonNullable<ZuveraLogoProps['size']>, string> = {
+  sm: 'h-8 w-auto',
+  md: 'h-10 w-auto',
+  lg: 'h-12 w-auto',
+}
+
+const MARK_SIZE_CLASS: Record<NonNullable<ZuveraMarkProps['size']>, string> = {
+  xs: 'h-4 w-4',
+  sm: 'h-7 w-7',
+  md: 'h-10 w-10',
+  lg: 'h-14 w-14 md:h-16 md:w-16',
 }
 
 /**
- * ZUVÉRA BANK emblem and wordmark matching the framed 'Z' crest and horizontal BANK rule.
+ * Official horizontal ZUVÉRA BANK logo lockup (Logo v2).
  */
-export function ZuveraLogo({ variant = 'dark', size = 'md' }: ZuveraLogoProps) {
-  const textColor = variant === 'dark' ? 'text-ivory' : 'text-espresso'
-  const subColor = variant === 'dark' ? 'text-ink-dark-muted' : 'text-bronze'
-  const dividerBg = variant === 'dark' ? 'bg-gold/55' : 'bg-gold/70'
-
-  const emblemBox = size === 'sm' ? 'h-9 w-9' : 'h-10 w-10'
+export function ZuveraLogo({ variant = 'dark', size = 'md', className }: ZuveraLogoProps) {
+  const src =
+    variant === 'dark' ? '/brand/zuvera-logo-dark.svg' : '/brand/zuvera-logo-light.svg'
 
   return (
-    <span className="inline-flex items-center gap-3 select-none">
-      {/* Double-framed crest */}
-      <span
-        className={`relative flex ${emblemBox} items-center justify-center border border-gold/80 bg-transparent p-[3px]`}
-      >
-        <span className="flex h-full w-full items-center justify-center border border-gold/45">
-          <span
-            className={`font-display ${size === 'sm' ? 'text-lg' : 'text-xl'} font-semibold leading-none ${textColor}`}
-          >
-            Z
-          </span>
-        </span>
-      </span>
+    <img
+      src={src}
+      alt="ZUVÉRA BANK"
+      width={370}
+      height={104}
+      decoding="async"
+      className={`${className ?? LOGO_SIZE_CLASS[size]} shrink-0 select-none object-contain`}
+    />
+  )
+}
 
-      {/* Vertical hairline separator */}
-      <span className="relative flex h-8 w-px items-center justify-center">
-        <span className={`h-full w-px ${dividerBg}`} />
-      </span>
+/**
+ * Official ZUVÉRA monogram crest icon (Logo v2 Mark).
+ */
+export function ZuveraMark({
+  variant = 'dark',
+  size = 'md',
+  className,
+  decorative = true,
+}: ZuveraMarkProps) {
+  const src =
+    variant === 'dark' ? '/brand/zuvera-mark-dark.svg' : '/brand/zuvera-mark-light.svg'
 
-      {/* Wordmark */}
-      <span className="flex flex-col items-center leading-none">
-        <span
-          className={`font-display ${size === 'sm' ? 'text-sm tracking-[0.26em]' : 'text-[15px] tracking-[0.28em]'} font-medium ${textColor}`}
-        >
-          ZUVÉRA
-        </span>
-        <span className="mt-1.5 flex w-full items-center gap-1.5">
-          <span className="h-px flex-1 bg-gold/60" />
-          <span className={`text-[11px] font-medium tracking-[0.22em] ${subColor}`}>BANK</span>
-          <span className="h-px flex-1 bg-gold/60" />
-        </span>
-      </span>
-    </span>
+  return (
+    <img
+      src={src}
+      alt={decorative ? '' : 'ZUVÉRA BANK'}
+      aria-hidden={decorative ? true : undefined}
+      width={104}
+      height={104}
+      decoding="async"
+      className={`${className ?? MARK_SIZE_CLASS[size]} shrink-0 select-none object-contain`}
+    />
   )
 }

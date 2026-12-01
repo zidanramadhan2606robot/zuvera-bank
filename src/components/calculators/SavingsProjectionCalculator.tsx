@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSimulation } from '../../context/SimulationContext'
+import { useOnboarding } from '../../context/useOnboarding'
 import type { ProductId } from '../../data/products'
 import {
   calculateAnnualProjection,
@@ -15,9 +15,9 @@ const PLANNER_PRODUCTS: {
   rate: number
   rateSub: string
 }[] = [
-  { id: 'savings', label: 'ZUVÉRA Savings', rate: 1.5, rateSub: '1,50% per tahun' },
-  { id: 'giro', label: 'Business Giro', rate: 0.25, rateSub: '0,25% per tahun' },
-  { id: 'deposito', label: 'Time Deposit', rate: 3.5, rateSub: '3,50% per tahun' },
+  { id: 'savings', label: 'ZUVÉRA Savings', rate: 2.5, rateSub: 'Hingga 2,50% p.a.' },
+  { id: 'giro', label: 'Business Giro', rate: 1.5, rateSub: '0,50% - 2,25% p.a.' },
+  { id: 'deposito', label: 'Time Deposit', rate: 4.25, rateSub: 'Hingga 4,25% p.a.' },
 ]
 
 const PRESETS = [
@@ -37,7 +37,7 @@ export function SavingsProjectionCalculator({
   selectedId: controlledSelectedId,
   onSelectProduct,
 }: SavingsProjectionCalculatorProps) {
-  const { openModal } = useSimulation()
+  const { openModal } = useOnboarding()
   const [internalSelectedId, setInternalSelectedId] = useState<ProductId>('deposito')
   const [amount, setAmount] = useState<number>(25_000_000)
 
@@ -48,7 +48,10 @@ export function SavingsProjectionCalculator({
   }
 
   const active = PLANNER_PRODUCTS.find((p) => p.id === selectedId) ?? PLANNER_PRODUCTS[2]
-  const { interest, finalBalance } = calculateAnnualProjection(amount, active.rate)
+  const { interest, estimatedTax, netInterest, netFinalBalance } = calculateAnnualProjection(
+    amount,
+    active.rate,
+  )
 
   const calculatorControls = (
     <>
@@ -90,7 +93,7 @@ export function SavingsProjectionCalculator({
                 key={preset.value}
                 type="button"
                 onClick={() => setAmount(preset.value)}
-                className={`cursor-pointer rounded-[14px] border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`cursor-pointer rounded-[8px] border px-3 py-1.5 text-xs font-medium transition-colors ${
                   amount === preset.value
                     ? 'border-gold bg-umber text-champagne'
                     : 'border-dark-border bg-cocoa text-ink-dark-muted hover:border-gold/60'
@@ -108,13 +111,13 @@ export function SavingsProjectionCalculator({
           inputMode="numeric"
           value={amount ? formatIDR(amount) : ''}
           onChange={(e) => setAmount(parseIDRInput(e.target.value))}
-          className={`mt-3 w-full rounded-[14px] border border-dark-border px-4 py-3 font-display text-xl text-ivory tabular-lining focus:border-gold focus:outline-none ${
+          className={`mt-3 w-full rounded-[8px] border border-dark-border px-4 py-3 font-display text-xl text-ivory tabular-lining focus:border-gold focus:outline-none ${
             embedded ? 'bg-cocoa' : 'bg-espresso'
           }`}
         />
       </div>
 
-      {/* Projection Result */}
+      {/* Projection Result (Gross, Tax, Net) */}
       <div
         className={`mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 ${
           embedded ? 'pb-1' : 'border-b border-dark-border pb-5'
@@ -122,22 +125,28 @@ export function SavingsProjectionCalculator({
       >
         <div>
           <p className="text-xs text-ink-dark-muted">
-            Estimasi bunga 12 bulan ({formatPercent(active.rate)})
+            Estimasi bunga bersih 12 bln ({formatPercent(active.rate)})
           </p>
           <p
             data-testid="planner-interest"
             className="mt-1 font-display text-3xl font-semibold text-champagne tabular-lining"
           >
-            {formatIDR(interest)}
+            {formatIDR(netInterest)}
+          </p>
+          <p className="mt-1 text-[11px] text-ink-dark-muted tabular-lining">
+            Bruto {formatIDR(interest)} · PPh 20%: {formatIDR(estimatedTax)}
           </p>
         </div>
         <div>
-          <p className="text-xs text-ink-dark-muted">Proyeksi saldo akhir</p>
+          <p className="text-xs text-ink-dark-muted">Proyeksi saldo akhir (nett)</p>
           <p
             data-testid="planner-final-balance"
             className="mt-1 font-display text-3xl font-semibold text-ivory tabular-lining"
           >
-            {formatIDR(finalBalance)}
+            {formatIDR(netFinalBalance)}
+          </p>
+          <p className="mt-1 text-[11px] text-ink-dark-muted">
+            Biaya admin Rp0 · Dijamin penuh LPS
           </p>
         </div>
       </div>
@@ -151,15 +160,15 @@ export function SavingsProjectionCalculator({
 
         <div className="flex flex-col items-start justify-between gap-4 border-t border-dark-border pt-6 sm:flex-row sm:items-center">
           <p className="max-w-lg text-xs leading-relaxed text-ink-dark-muted">
-            Perhitungan bersifat ilustrasi simulasi akademik sebelum pemotongan pajak bunga sesuai
-            ketentuan perpajakan yang berlaku.
+            Suku bunga efektif per tahun dalam batas penjaminan LPS (≤ 4,25% p.a.). PPh Final 20%
+            diterapkan pada total simpanan di atas Rp7.500.000.
           </p>
           <button
             type="button"
             onClick={() => openModal(selectedId)}
-            className="btn-gold-glow inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[14px] px-6 py-3 text-xs font-semibold tracking-wide"
+            className="btn-gold-glow inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[8px] px-6 py-3 text-xs font-semibold tracking-wide"
           >
-            Mulai Simulasi Rekening
+            Buka Rekening Sekarang
           </button>
         </div>
       </div>
@@ -182,26 +191,25 @@ export function SavingsProjectionCalculator({
               className="font-display text-3xl font-semibold leading-tight text-ivory md:text-4xl"
             />
             <p className="mt-4 text-sm leading-relaxed text-ink-dark-muted">
-              Bandingkan proyeksi bunga tahunan antara Tabungan, Giro Usaha, dan Deposito ZUVÉRA
-              BANK sebelum menentukan alokasi simpanan yang paling selaras dengan kebutuhan
-              likuiditas Anda.
+              Hitung perkiraan bunga bersih setelah PPh Final 20% untuk Tabungan, Giro Usaha, dan
+              Deposito sebelum menentukan penempatan dana Anda.
             </p>
             <button
               type="button"
               onClick={() => openModal(selectedId)}
-              className="btn-gold-glow mt-7 inline-flex cursor-pointer items-center justify-center rounded-[14px] px-6 py-3 text-xs font-semibold tracking-wide"
+              className="btn-gold-glow mt-7 inline-flex cursor-pointer items-center justify-center rounded-[8px] px-6 py-3 text-xs font-semibold tracking-wide"
             >
-              Mulai Simulasi Rekening
+              Buka Rekening Sekarang
             </button>
           </div>
 
           {/* Right Interactive Calculator Card */}
-          <div className="rounded-[24px] border border-dark-border bg-cocoa-light/75 p-6 sm:p-8 lg:col-span-7">
+          <div className="rounded-[16px] border border-dark-border bg-cocoa-light/75 p-6 sm:p-8 lg:col-span-7">
             {calculatorControls}
 
             <p className="mt-4 text-xs leading-relaxed text-ink-dark-muted">
-              Perhitungan bersifat ilustrasi simulasi akademik sebelum pemotongan pajak bunga sesuai
-              ketentuan perpajakan yang berlaku.
+              Suku bunga efektif per tahun dalam batas penjaminan LPS (≤ 4,25% p.a.). PPh Final 20%
+              berlaku untuk total simpanan di atas Rp7.500.000.
             </p>
           </div>
         </div>
