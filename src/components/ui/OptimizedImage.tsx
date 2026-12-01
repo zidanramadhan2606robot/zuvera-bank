@@ -17,6 +17,8 @@ export interface OptimizedImageProps {
   className?: string
 }
 
+const IMAGE_ASSET_VERSION = '20261202'
+
 /**
  * Responsive <picture> element serving mobile/desktop WebP with progressive JPEG fallback.
  */
@@ -33,11 +35,11 @@ export function OptimizedImage({
     <picture className="block h-full w-full">
       <source
         type="image/webp"
-        srcSet={`/images/${name}-sm.webp 768w, /images/${name}.webp 1400w`}
+        srcSet={`/images/${name}-sm.webp?v=${IMAGE_ASSET_VERSION} 768w, /images/${name}.webp?v=${IMAGE_ASSET_VERSION} 1400w`}
         sizes={sizes}
       />
       <img
-        src={`/images/${name}.jpg`}
+        src={`/images/${name}.jpg?v=${IMAGE_ASSET_VERSION}`}
         alt={alt}
         width={width}
         height={height}
