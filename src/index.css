@@ -23,12 +23,12 @@
   --font-display: "Inter Tight", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Gently lifted editorial type scale (+1px to +1.5px across body, labels, and headings) */
-  --text-xs: 0.84375rem;
+  /* Gently lifted editorial type scale (+1.5px to +2px across body, labels, and headings) */
+  --text-xs: 0.875rem;
   --text-xs--line-height: 1.5;
-  --text-sm: 0.9375rem;
+  --text-sm: 0.96875rem;
   --text-sm--line-height: 1.55;
-  --text-base: 1.0625rem;
+  --text-base: 1.09375rem;
   --text-base--line-height: 1.6;
   --text-lg: 1.1875rem;
   --text-lg--line-height: 1.45;
