@@ -104,38 +104,38 @@ export function AccountOpeningModal() {
             </div>
 
             {/* Selected Product Highlights */}
-            <div className="mt-5 rounded-[8px] border border-gold/40 bg-espresso p-5 text-ivory">
+            <div className="mt-5 rounded-[8px] border border-taupe bg-sand/70 p-5 text-espresso">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-champagne">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-bronze">
                     {product.category}
                   </p>
-                  <h3 className="mt-1 font-display text-xl font-semibold text-ivory">
+                  <h3 className="mt-1 font-display text-xl font-semibold text-espresso">
                     {product.name}
                   </h3>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-champagne">
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-bronze">
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                   <span>Dijamin LPS</span>
                 </span>
               </div>
 
-              <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-dark-border pt-4 text-xs">
+              <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-taupe pt-4 text-xs">
                 <div>
-                  <dt className="text-ink-dark-muted">Setoran awal</dt>
-                  <dd className="mt-0.5 font-semibold text-ivory tabular-lining">
+                  <dt className="text-ink-muted">Setoran awal</dt>
+                  <dd className="mt-0.5 font-semibold text-espresso tabular-lining">
                     {product.minDepositLabel}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-ink-dark-muted">Suku bunga</dt>
-                  <dd className="mt-0.5 font-semibold text-champagne tabular-lining">
+                  <dt className="text-ink-muted">Suku bunga</dt>
+                  <dd className="mt-0.5 font-semibold text-bronze tabular-lining">
                     {product.interestLabel}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-ink-dark-muted">Biaya admin</dt>
-                  <dd className="mt-0.5 font-semibold text-ivory tabular-lining">
+                  <dt className="text-ink-muted">Biaya admin</dt>
+                  <dd className="mt-0.5 font-semibold text-espresso tabular-lining">
                     {product.adminFeeLabel}
                   </dd>
                 </div>
@@ -144,13 +144,13 @@ export function AccountOpeningModal() {
 
             {/* 3-Step Onboarding Flow */}
             <div className="mt-4 rounded-[8px] border border-taupe bg-cream p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-bronze">
                 Alur Pembukaan Rekening
               </p>
               <ol className="mt-3 space-y-2.5 text-xs leading-relaxed text-espresso">
                 {product.onboardingSteps.map((step, idx) => (
                   <li key={step} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] bg-umber text-[10px] font-semibold text-champagne tabular-lining">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] border border-taupe bg-sand/70 text-[11px] font-semibold text-espresso tabular-lining">
                       0{idx + 1}
                     </span>
                     <span>{step}</span>
@@ -160,8 +160,8 @@ export function AccountOpeningModal() {
             </div>
 
             {/* Document Checklist */}
-            <div className="mt-4 rounded-[8px] border border-taupe bg-tint p-4">
-              <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
+            <div className="mt-4 rounded-[8px] border border-taupe bg-cream p-5">
+              <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-bronze">
                 <FileCheck2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                 Dokumen yang Perlu Disiapkan
               </p>
@@ -195,7 +195,7 @@ export function AccountOpeningModal() {
               </button>
             </div>
 
-            <p className="mt-3 text-center text-[11px] text-ink-muted">
+            <p className="mt-3 text-center text-[12px] text-ink-muted">
               Formulir terbuka di tab baru. Butuh bantuan? Hubungi ZUVÉRA Care 24/7 di 1500-988.
             </p>
           </motion.div>

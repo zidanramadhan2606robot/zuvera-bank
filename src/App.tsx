@@ -9,6 +9,7 @@ import { BerandaPage } from './pages/BerandaPage'
 import { DepositDetailPage } from './pages/DepositDetailPage'
 import { GiroDetailPage } from './pages/GiroDetailPage'
 import { KatalogProdukPage } from './pages/KatalogProdukPage'
+import { LayananDigitalPage } from './pages/LayananDigitalPage'
 import { ProfilPage } from './pages/ProfilPage'
 import { SavingsDetailPage } from './pages/SavingsDetailPage'
 
@@ -45,6 +46,7 @@ export function App() {
                 <Route path="/produk/tabungan" element={<SavingsDetailPage />} />
                 <Route path="/produk/giro" element={<GiroDetailPage />} />
                 <Route path="/produk/deposito" element={<DepositDetailPage />} />
+                <Route path="/layanan-digital" element={<LayananDigitalPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </main>

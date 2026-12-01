@@ -76,7 +76,7 @@ export function ProductDetailTemplate({
             <dl className="divide-y divide-taupe/70 text-xs">
               {product.highlights.map((item) => (
                 <div key={item.label} className="flex items-center justify-between gap-4 py-3">
-                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-bronze">
+                  <dt className="text-[12px] font-semibold uppercase tracking-wider text-bronze">
                     {item.label}
                   </dt>
                   <dd className="text-right font-semibold text-espresso tabular-lining">
@@ -91,7 +91,7 @@ export function ProductDetailTemplate({
           <div className="mt-8 hidden grid-cols-5 divide-x divide-taupe overflow-clip rounded-[16px] border border-taupe bg-cream md:grid">
             {product.highlights.map((item) => (
               <div key={item.label} className="p-6">
-                <p className="text-[11px] text-ink-muted">{item.label}</p>
+                <p className="text-[12px] text-ink-muted">{item.label}</p>
                 <p className="mt-3 font-display text-xl font-semibold leading-snug text-espresso tabular-lining">
                   {item.value}
                 </p>
@@ -149,14 +149,14 @@ export function ProductDetailTemplate({
                   Target Nasabah &amp; Persyaratan
                 </h2>
 
-                <p className="mt-5 text-[11px] font-medium text-ink-muted">Cocok untuk</p>
+                <p className="mt-5 text-[12px] font-medium text-ink-muted">Cocok untuk</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-espresso">
                   {product.targetAudienceDesc}
                 </p>
 
                 <div className="my-6 h-px bg-taupe" />
 
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-bronze">
+                <p className="text-[12px] font-semibold uppercase tracking-wider text-bronze">
                   Persyaratan pembukaan rekening
                 </p>
                 <ul className="mt-4 space-y-3">

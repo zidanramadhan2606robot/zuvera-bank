@@ -11,10 +11,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ZuveraDebitCard } from '../components/brand/ZuveraDebitCard'
-import { ZuveraMark } from '../components/brand/ZuveraLogo'
 import { SavingsProjectionCalculator } from '../components/calculators/SavingsProjectionCalculator'
 import { KineticRevealText } from '../components/motion/KineticRevealText'
-import { MarqueeTrack } from '../components/motion/MarqueeTrack'
 import { StickyStackCard } from '../components/motion/StickyStackCard'
 import { ProductDetailSheet, type ExpandableDeckId } from '../components/products/ProductDetailSheet'
 import { OptimizedImage } from '../components/ui/OptimizedImage'
@@ -39,49 +37,27 @@ const PROOF_CARDS = [
   },
 ]
 
-const HERO_ROW_ONE = [
+const HERO_METRICS = [
   {
-    kind: 'photo' as const,
-    name: 'hero-exterior' as const,
-    alt: 'Fasad arsitektur neoklasik ZUVÉRA BANK',
-    label: 'Warisan Kepercayaan',
+    label: 'Bunga Tabungan',
+    value: 'Hingga 2,50% p.a.',
+    sub: 'ZUVÉRA Savings harian',
   },
   {
-    kind: 'badge' as const,
-    eyebrow: 'ZUVÉRA Savings',
-    value: '2,50%',
-    sub: 'Bunga hingga / thn',
+    label: 'Deposito Berjangka',
+    value: 'Hingga 4,25% p.a.',
+    sub: 'Tenor 1–12 bln · Plafon LPS',
   },
   {
-    kind: 'debit' as const,
+    label: 'Biaya Administrasi',
+    value: 'Rp0 / bulan',
+    sub: 'Gratis 25×–50× BI-FAST',
   },
   {
-    kind: 'photo' as const,
-    name: 'hero-teller' as const,
-    alt: 'Ruang layanan nasabah eksklusif ZUVÉRA BANK',
-    label: 'Layanan Terbuka',
+    label: 'Penjaminan Simpanan',
+    value: 'Hingga Rp2 Miliar',
+    sub: 'Peserta resmi LPS',
   },
-  {
-    kind: 'badge' as const,
-    eyebrow: 'Time Deposit',
-    value: '4,25%',
-    sub: 'Plafon maksimal LPS',
-  },
-  {
-    kind: 'photo' as const,
-    name: 'atrium-ceiling' as const,
-    alt: 'Atrium kubah kaca perunggu ZUVÉRA BANK',
-    label: 'Transparansi Penuh',
-  },
-]
-
-const HERO_ROW_TWO = [
-  { kind: 'badge' as const, eyebrow: 'Biaya Admin', value: 'Rp0', sub: 'Bebas potongan bulanan' },
-  { kind: 'photo' as const, name: 'poster-vault' as const, alt: 'Brankas perunggu klasik ZUVÉRA BANK', label: 'Keamanan Berlapis' },
-  { kind: 'badge' as const, eyebrow: 'Transfer BI-FAST', value: 'Gratis 25×', sub: 'Setiap bulan (Savings)' },
-  { kind: 'photo' as const, name: 'poster-ecosystem' as const, alt: 'Galeri klasik pilar emas ZUVÉRA BANK', label: 'Layanan 24/7' },
-  { kind: 'badge' as const, eyebrow: 'Business Giro', value: '2,25%', sub: 'Jasa giro hingga / thn' },
-  { kind: 'badge' as const, eyebrow: 'Penjaminan', value: '100% LPS', sub: 'Hingga Rp2 Miliar' },
 ]
 
 interface SegmentRecommendation {
@@ -220,19 +196,19 @@ const POSTER_DECK: PosterDeckSpec[] = [
 
 const POSTER_PHOTO_META: Record<
   ExpandableDeckId,
-  { name: 'poster-savings' | 'hero-teller' | 'poster-vault' | 'poster-ecosystem'; alt: string }
+  { name: 'poster-savings' | 'poster-giro' | 'poster-vault' | 'poster-ecosystem'; alt: string }
 > = {
   savings: {
     name: 'poster-savings',
-    alt: 'Ornamen marmer klasik dan folio kulit ZUVÉRA Savings',
+    alt: 'Langit-langit lukisan klasik bersepuh emas ZUVÉRA Savings',
   },
   giro: {
-    name: 'hero-teller',
-    alt: 'Ruang layanan privat kayu kenari ZUVÉRA Business Giro',
+    name: 'poster-giro',
+    alt: 'Galeri cermin klasik berlampu kristal ZUVÉRA Business Giro',
   },
   deposito: {
     name: 'poster-vault',
-    alt: 'Brankas perunggu klasik ZUVÉRA Time Deposit',
+    alt: 'Kubah ornamen emas klasik Banque de France ZUVÉRA Time Deposit',
   },
   variants: {
     name: 'poster-ecosystem',
@@ -286,16 +262,36 @@ export function BerandaPage() {
 
   const leftProofCards = PROOF_CARDS.slice(0, 3)
   const rightProofCards = PROOF_CARDS.slice(3, 6)
-  const heroMarqueeSpeed = isDesktop ? 35 : 20
   const activeSegment =
     SEGMENT_RECOMMENDATIONS.find((seg) => seg.id === activeSegmentId) ?? SEGMENT_RECOMMENDATIONS[0]
 
   return (
     <div className="flex flex-col gap-2.5">
-      {/* SECTION 1: Minimalist Dark Hero + Delayed Rising Dual Opposing Marquees */}
-      <section className="section-shell-dark flex min-h-[92vh] flex-col justify-between overflow-hidden">
+      {/* SECTION 1: Monumental Beaux-Arts Architectural Hero + Static 4-Metric Hairline Bar */}
+      <section className="section-shell-dark flex min-h-[88vh] flex-col justify-between overflow-hidden">
+        {/* Atmospheric Neoclassical Bank Facade Backdrop */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <OptimizedImage
+            name="hero-exterior"
+            alt="Fasad arsitektur neoklasik ZUVÉRA BANK"
+            width={1400}
+            height={781}
+            priority
+            sizes="(max-width: 767px) 100vw, 97vw"
+            className="h-full w-full object-cover object-center opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-espresso/85 via-espresso/45 to-espresso/95" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 72% 58% at 50% 45%, rgba(30,20,16,0.72) 0%, rgba(30,20,16,0.22) 65%, rgba(30,20,16,0.68) 100%)',
+            }}
+          />
+        </div>
+
         {/* Centered Headline Stack */}
-        <div className="relative z-10 mx-auto max-w-4xl px-6 pb-10 pt-36 text-center md:pt-48">
+        <div className="relative z-10 mx-auto my-auto max-w-4xl px-6 pb-16 pt-36 text-center md:pb-20 md:pt-44">
           <KineticRevealText
             as="h1"
             surface="dark"
@@ -307,15 +303,15 @@ export function BerandaPage() {
             className="font-display text-[clamp(2.4rem,5.6vw,4.5rem)] font-semibold leading-[1.06] tracking-tight text-ivory"
           />
 
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-ink-dark-muted md:text-base">
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-ivory/80 md:text-base">
             Tabungan harian, giro usaha, dan deposito berjangka dengan bunga kompetitif dalam batas
             penjaminan LPS dan tanpa potongan biaya bulanan.
           </p>
 
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0.001, y: 150 }}
+            initial={prefersReducedMotion ? false : { opacity: 0.001, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'tween', duration: 1, ease: [0, -0.02, 0, 0.98] }}
+            transition={{ type: 'tween', duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
             <motion.div
@@ -340,7 +336,7 @@ export function BerandaPage() {
             >
               <Link
                 to="/profil"
-                className="inline-flex w-full items-center justify-center rounded-[14px] border border-gold/40 bg-ivory/5 px-7 py-3.5 text-xs font-semibold tracking-wide text-ivory backdrop-blur-md transition-colors hover:border-champagne hover:bg-ivory/10 sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-[14px] border border-gold/45 bg-espresso/50 px-7 py-3.5 text-xs font-semibold tracking-wide text-ivory backdrop-blur-md transition-colors hover:border-champagne hover:bg-espresso/75 sm:w-auto"
               >
                 Profil Bank
               </Link>
@@ -348,147 +344,29 @@ export function BerandaPage() {
           </motion.div>
         </div>
 
-        {/* Delayed Rising Dual Opposing Square Tile Marquee */}
+        {/* Calm Static 4-Column Hairline Key-Metric Strip */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 72 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.05, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 space-y-3 pb-8 md:space-y-6 md:pb-10"
+          transition={{ delay: 0.45, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 w-full border-t border-ivory/15 bg-espresso/60 backdrop-blur-md"
         >
-          <MarqueeTrack
-            direction="left"
-            speedPxPerSec={heroMarqueeSpeed}
-            pauseOnHover
-            gapClassName="gap-3 md:gap-6"
-          >
-            {HERO_ROW_ONE.map((tile, idx) => (
-              <motion.div
-                key={`row1-${idx}`}
-                whileHover={prefersReducedMotion ? undefined : { scale: 1.1 }}
-                transition={{ type: 'spring', bounce: 0.25, duration: 0.45 }}
-                className="relative shrink-0 py-2 hover:z-10"
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-5 px-6 py-6 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-ivory/15 sm:py-0 lg:px-8">
+            {HERO_METRICS.map((metric) => (
+              <div
+                key={metric.label}
+                className="sm:px-6 sm:py-6 sm:first:pl-0 sm:last:pr-0"
               >
-                {tile.kind === 'photo' ? (
-                  <div className="relative h-40 w-40 overflow-hidden rounded-[12px] border border-gold/25 bg-cocoa md:h-[188px] md:w-[188px]">
-                    <OptimizedImage
-                      name={tile.name}
-                      alt={tile.alt}
-                      width={376}
-                      height={376}
-                      priority
-                      sizes="200px"
-                      className="h-full w-full object-cover opacity-85"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/20 to-transparent" />
-                    <span className="absolute inset-x-3 bottom-3 text-xs font-medium text-ivory">
-                      {tile.label}
-                    </span>
-                  </div>
-                ) : tile.kind === 'debit' ? (
-                  <div
-                    className="relative flex h-40 w-40 flex-col justify-between overflow-hidden rounded-[12px] border border-gold/40 p-4 md:h-[188px] md:w-[188px]"
-                    style={{
-                      backgroundImage:
-                        'linear-gradient(135deg, #281B14 0%, #170F0B 55%, #0D0806 100%)',
-                      boxShadow: 'inset 0 1px 0 rgba(229,193,138,0.38)',
-                    }}
-                  >
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 opacity-40"
-                      style={{
-                        WebkitMaskImage: "url('/images/card-songket-foil.svg')",
-                        maskImage: "url('/images/card-songket-foil.svg')",
-                        WebkitMaskSize: '155% 100%',
-                        maskSize: '155% 100%',
-                        WebkitMaskPosition: 'right center',
-                        maskPosition: 'right center',
-                        WebkitMaskRepeat: 'no-repeat',
-                        maskRepeat: 'no-repeat',
-                        background: 'linear-gradient(135deg, #F5DFAF 0%, #C2A16C 60%, #806044 100%)',
-                      }}
-                    />
-                    <div className="relative z-10 flex items-center justify-between">
-                      <ZuveraMark variant="dark" className="h-6 w-6 md:h-7 md:w-7" />
-                    </div>
-                    <img
-                      src="/images/emv-chip-gold.svg"
-                      alt=""
-                      aria-hidden="true"
-                      width={34}
-                      height={24}
-                      className="relative z-10 my-auto h-6 w-8 select-none drop-shadow-sm"
-                    />
-                    <div className="relative z-10">
-                      <p className="font-display text-xs font-medium tracking-[0.18em] text-ivory tabular-lining">
-                        •••• 2406
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-ink-dark-muted">Songket Edition</p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex h-40 w-40 flex-col justify-between rounded-[12px] border border-gold/25 bg-cocoa/90 p-4 md:h-[188px] md:w-[188px]">
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-champagne">
-                      {tile.eyebrow}
-                    </span>
-                    <div>
-                      <p className="font-display text-2xl font-semibold text-ivory tabular-lining md:text-3xl">
-                        {tile.value}
-                      </p>
-                      <p className="mt-1 text-xs text-ink-dark-muted">{tile.sub}</p>
-                    </div>
-                  </div>
-                )}
-              </motion.div>
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-champagne">
+                  {metric.label}
+                </dt>
+                <dd className="mt-1.5 font-display text-lg font-semibold text-ivory tabular-lining md:text-xl">
+                  {metric.value}
+                </dd>
+                <p className="mt-0.5 text-[12px] text-ink-dark-muted">{metric.sub}</p>
+              </div>
             ))}
-          </MarqueeTrack>
-
-          <MarqueeTrack
-            direction="right"
-            speedPxPerSec={heroMarqueeSpeed}
-            pauseOnHover
-            fadeInsetPercent={6}
-            gapClassName="gap-3 md:gap-6"
-          >
-            {HERO_ROW_TWO.map((tile, idx) => (
-              <motion.div
-                key={`row2-${idx}`}
-                whileHover={prefersReducedMotion ? undefined : { scale: 1.1 }}
-                transition={{ type: 'spring', bounce: 0.25, duration: 0.45 }}
-                className="relative shrink-0 py-2 hover:z-10"
-              >
-                {tile.kind === 'photo' ? (
-                  <div className="relative h-40 w-40 overflow-hidden rounded-[12px] border border-gold/25 bg-cocoa md:h-[188px] md:w-[188px]">
-                    <OptimizedImage
-                      name={tile.name}
-                      alt={tile.alt}
-                      width={376}
-                      height={376}
-                      priority
-                      sizes="200px"
-                      className="h-full w-full object-cover opacity-85"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/20 to-transparent" />
-                    <span className="absolute inset-x-3 bottom-3 text-xs font-medium text-ivory">
-                      {tile.label}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="flex h-40 w-40 flex-col justify-between rounded-[12px] border border-gold/25 bg-umber/65 p-4 md:h-[188px] md:w-[188px]">
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-champagne">
-                      {tile.eyebrow}
-                    </span>
-                    <div>
-                      <p className="font-display text-2xl font-semibold text-ivory tabular-lining md:text-3xl">
-                        {tile.value}
-                      </p>
-                      <p className="mt-1 text-xs text-ink-dark-muted">{tile.sub}</p>
-                    </div>
-                  </div>
-                )}
-              </motion.div>
-            ))}
-          </MarqueeTrack>
+          </dl>
         </motion.div>
       </section>
 

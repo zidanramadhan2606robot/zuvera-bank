@@ -21,7 +21,7 @@ export function SavingsVariantsSection({
     <section className="section-shell-dark py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-champagne">
             {currentDetailPage ? 'LINI TABUNGAN ZUVÉRA' : 'TABUNGAN'}
           </p>
           <KineticRevealText
@@ -55,7 +55,7 @@ export function SavingsVariantsSection({
                 <div>
                   <div className="flex items-center justify-between border-b border-dark-border/80 pb-3">
                     <span
-                      className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                      className={`text-[12px] font-semibold uppercase tracking-[0.16em] ${
                         isPrimary ? 'text-champagne' : 'text-gold/90'
                       }`}
                     >
@@ -86,7 +86,7 @@ export function SavingsVariantsSection({
                   </dl>
 
                   <div className="mt-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-champagne">
+                    <p className="text-[12px] font-semibold uppercase tracking-wider text-champagne">
                       Cocok untuk
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-ink-dark-muted">

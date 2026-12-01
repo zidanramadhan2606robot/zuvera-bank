@@ -82,7 +82,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
             {/* Header */}
             <div className="flex items-start justify-between gap-4 border-b border-dark-border pb-5">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-champagne">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-champagne">
                   {product ? product.category : 'Lini Tabungan Aktif'}
                 </p>
                 <h2 className="mt-2 font-display text-2xl font-semibold text-ivory sm:text-3xl">
@@ -118,7 +118,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
                         key={item.label}
                         className="rounded-[4px] border border-dark-border/60 bg-cocoa-light/60 p-3"
                       >
-                        <dt className="text-[11px] uppercase tracking-wider text-ink-dark-muted">
+                        <dt className="text-[12px] uppercase tracking-wider text-ink-dark-muted">
                           {item.label}
                         </dt>
                         <dd className="mt-1 text-xs font-semibold text-ivory tabular-lining sm:text-sm">
@@ -222,7 +222,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
                   >
                     <div>
                       <div className="flex items-center justify-between border-b border-dark-border/80 pb-2.5">
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-champagne">
+                        <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-champagne">
                           {variant.badge}
                         </span>
                         <CheckCircle2 className="h-3.5 w-3.5 text-gold/80" strokeWidth={1.8} />
@@ -246,7 +246,7 @@ export function ProductDetailSheet({ activeId, onClose }: ProductDetailSheetProp
                       </dl>
                     </div>
 
-                    <p className="mt-4 border-t border-dark-border pt-3 text-[11px] text-champagne/90">
+                    <p className="mt-4 border-t border-dark-border pt-3 text-[12px] text-champagne/90">
                       Segmen: {variant.audience}
                     </p>
                   </article>

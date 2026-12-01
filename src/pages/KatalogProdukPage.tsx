@@ -44,7 +44,7 @@ export function KatalogProdukPage() {
                 className="font-display text-3xl font-semibold text-espresso md:text-4xl"
               />
             </div>
-            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
+            <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-bronze">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
               <span>Suku Bunga Efektif · Dijamin LPS</span>
             </p>
@@ -64,7 +64,7 @@ export function KatalogProdukPage() {
                 >
                   <div className="relative z-10">
                     <p
-                      className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${
+                      className={`text-[12px] font-semibold uppercase tracking-[0.16em] ${
                         featured ? 'text-champagne' : 'text-bronze'
                       }`}
                     >
@@ -91,7 +91,7 @@ export function KatalogProdukPage() {
                     {prod.id === 'savings' && (
                       <a
                         href="#varian-tabungan"
-                        className="mt-3 inline-flex items-center gap-1 border-b border-gold/70 pb-0.5 text-[11px] font-medium text-champagne hover:text-ivory"
+                        className="mt-3 inline-flex items-center gap-1 border-b border-gold/70 pb-0.5 text-[12px] font-medium text-champagne hover:text-ivory"
                       >
                         <span>4 varian tabungan aktif</span>
                         <ArrowDown className="h-3 w-3" strokeWidth={2} />
@@ -173,7 +173,7 @@ export function KatalogProdukPage() {
                       }`}
                     >
                       <p
-                        className={`text-[11px] font-semibold uppercase tracking-wider ${
+                        className={`text-[12px] font-semibold uppercase tracking-wider ${
                           featured ? 'text-champagne' : 'text-bronze'
                         }`}
                       >
@@ -191,7 +191,7 @@ export function KatalogProdukPage() {
 
                   <Link
                     to={prod.path}
-                    className={`relative z-10 mt-6 block w-full rounded-[8px] py-3 text-center text-[11px] font-semibold uppercase tracking-widest transition-colors ${
+                    className={`relative z-10 mt-6 block w-full rounded-[8px] py-3 text-center text-[12px] font-semibold uppercase tracking-widest transition-colors ${
                       featured
                         ? 'btn-gold-glow text-espresso'
                         : 'bg-umber text-ivory hover:bg-espresso'
@@ -222,7 +222,7 @@ export function KatalogProdukPage() {
       <section className="bg-ivory py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-bronze">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-bronze">
               BENCHMARK NILAI NASABAH
             </p>
             <KineticRevealText

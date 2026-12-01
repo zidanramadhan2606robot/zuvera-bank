@@ -86,7 +86,7 @@ export function DepositMaturityCalculator() {
                   onChange={(e) => setNominalInput(e.target.value.replace(/\D/g, ''))}
                   className="mt-2 w-full rounded-[8px] bg-cream px-4 py-2.5 text-sm font-medium text-espresso tabular-lining focus:outline-none focus:ring-2 focus:ring-champagne"
                 />
-                <p className="mt-1.5 text-[11px] text-ink-dark-muted">
+                <p className="mt-1.5 text-[12px] text-ink-dark-muted">
                   Minimal penempatan Rp1.000.000
                 </p>
               </div>
@@ -112,7 +112,7 @@ export function DepositMaturityCalculator() {
               <div className="flex items-end justify-between border-t border-dark-border pt-4">
                 <div>
                   <p className="text-xs font-medium text-ivory">Suku Bunga Efektif per Tahun</p>
-                  <p className="mt-0.5 text-[11px] text-ink-dark-muted">
+                  <p className="mt-0.5 text-[12px] text-ink-dark-muted">
                     Otomatis sesuai tenor · Dijamin LPS
                   </p>
                 </div>
@@ -150,7 +150,7 @@ export function DepositMaturityCalculator() {
           {/* Light Result Box */}
           <div className="flex flex-col justify-between rounded-[16px] border border-taupe bg-cream p-6 sm:p-8 lg:col-span-6">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-bronze">
                 Estimasi Nett Setelah PPh 20%
               </p>
               <h3 className="mt-2 font-display text-2xl font-semibold text-espresso">

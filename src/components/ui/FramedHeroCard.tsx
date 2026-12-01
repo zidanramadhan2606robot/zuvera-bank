@@ -90,7 +90,7 @@ export function FramedHeroCard({
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2.5">
               <ZuveraMark variant="dark" className="h-4 w-4" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne">
+              <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-champagne">
                 {eyebrow}
               </span>
             </div>
@@ -111,7 +111,7 @@ export function FramedHeroCard({
 
             <div className="my-5 h-px w-12 bg-gold/60" />
 
-            <p className="max-w-xl text-sm leading-relaxed text-ink-dark-muted lg:text-[15px]">
+            <p className="max-w-xl text-sm leading-relaxed text-ink-dark-muted lg:text-base">
               {description}
             </p>
 

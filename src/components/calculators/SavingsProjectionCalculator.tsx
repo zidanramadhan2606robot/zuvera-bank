@@ -133,7 +133,7 @@ export function SavingsProjectionCalculator({
           >
             {formatIDR(netInterest)}
           </p>
-          <p className="mt-1 text-[11px] text-ink-dark-muted tabular-lining">
+          <p className="mt-1 text-[12px] text-ink-dark-muted tabular-lining">
             Bruto {formatIDR(interest)} · PPh 20%: {formatIDR(estimatedTax)}
           </p>
         </div>
@@ -145,7 +145,7 @@ export function SavingsProjectionCalculator({
           >
             {formatIDR(netFinalBalance)}
           </p>
-          <p className="mt-1 text-[11px] text-ink-dark-muted">
+          <p className="mt-1 text-[12px] text-ink-dark-muted">
             Biaya admin Rp0 · Dijamin penuh LPS
           </p>
         </div>

@@ -3,6 +3,7 @@ export type OptimizedImageName =
   | 'hero-teller'
   | 'atrium-ceiling'
   | 'poster-savings'
+  | 'poster-giro'
   | 'poster-vault'
   | 'poster-ecosystem'
 

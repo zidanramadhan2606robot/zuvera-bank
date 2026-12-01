@@ -84,7 +84,7 @@ export function ProfilPage() {
 
             {/* Right Identity Table */}
             <div className="lg:col-span-7">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-bronze">
                 DATA INSTITUSI
               </p>
               <KineticRevealText
@@ -125,7 +125,7 @@ export function ProfilPage() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-6">
             {/* Sticky Center Column (top on mobile/tablet, centered on lg+) */}
             <div className="order-1 text-center lg:sticky lg:top-28 lg:order-2 lg:col-span-4 lg:px-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-champagne">
                 FOKUS &amp; KEUNGGULAN
               </p>
               <KineticRevealText
@@ -153,7 +153,7 @@ export function ProfilPage() {
 
             {/* Left Column: Fokus Layanan (Service Segments + Business Giro) */}
             <div className="order-2 space-y-4 lg:order-1 lg:col-span-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-champagne">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-champagne">
                 Fokus Layanan
               </p>
               {SERVICE_SEGMENTS.map((seg, idx) => {
@@ -175,7 +175,7 @@ export function ProfilPage() {
               })}
 
               <article className="rounded-[16px] border border-gold/45 bg-umber/85 p-6 text-ivory">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-champagne">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-champagne">
                   Segmen Usaha · ZUVÉRA Business Giro
                 </p>
                 <h3 className="mt-2 font-display text-xl font-semibold text-ivory">
@@ -197,7 +197,7 @@ export function ProfilPage() {
 
             {/* Right Column: Keunggulan Kompetitif */}
             <div className="order-3 space-y-4 lg:order-3 lg:col-span-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-champagne">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-champagne">
                 Keunggulan Kompetitif
               </p>
               {BANK_ADVANTAGES.map((adv, idx) => {
@@ -228,7 +228,7 @@ export function ProfilPage() {
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Heading + Atrium Photo */}
             <div className="lg:col-span-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-bronze">
                 OPERASIONAL DIGITAL
               </p>
               <KineticRevealText
@@ -266,7 +266,7 @@ export function ProfilPage() {
                 >
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-start sm:gap-6">
                     <div className="sm:col-span-5">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-bronze">
+                      <span className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-bronze">
                         0{index + 1} · PILAR LAYANAN
                       </span>
                       <h3 className="mt-1 font-display text-xl font-semibold text-espresso">

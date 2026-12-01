@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { label: 'Beranda', path: '/' },
   { label: 'Profil Bank', path: '/profil' },
   { label: 'Produk Simpanan', path: '/produk' },
+  { label: 'Layanan Digital', path: '/layanan-digital' },
 ]
 
 export function Navbar() {

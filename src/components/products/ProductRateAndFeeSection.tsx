@@ -20,7 +20,7 @@ export function ProductRateAndFeeSection({ product }: ProductRateAndFeeSectionPr
       <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-champagne">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-champagne">
               STRUKTUR SUKU BUNGA &amp; TARIF
             </p>
             <KineticRevealText
