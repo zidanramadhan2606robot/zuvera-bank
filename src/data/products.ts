@@ -7,7 +7,7 @@ export type ProductId = 'savings' | 'giro' | 'deposito'
  * Dapat diganti langsung di sini atau melalui environment variable VITE_ACCOUNT_OPENING_FORM_URL.
  */
 export const ACCOUNT_OPENING_FORM_URL: string =
-  import.meta.env.VITE_ACCOUNT_OPENING_FORM_URL || 'https://forms.gle/zuvera-bank-buka-rekening'
+  import.meta.env.VITE_ACCOUNT_OPENING_FORM_URL || 'https://forms.gle/jhqB6rTigUnp531m6'
 
 export interface ProductSpec {
   id: ProductId
