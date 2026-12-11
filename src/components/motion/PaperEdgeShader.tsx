@@ -142,89 +142,133 @@ export function PaperEdgeShader({
     if (!wrapper || !canvas) return
 
     let gl: WebGLRenderingContext | null = null
-    try {
-      gl =
-        (canvas.getContext('webgl', {
-          alpha: true,
-          antialias: true,
-          powerPreference: 'low-power',
-        }) as WebGLRenderingContext | null) ||
-        (canvas.getContext('experimental-webgl', {
-          alpha: true,
-          antialias: true,
-          powerPreference: 'low-power',
-        }) as WebGLRenderingContext | null)
-    } catch {
-      gl = null
-    }
-
-    if (!gl) return
-
-    const fragSource = variant === 'edge' ? EDGE_FRAGMENT_SHADER : CHECKS_FRAGMENT_SHADER
-    const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER)
-    const fs = compileShader(gl, gl.FRAGMENT_SHADER, fragSource)
-    if (!vs || !fs) {
-      if (vs) gl.deleteShader(vs)
-      if (fs) gl.deleteShader(fs)
-      return
-    }
-
-    const program = gl.createProgram()
-    if (!program) {
-      gl.deleteShader(vs)
-      gl.deleteShader(fs)
-      return
-    }
-
-    gl.attachShader(program, vs)
-    gl.attachShader(program, fs)
-    gl.linkProgram(program)
-
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      gl.deleteProgram(program)
-      gl.deleteShader(vs)
-      gl.deleteShader(fs)
-      return
-    }
-
-    const buffer = gl.createBuffer()
-    if (!buffer) {
-      gl.deleteProgram(program)
-      gl.deleteShader(vs)
-      gl.deleteShader(fs)
-      return
-    }
-
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-      gl.STATIC_DRAW,
-    )
-
-    const posLoc = gl.getAttribLocation(program, 'a_position')
-    const uResolution = gl.getUniformLocation(program, 'u_resolution')
-    const uTime = gl.getUniformLocation(program, 'u_time')
-    const uOffset = gl.getUniformLocation(program, 'u_offset')
-    const uProportion = gl.getUniformLocation(program, 'u_proportion')
-    const uRotation = gl.getUniformLocation(program, 'u_rotation')
-    const uDistortion = gl.getUniformLocation(program, 'u_distortion')
-    const uSoftness = gl.getUniformLocation(program, 'u_softness')
-    const uColor1 = gl.getUniformLocation(program, 'u_color1')
-    const uColor2 = gl.getUniformLocation(program, 'u_color2')
-    const uColor3 = gl.getUniformLocation(program, 'u_color3')
+    let program: WebGLProgram | null = null
+    let vs: WebGLShader | null = null
+    let fs: WebGLShader | null = null
+    let buffer: WebGLBuffer | null = null
+    let posLoc = -1
+    let uResolution: WebGLUniformLocation | null = null
+    let uTime: WebGLUniformLocation | null = null
+    let uOffset: WebGLUniformLocation | null = null
+    let uProportion: WebGLUniformLocation | null = null
+    let uRotation: WebGLUniformLocation | null = null
+    let uDistortion: WebGLUniformLocation | null = null
+    let uSoftness: WebGLUniformLocation | null = null
+    let uColor1: WebGLUniformLocation | null = null
+    let uColor2: WebGLUniformLocation | null = null
+    let uColor3: WebGLUniformLocation | null = null
 
     const prefersReducedMotion =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    let isIntersecting = true
+    let isInitialized = false
+    let glUnavailable = false
+    let isIntersecting = typeof IntersectionObserver === 'undefined'
     let isDisposed = false
     let rafId = 0
     let time = 0
     let lastTimestamp = 0
 
+    const initWebGL = (): boolean => {
+      if (isInitialized) return true
+      if (glUnavailable || isDisposed) return false
+
+      try {
+        gl =
+          (canvas.getContext('webgl', {
+            alpha: true,
+            antialias: true,
+            powerPreference: 'low-power',
+          }) as WebGLRenderingContext | null) ||
+          (canvas.getContext('experimental-webgl', {
+            alpha: true,
+            antialias: true,
+            powerPreference: 'low-power',
+          }) as WebGLRenderingContext | null)
+      } catch {
+        gl = null
+      }
+
+      if (!gl) {
+        glUnavailable = true
+        return false
+      }
+
+      const fragSource = variant === 'edge' ? EDGE_FRAGMENT_SHADER : CHECKS_FRAGMENT_SHADER
+      vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER)
+      fs = compileShader(gl, gl.FRAGMENT_SHADER, fragSource)
+      if (!vs || !fs) {
+        if (vs) gl.deleteShader(vs)
+        if (fs) gl.deleteShader(fs)
+        vs = null
+        fs = null
+        glUnavailable = true
+        return false
+      }
+
+      program = gl.createProgram()
+      if (!program) {
+        gl.deleteShader(vs)
+        gl.deleteShader(fs)
+        vs = null
+        fs = null
+        glUnavailable = true
+        return false
+      }
+
+      gl.attachShader(program, vs)
+      gl.attachShader(program, fs)
+      gl.linkProgram(program)
+
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        gl.deleteProgram(program)
+        gl.deleteShader(vs)
+        gl.deleteShader(fs)
+        program = null
+        vs = null
+        fs = null
+        glUnavailable = true
+        return false
+      }
+
+      buffer = gl.createBuffer()
+      if (!buffer) {
+        gl.deleteProgram(program)
+        gl.deleteShader(vs)
+        gl.deleteShader(fs)
+        program = null
+        vs = null
+        fs = null
+        glUnavailable = true
+        return false
+      }
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+        gl.STATIC_DRAW,
+      )
+
+      posLoc = gl.getAttribLocation(program, 'a_position')
+      uResolution = gl.getUniformLocation(program, 'u_resolution')
+      uTime = gl.getUniformLocation(program, 'u_time')
+      uOffset = gl.getUniformLocation(program, 'u_offset')
+      uProportion = gl.getUniformLocation(program, 'u_proportion')
+      uRotation = gl.getUniformLocation(program, 'u_rotation')
+      uDistortion = gl.getUniformLocation(program, 'u_distortion')
+      uSoftness = gl.getUniformLocation(program, 'u_softness')
+      uColor1 = gl.getUniformLocation(program, 'u_color1')
+      uColor2 = gl.getUniformLocation(program, 'u_color2')
+      uColor3 = gl.getUniformLocation(program, 'u_color3')
+
+      isInitialized = true
+      return true
+    }
+
     const resizeCanvas = () => {
+      if (!gl || !isInitialized) return
       const rect = wrapper.getBoundingClientRect()
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       const width = Math.max(1, Math.floor(rect.width * dpr))
@@ -237,7 +281,7 @@ export function PaperEdgeShader({
     }
 
     const renderFrame = () => {
-      if (isDisposed) return
+      if (isDisposed || !gl || !program || !buffer || !isInitialized) return
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.useProgram(program)
@@ -297,22 +341,24 @@ export function PaperEdgeShader({
     }
 
     const startLoop = () => {
-      if (prefersReducedMotion) {
-        renderFrame()
-        return
-      }
+      if (!initWebGL()) return
+      resizeCanvas()
+      renderFrame()
+      if (prefersReducedMotion) return
       if (!rafId && isIntersecting && !document.hidden && !isDisposed) {
         lastTimestamp = 0
         rafId = requestAnimationFrame(tick)
       }
     }
 
-    resizeCanvas()
-    renderFrame()
+    if (isIntersecting) {
+      startLoop()
+    }
 
     const resizeObserver =
       typeof ResizeObserver !== 'undefined'
         ? new ResizeObserver(() => {
+            if (!isInitialized) return
             resizeCanvas()
             renderFrame()
           })
@@ -324,14 +370,14 @@ export function PaperEdgeShader({
         ? new IntersectionObserver(
             (entries) => {
               const entry = entries[0]
-              isIntersecting = entry ? entry.isIntersecting : true
+              isIntersecting = entry ? entry.isIntersecting : false
               if (isIntersecting && !document.hidden) {
                 startLoop()
               } else {
                 stopLoop()
               }
             },
-            { threshold: 0.1 },
+            { rootMargin: '300px 0px', threshold: 0.01 },
           )
         : null
     intersectionObserver?.observe(wrapper)
@@ -345,18 +391,18 @@ export function PaperEdgeShader({
     }
     document.addEventListener('visibilitychange', onVisibilityChange)
 
-    startLoop()
-
     return () => {
       isDisposed = true
       stopLoop()
       document.removeEventListener('visibilitychange', onVisibilityChange)
       resizeObserver?.disconnect()
       intersectionObserver?.disconnect()
-      gl?.deleteBuffer(buffer)
-      gl?.deleteProgram(program)
-      gl?.deleteShader(vs)
-      gl?.deleteShader(fs)
+      if (gl && isInitialized) {
+        if (buffer) gl.deleteBuffer(buffer)
+        if (program) gl.deleteProgram(program)
+        if (vs) gl.deleteShader(vs)
+        if (fs) gl.deleteShader(fs)
+      }
     }
   }, [variant])
 

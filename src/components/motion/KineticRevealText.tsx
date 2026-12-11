@@ -1,5 +1,5 @@
 import type { Variants } from 'motion/react'
-import { motion, useReducedMotion } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
 import { useEffect, useMemo, useState } from 'react'
 
 export interface TextSegment {
@@ -143,25 +143,34 @@ export function KineticRevealText({
 
   const accentClass = surface === 'dark' ? 'italic text-champagne' : 'italic text-bronze'
 
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || immediate) {
+    let wordIdx = 0
     return (
       <Tag aria-label={fullText} className={className}>
         <span aria-hidden="true" className="block">
-          {tokens.map((token) =>
-            token.kind === 'space' ? (
-              <span key={token.key} aria-hidden="true">
-                {' '}
-              </span>
-            ) : (
+          {tokens.map((token) => {
+            if (token.kind === 'space') {
+              return (
+                <span key={token.key} aria-hidden="true">
+                  {' '}
+                </span>
+              )
+            }
+            const delayMs = immediate && !prefersReducedMotion ? wordIdx * 24 : 0
+            wordIdx += 1
+            return (
               <span
                 key={token.key}
                 aria-hidden="true"
-                className={`inline-block opacity-100 ${token.accent ? accentClass : ''}`}
+                style={delayMs > 0 ? { animationDelay: `${delayMs}ms` } : undefined}
+                className={`inline-block ${
+                  immediate && !prefersReducedMotion ? 'animate-hero-word' : 'opacity-100'
+                } ${token.accent ? accentClass : ''}`}
               >
                 {token.text}
               </span>
-            ),
-          )}
+            )
+          })}
         </span>
       </Tag>
     )
@@ -169,7 +178,7 @@ export function KineticRevealText({
 
   return (
     <Tag aria-label={fullText} className={className}>
-      <motion.span
+      <m.span
         aria-hidden="true"
         className="block"
         variants={containerVariants}
@@ -199,31 +208,31 @@ export function KineticRevealText({
                 className={`inline-block whitespace-nowrap ${wordAccentClass}`}
               >
                 {chars.map((char, charIndex) => (
-                  <motion.span
+                  <m.span
                     key={`${token.key}-c-${charIndex}`}
                     variants={desktopCharVariants}
                     aria-hidden="true"
                     className="inline-block"
                   >
                     {char}
-                  </motion.span>
+                  </m.span>
                 ))}
               </span>
             )
           }
 
           return (
-            <motion.span
+            <m.span
               key={token.key}
               variants={mobileWordVariants}
               aria-hidden="true"
               className={`inline-block ${wordAccentClass}`}
             >
               {token.text}
-            </motion.span>
+            </m.span>
           )
         })}
-      </motion.span>
+      </m.span>
     </Tag>
   )
 }

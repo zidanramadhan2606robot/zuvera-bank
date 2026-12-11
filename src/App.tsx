@@ -1,17 +1,55 @@
-import { MotionConfig } from 'motion/react'
-import { useEffect } from 'react'
+import { LazyMotion, MotionConfig, domAnimation } from 'motion/react'
+import { Suspense, lazy, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
-import { AccountOpeningModal } from './components/modals/AccountOpeningModal'
 import { OnboardingProvider } from './context/OnboardingContext'
 import { BerandaPage } from './pages/BerandaPage'
-import { DepositDetailPage } from './pages/DepositDetailPage'
-import { GiroDetailPage } from './pages/GiroDetailPage'
-import { KatalogProdukPage } from './pages/KatalogProdukPage'
-import { LayananDigitalPage } from './pages/LayananDigitalPage'
-import { ProfilPage } from './pages/ProfilPage'
-import { SavingsDetailPage } from './pages/SavingsDetailPage'
+
+const loadProfilPage = () =>
+  import('./pages/ProfilPage').then((mod) => ({ default: mod.ProfilPage }))
+const loadKatalogProdukPage = () =>
+  import('./pages/KatalogProdukPage').then((mod) => ({ default: mod.KatalogProdukPage }))
+const loadSavingsDetailPage = () =>
+  import('./pages/SavingsDetailPage').then((mod) => ({ default: mod.SavingsDetailPage }))
+const loadGiroDetailPage = () =>
+  import('./pages/GiroDetailPage').then((mod) => ({ default: mod.GiroDetailPage }))
+const loadDepositDetailPage = () =>
+  import('./pages/DepositDetailPage').then((mod) => ({ default: mod.DepositDetailPage }))
+const loadLayananDigitalPage = () =>
+  import('./pages/LayananDigitalPage').then((mod) => ({ default: mod.LayananDigitalPage }))
+const loadAccountOpeningModal = () =>
+  import('./components/modals/AccountOpeningModal').then((mod) => ({
+    default: mod.AccountOpeningModal,
+  }))
+
+function preloadRouteChunk(path: string): void {
+  if (path.startsWith('/layanan-digital')) {
+    void loadLayananDigitalPage()
+  } else if (path.startsWith('/produk/tabungan')) {
+    void loadSavingsDetailPage()
+  } else if (path.startsWith('/produk/giro')) {
+    void loadGiroDetailPage()
+  } else if (path.startsWith('/produk/deposito')) {
+    void loadDepositDetailPage()
+  } else if (path.startsWith('/produk')) {
+    void loadKatalogProdukPage()
+  } else if (path.startsWith('/profil')) {
+    void loadProfilPage()
+  }
+}
+
+if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+  preloadRouteChunk(window.location.pathname)
+}
+
+const ProfilPage = lazy(loadProfilPage)
+const KatalogProdukPage = lazy(loadKatalogProdukPage)
+const SavingsDetailPage = lazy(loadSavingsDetailPage)
+const GiroDetailPage = lazy(loadGiroDetailPage)
+const DepositDetailPage = lazy(loadDepositDetailPage)
+const LayananDigitalPage = lazy(loadLayananDigitalPage)
+const AccountOpeningModal = lazy(loadAccountOpeningModal)
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -32,30 +70,36 @@ function ScrollToTop() {
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <OnboardingProvider>
-          <ScrollToTop />
-          <div className="flex min-h-screen flex-col gap-2.5 overflow-x-clip bg-ivory pb-0 pt-2.5 text-espresso">
-            <Navbar />
-            <main className="flex-1">
-              <Routes>
-                <Route path="/" element={<BerandaPage />} />
-                <Route path="/profil" element={<ProfilPage />} />
-                <Route path="/produk" element={<KatalogProdukPage />} />
-                <Route path="/produk/tabungan" element={<SavingsDetailPage />} />
-                <Route path="/produk/giro" element={<GiroDetailPage />} />
-                <Route path="/produk/deposito" element={<DepositDetailPage />} />
-                <Route path="/layanan-digital" element={<LayananDigitalPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </main>
-            <Footer />
-            <AccountOpeningModal />
-          </div>
-        </OnboardingProvider>
-      </BrowserRouter>
-    </MotionConfig>
+    <LazyMotion features={domAnimation}>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <OnboardingProvider>
+            <ScrollToTop />
+            <div className="flex min-h-screen flex-col gap-2.5 overflow-x-clip bg-ivory pb-0 pt-2.5 text-espresso">
+              <Navbar />
+              <main className="flex-1">
+                <Suspense fallback={<div className="min-h-[140vh] bg-ivory" />}>
+                  <Routes>
+                    <Route path="/" element={<BerandaPage />} />
+                    <Route path="/profil" element={<ProfilPage />} />
+                    <Route path="/produk" element={<KatalogProdukPage />} />
+                    <Route path="/produk/tabungan" element={<SavingsDetailPage />} />
+                    <Route path="/produk/giro" element={<GiroDetailPage />} />
+                    <Route path="/produk/deposito" element={<DepositDetailPage />} />
+                    <Route path="/layanan-digital" element={<LayananDigitalPage />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                  </Routes>
+                </Suspense>
+              </main>
+              <Footer />
+              <Suspense fallback={null}>
+                <AccountOpeningModal />
+              </Suspense>
+            </div>
+          </OnboardingProvider>
+        </BrowserRouter>
+      </MotionConfig>
+    </LazyMotion>
   )
 }
 

@@ -8,15 +8,38 @@
       name="description"
       content="ZUVÉRA BANK — A Legacy of Trust. A Future of Possibilities. Bank umum konvensional digital-first untuk tabungan, giro usaha, dan deposito berjangka berjaminan LPS."
     />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261202" />
-    <link rel="apple-touch-icon" href="/brand/zuvera-mark-dark.svg?v=20261202" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261211" />
+    <link rel="apple-touch-icon" href="/brand/zuvera-mark-dark.svg?v=20261211" />
     <title>ZUVÉRA BANK — A Legacy of Trust. A Future of Possibilities.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..600&family=Inter:opsz,wght@14..32,400..700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/inter-tight-latin-wght-normal.woff2?v=20261211"
+      crossorigin
     />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/inter-latin-wght-normal.woff2?v=20261211"
+      crossorigin
+    />
+    <script>
+      ;(function () {
+        var p = location.pathname
+        var n = p === '/' || p.indexOf('/profil') === 0 ? 'hero-exterior' : 'hero-teller'
+        var l = document.createElement('link')
+        l.rel = 'preload'
+        l.as = 'image'
+        l.type = 'image/webp'
+        l.imageSrcset =
+          '/images/' + n + '-sm.webp?v=20261211 768w, /images/' + n + '.webp?v=20261211 1400w'
+        l.imageSizes = '(max-width: 767px) 100vw, 97vw'
+        l.fetchPriority = 'high'
+        document.head.appendChild(l)
+      })()
+    </script>
   </head>
   <body class="bg-ivory text-espresso antialiased selection:bg-gold/30 selection:text-espresso">
     <div id="root"></div>

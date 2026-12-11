@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { m, useReducedMotion } from 'motion/react'
 import { Link, useLocation } from 'react-router-dom'
 import { useOnboarding } from '../../context/useOnboarding'
 import { ZuveraMark } from '../brand/ZuveraLogo'
@@ -66,7 +66,7 @@ export function Footer() {
 
         {/* Centered CTA */}
         <div className="mt-8 flex justify-center">
-          <motion.button
+          <m.button
             type="button"
             onClick={() => openModal('savings')}
             initial={prefersReducedMotion ? false : { opacity: 0.001, y: 150 }}
@@ -78,7 +78,7 @@ export function Footer() {
             className="btn-gold-glow cursor-pointer rounded-[14px] px-8 py-3.5 text-xs font-semibold tracking-wide text-espresso"
           >
             Buka Rekening
-          </motion.button>
+          </m.button>
         </div>
 
         {/* Bottom Copyright & Official Institutional Regulatory Bar */}

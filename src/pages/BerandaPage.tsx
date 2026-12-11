@@ -7,7 +7,7 @@ import {
   PiggyBank,
   ShieldCheck,
 } from 'lucide-react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ZuveraDebitCard } from '../components/brand/ZuveraDebitCard'
@@ -223,9 +223,8 @@ function PosterArtwork({ id }: { id: ExpandableDeckId }) {
       <OptimizedImage
         name={photo.name}
         alt={photo.alt}
-        width={1400}
-        height={900}
-        priority
+        width={1200}
+        height={675}
         sizes="(max-width: 767px) 100vw, 1024px"
         className="h-full w-full object-cover object-center opacity-45 transition-transform duration-700 group-hover:scale-105"
       />
@@ -308,13 +307,8 @@ export function BerandaPage() {
             penjaminan LPS dan tanpa potongan biaya bulanan.
           </p>
 
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0.001, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'tween', duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
-          >
-            <motion.div
+          <div className="animate-hero-fade-up mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <m.div
               whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
               whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
@@ -327,8 +321,8 @@ export function BerandaPage() {
                 <span>Jelajahi Produk Simpanan</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
-            </motion.div>
-            <motion.div
+            </m.div>
+            <m.div
               whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
               whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
@@ -340,17 +334,12 @@ export function BerandaPage() {
               >
                 Profil Bank
               </Link>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </div>
         </div>
 
         {/* Calm Static 4-Column Hairline Key-Metric Strip */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 w-full border-t border-ivory/15 bg-espresso/60 backdrop-blur-md"
-        >
+        <div className="animate-hero-fade-in relative z-10 w-full border-t border-ivory/15 bg-espresso/60 backdrop-blur-md">
           <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-5 px-6 py-6 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-ivory/15 sm:py-0 lg:px-8">
             {HERO_METRICS.map((metric) => (
               <div
@@ -363,11 +352,11 @@ export function BerandaPage() {
                 <dd className="mt-1.5 font-display text-lg font-semibold text-ivory tabular-lining md:text-xl">
                   {metric.value}
                 </dd>
-                <p className="mt-0.5 text-[12px] text-ink-dark-muted">{metric.sub}</p>
+                <dd className="mt-0.5 text-[12px] text-ink-dark-muted">{metric.sub}</dd>
               </div>
             ))}
           </dl>
-        </motion.div>
+        </div>
       </section>
 
       {/* SECTION 2: Flattened Unified On-InView Showcase (Kr -> qr) */}
@@ -386,7 +375,7 @@ export function BerandaPage() {
           </div>
 
           <div className="mt-12 md:mt-16">
-            <motion.div
+            <m.div
               initial={prefersReducedMotion ? false : { opacity: 0, scale: 0 }}
               whileInView={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.35 }}
@@ -406,7 +395,7 @@ export function BerandaPage() {
                   />
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </section>
@@ -425,7 +414,7 @@ export function BerandaPage() {
               {leftProofCards.map((card) => {
                 const Icon = card.icon
                 return (
-                  <motion.article
+                  <m.article
                     key={card.id}
                     initial={
                       prefersReducedMotion || isDesktop ? false : { opacity: 0, y: 150 }
@@ -450,7 +439,7 @@ export function BerandaPage() {
                         {card.description}
                       </p>
                     </div>
-                  </motion.article>
+                  </m.article>
                 )
               })}
             </div>
@@ -472,7 +461,7 @@ export function BerandaPage() {
                 sebelum Anda membuka rekening.
               </p>
               <div className="mt-7 flex justify-center">
-                <motion.div
+                <m.div
                   whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                   transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
@@ -484,7 +473,7 @@ export function BerandaPage() {
                     <span>Bandingkan Seluruh Produk</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                </motion.div>
+                </m.div>
               </div>
             </div>
 
@@ -493,7 +482,7 @@ export function BerandaPage() {
               {rightProofCards.map((card) => {
                 const Icon = card.icon
                 return (
-                  <motion.article
+                  <m.article
                     key={card.id}
                     initial={
                       prefersReducedMotion || isDesktop ? false : { opacity: 0, y: 150 }
@@ -518,7 +507,7 @@ export function BerandaPage() {
                         {card.description}
                       </p>
                     </div>
-                  </motion.article>
+                  </m.article>
                 )
               })}
             </div>
@@ -571,7 +560,7 @@ export function BerandaPage() {
           {/* Calm Swapping Editorial Recommendation Panel */}
           <div className="mt-10">
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={activeSegment.id}
                 role="tabpanel"
                 aria-label={activeSegment.label}
@@ -629,7 +618,7 @@ export function BerandaPage() {
                     </button>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </div>

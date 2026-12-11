@@ -19,7 +19,7 @@ import {
   WifiHigh,
   X,
 } from '@phosphor-icons/react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, m, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 import {
   BILLER_CATEGORIES,
@@ -517,7 +517,7 @@ export function MobileSimulatorPhone({
             <AnimatePresence mode="wait">
               {activeReceipt ? (
                 /* ================= E-RECEIPT VIEW ================= */
-                <motion.div
+                <m.div
                   key={`receipt-${activeReceipt.id}`}
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -627,10 +627,10 @@ export function MobileSimulatorPhone({
                       Kembali ke Beranda
                     </button>
                   </div>
-                </motion.div>
+                </m.div>
               ) : activeTab === 'home' ? (
                 /* ================= PHONE HOME ================= */
-                <motion.div
+                <m.div
                   key="tab-home"
                   initial={prefersReducedMotion ? false : { opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -669,8 +669,8 @@ export function MobileSimulatorPhone({
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 opacity-20"
                         style={{
-                          WebkitMaskImage: "url('/images/card-songket-foil.svg')",
-                          maskImage: "url('/images/card-songket-foil.svg')",
+                          WebkitMaskImage: "url('/images/card-songket-foil.svg?v=20261211')",
+                          maskImage: "url('/images/card-songket-foil.svg?v=20261211')",
                           WebkitMaskSize: '125% 100%',
                           maskSize: '125% 100%',
                           WebkitMaskPosition: 'right center',
@@ -814,10 +814,10 @@ export function MobileSimulatorPhone({
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </m.div>
               ) : activeTab === 'qris' ? (
                 /* ================= 1. QRIS SCREEN ================= */
-                <motion.div
+                <m.div
                   key="tab-qris"
                   initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -982,10 +982,10 @@ export function MobileSimulatorPhone({
                       </p>
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               ) : activeTab === 'transfer' ? (
                 /* ================= 2. TRANSFER SCREEN ================= */
-                <motion.div
+                <m.div
                   key="tab-transfer"
                   initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -1159,10 +1159,10 @@ export function MobileSimulatorPhone({
                   >
                     Lanjutkan Transfer
                   </button>
-                </motion.div>
+                </m.div>
               ) : activeTab === 'bayar' ? (
                 /* ================= 3. BAYAR / VA (11 CATEGORIES) ================= */
-                <motion.div
+                <m.div
                   key={`tab-bayar-${selectedBillerId ?? 'grid'}`}
                   initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -1322,10 +1322,10 @@ export function MobileSimulatorPhone({
                       )}
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               ) : activeTab === 'topup' ? (
                 /* ================= 4. TOP-UP (4 CATEGORIES) ================= */
-                <motion.div
+                <m.div
                   key={`tab-topup-${selectedTopUpId}`}
                   initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -1492,10 +1492,10 @@ export function MobileSimulatorPhone({
                       ? 'Beli Token Listrik'
                       : `Lanjutkan Top-Up ${currentTopUp.shortLabel}`}
                   </button>
-                </motion.div>
+                </m.div>
               ) : (
                 /* ================= MUTASI SCREEN ================= */
-                <motion.div
+                <m.div
                   key="tab-mutasi"
                   initial={prefersReducedMotion ? false : { opacity: 0, x: 10 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -1528,7 +1528,7 @@ export function MobileSimulatorPhone({
                       </button>
                     ))}
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>
@@ -1583,13 +1583,13 @@ export function MobileSimulatorPhone({
           {/* 6-Digit PIN Overlay Sheet inside Phone */}
           <AnimatePresence>
             {pendingTx && (
-              <motion.div
+              <m.div
                 initial={prefersReducedMotion ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0 }}
                 className="absolute inset-0 z-30 flex flex-col justify-end bg-espresso/80 backdrop-blur-[2px]"
               >
-                <motion.div
+                <m.div
                   initial={prefersReducedMotion ? false : { y: 40 }}
                   animate={{ y: 0 }}
                   exit={prefersReducedMotion ? undefined : { y: 40 }}
@@ -1659,8 +1659,8 @@ export function MobileSimulatorPhone({
                   >
                     Konfirmasi Cepat
                   </button>
-                </motion.div>
-              </motion.div>
+                </m.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

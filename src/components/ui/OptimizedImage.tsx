@@ -17,7 +17,17 @@ export interface OptimizedImageProps {
   className?: string
 }
 
-const IMAGE_ASSET_VERSION = '20261202'
+const IMAGE_ASSET_VERSION = '20261211'
+
+const IMAGE_WIDTHS: Record<OptimizedImageName, { sm: number; lg: number }> = {
+  'hero-exterior': { sm: 768, lg: 1400 },
+  'hero-teller': { sm: 768, lg: 1400 },
+  'atrium-ceiling': { sm: 768, lg: 1120 },
+  'poster-savings': { sm: 768, lg: 1120 },
+  'poster-giro': { sm: 768, lg: 1120 },
+  'poster-vault': { sm: 768, lg: 1120 },
+  'poster-ecosystem': { sm: 768, lg: 1040 },
+}
 
 /**
  * Responsive <picture> element serving mobile/desktop WebP with progressive JPEG fallback.
@@ -31,11 +41,12 @@ export function OptimizedImage({
   sizes = '(max-width: 768px) 100vw, 1400px',
   className = '',
 }: OptimizedImageProps) {
+  const dims = IMAGE_WIDTHS[name]
   return (
     <picture className="block h-full w-full">
       <source
         type="image/webp"
-        srcSet={`/images/${name}-sm.webp?v=${IMAGE_ASSET_VERSION} 768w, /images/${name}.webp?v=${IMAGE_ASSET_VERSION} 1400w`}
+        srcSet={`/images/${name}-sm.webp?v=${IMAGE_ASSET_VERSION} ${dims.sm}w, /images/${name}.webp?v=${IMAGE_ASSET_VERSION} ${dims.lg}w`}
         sizes={sizes}
       />
       <img

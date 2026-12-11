@@ -1,5 +1,5 @@
 import { CheckCircle2, ExternalLink, FileCheck2, ShieldCheck, X } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useOnboarding } from '../../context/useOnboarding'
 import {
@@ -45,7 +45,7 @@ export function AccountOpeningModal() {
   return (
     <AnimatePresence>
       {modalOpen && (
-        <motion.div
+        <m.div
           role="dialog"
           aria-modal="true"
           aria-label="Pembukaan Rekening Digital ZUVÉRA BANK"
@@ -56,7 +56,7 @@ export function AccountOpeningModal() {
           onClick={handleClose}
           className="fixed inset-0 z-50 flex items-center justify-center bg-espresso/90 p-3 sm:p-6"
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -198,8 +198,8 @@ export function AccountOpeningModal() {
             <p className="mt-3 text-center text-[12px] text-ink-muted">
               Formulir terbuka di tab baru. Butuh bantuan? Hubungi ZUVÉRA Care 24/7 di 1500-988.
             </p>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   )

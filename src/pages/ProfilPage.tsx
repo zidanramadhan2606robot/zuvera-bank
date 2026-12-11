@@ -249,8 +249,7 @@ export function ProfilPage() {
                   name="atrium-ceiling"
                   alt="Atrium Arsitektur Digital-First ZUVÉRA BANK"
                   width={1200}
-                  height={896}
-                  priority
+                  height={900}
                   sizes="(max-width: 1023px) 100vw, 40vw"
                   className="aspect-[4/3] w-full rounded-[8px] object-cover"
                 />

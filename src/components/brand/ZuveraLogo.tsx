@@ -29,7 +29,9 @@ const MARK_SIZE_CLASS: Record<NonNullable<ZuveraMarkProps['size']>, string> = {
  */
 export function ZuveraLogo({ variant = 'dark', size = 'md', className }: ZuveraLogoProps) {
   const src =
-    variant === 'dark' ? '/brand/zuvera-logo-dark.svg' : '/brand/zuvera-logo-light.svg'
+    variant === 'dark'
+      ? '/brand/zuvera-logo-dark.svg?v=20261211'
+      : '/brand/zuvera-logo-light.svg?v=20261211'
 
   return (
     <img
@@ -53,7 +55,9 @@ export function ZuveraMark({
   decorative = true,
 }: ZuveraMarkProps) {
   const src =
-    variant === 'dark' ? '/brand/zuvera-mark-dark.svg' : '/brand/zuvera-mark-light.svg'
+    variant === 'dark'
+      ? '/brand/zuvera-mark-dark.svg?v=20261211'
+      : '/brand/zuvera-mark-light.svg?v=20261211'
 
   return (
     <img

@@ -71,8 +71,8 @@ const CARD_EDITIONS: Record<ProductId, CardEdition> = {
 }
 
 const SONGKET_MASK_STYLE: CSSProperties = {
-  WebkitMaskImage: "url('/images/card-songket-foil.svg')",
-  maskImage: "url('/images/card-songket-foil.svg')",
+  WebkitMaskImage: "url('/images/card-songket-foil.svg?v=20261211')",
+  maskImage: "url('/images/card-songket-foil.svg?v=20261211')",
   WebkitMaskSize: '100% 100%',
   maskSize: '100% 100%',
   WebkitMaskRepeat: 'no-repeat',
@@ -204,7 +204,7 @@ export function ZuveraDebitCard({ activeProduct = 'savings' }: ZuveraDebitCardPr
         {/* Middle Row: Realistic Brushed Gold EMV Chip + Contactless */}
         <div className="relative z-10 my-auto flex items-center gap-3 py-1">
           <img
-            src="/images/emv-chip-gold.svg"
+            src="/images/emv-chip-gold.svg?v=20261211"
             alt=""
             aria-hidden="true"
             width={44}
