@@ -50,22 +50,33 @@ export function LayananDigitalPage() {
     setActiveTab('home')
   }
 
+  const scrollPhoneIntoViewOnMobile = () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      document
+        .getElementById('zuvera-mobile-stage')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }
+
   const jumpToPhoneTab = (tab: DigitalServiceTab) => {
     setActiveReceipt(null)
     if (tab !== 'bayar') setSelectedBillerId(null)
     setActiveTab(tab)
+    scrollPhoneIntoViewOnMobile()
   }
 
   const jumpToBiller = (id: BillerCategoryId) => {
     setActiveReceipt(null)
     setSelectedBillerId(id)
     setActiveTab('bayar')
+    scrollPhoneIntoViewOnMobile()
   }
 
   const jumpToTopUp = (id: TopUpCategoryId) => {
     setActiveReceipt(null)
     setSelectedTopUpId(id)
     setActiveTab('topup')
+    scrollPhoneIntoViewOnMobile()
   }
 
   const QrisIcon = PILLAR_ICON_MAP.qris
@@ -130,7 +141,13 @@ export function LayananDigitalPage() {
               {/* Row 1: QRIS & Transfer */}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {/* 1. QRIS */}
-                <article className="flex flex-col justify-between rounded-[16px] border border-taupe bg-cream p-6">
+                <article
+                  className={`flex flex-col justify-between rounded-[16px] border p-6 transition-colors ${
+                    activeTab === 'qris'
+                      ? 'border-gold bg-sand/55 shadow-xs'
+                      : 'border-taupe bg-cream'
+                  }`}
+                >
                   <div>
                     <div className="flex items-center justify-between border-b border-taupe/80 pb-3">
                       <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-bronze">
@@ -157,7 +174,13 @@ export function LayananDigitalPage() {
                 </article>
 
                 {/* 2. Transfer */}
-                <article className="flex flex-col justify-between rounded-[16px] border border-taupe bg-cream p-6">
+                <article
+                  className={`flex flex-col justify-between rounded-[16px] border p-6 transition-colors ${
+                    activeTab === 'transfer'
+                      ? 'border-gold bg-sand/55 shadow-xs'
+                      : 'border-taupe bg-cream'
+                  }`}
+                >
                   <div>
                     <div className="flex items-center justify-between border-b border-taupe/80 pb-3">
                       <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-bronze">
@@ -309,8 +332,8 @@ export function LayananDigitalPage() {
                   </button>
                 </div>
 
-                <dl className="mt-4 grid grid-cols-3 gap-4 border-b border-taupe pb-4">
-                  <div>
+                <dl className="mt-4 grid grid-cols-2 gap-4 border-b border-taupe pb-4 sm:grid-cols-3">
+                  <div className="col-span-2 sm:col-span-1">
                     <dt className="text-[12px] text-ink-muted">Saldo Pratinjau</dt>
                     <dd
                       data-testid="panel-balance"
@@ -362,22 +385,53 @@ export function LayananDigitalPage() {
               </div>
             </div>
 
-            {/* Right Column: Sticky Smartphone Bezel */}
-            <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-              <MobileSimulatorPhone
-                balance={balance}
-                biFastQuota={biFastQuota}
-                transactions={transactions}
-                activeTab={activeTab}
-                selectedBillerId={selectedBillerId}
-                selectedTopUpId={selectedTopUpId}
-                activeReceipt={activeReceipt}
-                onSelectTab={setActiveTab}
-                onSelectBiller={setSelectedBillerId}
-                onSelectTopUp={setSelectedTopUpId}
-                onOpenReceipt={setActiveReceipt}
-                onCompleteTransaction={handleCompleteTransaction}
-              />
+            {/* Right Column: Sticky Architectural Studio Stage + Smartphone Bezel */}
+            <div
+              id="zuvera-mobile-stage"
+              className="lg:sticky lg:top-24 lg:col-span-5 lg:self-start"
+            >
+              <div className="relative mx-auto flex flex-col items-center">
+                {/* Warm Ambient Studio Backlight Halo */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-x-6 top-6 h-[680px] rounded-[36px] opacity-80"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 68% 58% at 50% 46%, rgba(194,161,108,0.24) 0%, rgba(226,214,195,0.34) 46%, rgba(246,242,234,0) 76%)',
+                  }}
+                />
+
+                <div className="relative z-10 w-full">
+                  <MobileSimulatorPhone
+                    balance={balance}
+                    biFastQuota={biFastQuota}
+                    transactions={transactions}
+                    activeTab={activeTab}
+                    selectedBillerId={selectedBillerId}
+                    selectedTopUpId={selectedTopUpId}
+                    activeReceipt={activeReceipt}
+                    onSelectTab={setActiveTab}
+                    onSelectBiller={setSelectedBillerId}
+                    onSelectTopUp={setSelectedTopUpId}
+                    onOpenReceipt={setActiveReceipt}
+                    onCompleteTransaction={handleCompleteTransaction}
+                  />
+                </div>
+
+                {/* Grounded Studio Contact Shadow */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none -mt-3 h-7 w-[76%] max-w-[300px] rounded-full opacity-55 blur-md"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse at center, rgba(30,20,16,0.68) 0%, rgba(30,20,16,0) 75%)',
+                  }}
+                />
+
+                <p className="mt-2 text-center text-[12px] text-ink-muted">
+                  Layar interaktif · Ketuk menu pada ponsel atau pilih kategori di kiri
+                </p>
+              </div>
             </div>
           </div>
         </div>

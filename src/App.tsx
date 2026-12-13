@@ -18,14 +18,22 @@ const loadDepositDetailPage = () =>
   import('./pages/DepositDetailPage').then((mod) => ({ default: mod.DepositDetailPage }))
 const loadLayananDigitalPage = () =>
   import('./pages/LayananDigitalPage').then((mod) => ({ default: mod.LayananDigitalPage }))
+const loadCreditDetailPage = () =>
+  import('./pages/CreditDetailPage').then((mod) => ({ default: mod.CreditDetailPage }))
 const loadAccountOpeningModal = () =>
   import('./components/modals/AccountOpeningModal').then((mod) => ({
     default: mod.AccountOpeningModal,
+  }))
+const loadCreditApplicationModal = () =>
+  import('./components/modals/CreditApplicationModal').then((mod) => ({
+    default: mod.CreditApplicationModal,
   }))
 
 function preloadRouteChunk(path: string): void {
   if (path.startsWith('/layanan-digital')) {
     void loadLayananDigitalPage()
+  } else if (path.startsWith('/produk/kredit/')) {
+    void loadCreditDetailPage()
   } else if (path.startsWith('/produk/tabungan')) {
     void loadSavingsDetailPage()
   } else if (path.startsWith('/produk/giro')) {
@@ -49,7 +57,9 @@ const SavingsDetailPage = lazy(loadSavingsDetailPage)
 const GiroDetailPage = lazy(loadGiroDetailPage)
 const DepositDetailPage = lazy(loadDepositDetailPage)
 const LayananDigitalPage = lazy(loadLayananDigitalPage)
+const CreditDetailPage = lazy(loadCreditDetailPage)
 const AccountOpeningModal = lazy(loadAccountOpeningModal)
+const CreditApplicationModal = lazy(loadCreditApplicationModal)
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -86,6 +96,8 @@ export function App() {
                     <Route path="/produk/tabungan" element={<SavingsDetailPage />} />
                     <Route path="/produk/giro" element={<GiroDetailPage />} />
                     <Route path="/produk/deposito" element={<DepositDetailPage />} />
+                    <Route path="/produk/kredit" element={<KatalogProdukPage defaultTab="kredit" />} />
+                    <Route path="/produk/kredit/:slug" element={<CreditDetailPage />} />
                     <Route path="/layanan-digital" element={<LayananDigitalPage />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>
@@ -94,6 +106,7 @@ export function App() {
               <Footer />
               <Suspense fallback={null}>
                 <AccountOpeningModal />
+                <CreditApplicationModal />
               </Suspense>
             </div>
           </OnboardingProvider>

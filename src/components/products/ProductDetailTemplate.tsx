@@ -32,7 +32,7 @@ export function ProductDetailTemplate({
         title={product.name}
         description={product.summary}
         breadcrumb={[
-          { label: 'Produk Simpanan', to: '/produk' },
+          { label: 'Produk', to: '/produk' },
           { label: product.name },
         ]}
         rightNote={heroSubnote}
