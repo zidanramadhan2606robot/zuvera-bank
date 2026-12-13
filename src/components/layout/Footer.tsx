@@ -7,11 +7,12 @@ import { PaperEdgeShader } from '../motion/PaperEdgeShader'
 const FOOTER_LINKS = [
   { label: 'Beranda', to: '/' },
   { label: 'Profil Bank', to: '/profil' },
-  { label: 'Produk Simpanan', to: '/produk' },
+  { label: 'Produk', to: '/produk' },
   { label: 'Layanan Digital', to: '/layanan-digital' },
   { label: 'ZUVÉRA Savings', to: '/produk/tabungan' },
   { label: 'Business Giro', to: '/produk/giro' },
   { label: 'Time Deposit', to: '/produk/deposito' },
+  { label: 'Kredit', to: '/produk?tab=kredit' },
 ]
 
 export function Footer() {

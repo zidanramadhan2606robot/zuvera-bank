@@ -68,6 +68,11 @@ interface SegmentRecommendation {
   modalProduct: ProductId
   productPath: string
   metrics: { label: string; value: string }[]
+  pairedCredit: {
+    name: string
+    summary: string
+    path: string
+  }
 }
 
 const SEGMENT_RECOMMENDATIONS: SegmentRecommendation[] = [
@@ -85,6 +90,11 @@ const SEGMENT_RECOMMENDATIONS: SegmentRecommendation[] = [
       { label: 'Biaya admin', value: 'Rp0 selamanya' },
       { label: 'Suku bunga', value: '2,00%–2,50% p.a.' },
     ],
+    pairedCredit: {
+      name: 'ZUVÉRA Cendekia (Kredit Pendidikan)',
+      summary: 'Pembiayaan UKT/SPP mulai 8,50% p.a. efektif + opsi grace period s.d. 12 bulan.',
+      path: '/produk/kredit/cendekia',
+    },
   },
   {
     id: 'profesional',
@@ -100,6 +110,11 @@ const SEGMENT_RECOMMENDATIONS: SegmentRecommendation[] = [
       { label: 'Bunga Impian', value: '3,25% / thn' },
       { label: 'Gratis BI-FAST', value: '25× / bulan' },
     ],
+    pairedCredit: {
+      name: 'ZUVÉRA Flexi (KTA Digital) & Griya',
+      summary: 'Dana cepat mulai 0,69%/bln flat tanpa penalti pelunasan dini atau KPR fixed 4,99%.',
+      path: '/produk/kredit/flexi',
+    },
   },
   {
     id: 'karyawan',
@@ -115,6 +130,11 @@ const SEGMENT_RECOMMENDATIONS: SegmentRecommendation[] = [
       { label: 'Bunga deposito', value: PRODUCTS.deposito.interestLabel },
       { label: 'Penalti pokok', value: 'Rp0 (utuh 100%)' },
     ],
+    pairedCredit: {
+      name: 'ZUVÉRA Griya (KPR & Take-Over)',
+      summary: 'Fixed 4,99%–5,75% lalu cap floating 9,50% p.a. + diskon payroll -0,25%.',
+      path: '/produk/kredit/griya',
+    },
   },
   {
     id: 'prioritas',
@@ -130,6 +150,11 @@ const SEGMENT_RECOMMENDATIONS: SegmentRecommendation[] = [
       { label: 'Bunga Prestise', value: '3,50% / thn' },
       { label: 'BI-FAST & ATM', value: 'Gratis tanpa batas' },
     ],
+    pairedCredit: {
+      name: 'ZUVÉRA Cashline (Back-to-Back Deposito)',
+      summary: 'Likuiditas hingga 90% nilai e-Bilyet dengan net spread hanya 1,50% p.a., cair ±15 menit.',
+      path: '/produk/kredit/cashline',
+    },
   },
   {
     id: 'usaha-kecil',
@@ -143,6 +168,11 @@ const SEGMENT_RECOMMENDATIONS: SegmentRecommendation[] = [
       { label: 'Jasa giro', value: PRODUCTS.giro.interestLabel },
       { label: 'Gratis BI-FAST', value: '50× / bulan' },
     ],
+    pairedCredit: {
+      name: 'ZUVÉRA Usaha & Modal Kerja (KMK)',
+      summary: 'Kredit UMKM berbasis mutasi QRIS (tanpa agunan s.d. Rp100 jt) & overdraft Giro harian.',
+      path: '/produk/kredit/usaha',
+    },
   },
 ]
 
@@ -303,8 +333,8 @@ export function BerandaPage() {
           />
 
           <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-ivory/80 md:text-base">
-            Tabungan harian, giro usaha, dan deposito berjangka dengan bunga kompetitif dalam batas
-            penjaminan LPS dan tanpa potongan biaya bulanan.
+            Simpanan berbunga kompetitif berjaminan LPS dan pembiayaan konsumtif hingga produktif
+            dengan suku bunga transparan tanpa biaya tersembunyi.
           </p>
 
           <div className="animate-hero-fade-up mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -318,7 +348,7 @@ export function BerandaPage() {
                 to="/produk"
                 className="btn-gold-glow inline-flex w-full items-center justify-center gap-2 rounded-[14px] px-7 py-3.5 text-xs font-semibold tracking-wide text-espresso sm:w-auto"
               >
-                <span>Jelajahi Produk Simpanan</span>
+                <span>Jelajahi Simpanan &amp; Kredit</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </m.div>
@@ -617,9 +647,150 @@ export function BerandaPage() {
                       Buka Rekening Sekarang
                     </button>
                   </div>
+
+                  {/* Paired Credit Synergy */}
+                  <div className="mt-5 rounded-[8px] border border-taupe bg-cream p-4">
+                    <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
+                          Pembiayaan Terhubung
+                        </p>
+                        <p className="mt-0.5 font-display text-base font-semibold text-espresso">
+                          {activeSegment.pairedCredit.name}
+                        </p>
+                      </div>
+                      <Link
+                        to={activeSegment.pairedCredit.path}
+                        className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-bronze underline-offset-4 hover:text-espresso hover:underline"
+                      >
+                        <span>Lihat Kredit</span>
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+                      </Link>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                      {activeSegment.pairedCredit.summary}
+                    </p>
+                  </div>
                 </div>
               </m.div>
             </AnimatePresence>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4.5: Kredit Konsumtif & Produktif Ecosystem Band */}
+      <section className="bg-ivory pb-20 pt-2 md:pb-28">
+        <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 border-t border-taupe pt-14 md:flex-row md:items-end">
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-bronze">
+                SOLUSI PEMBIAYAAN ZUVÉRA
+              </p>
+              <KineticRevealText
+                as="h2"
+                surface="light"
+                segments={[
+                  { text: 'Kredit Konsumtif & ' },
+                  { text: 'Produktif', accent: true },
+                ]}
+                className="mt-2 font-display text-3xl font-semibold text-espresso md:text-4xl"
+              />
+            </div>
+            <Link
+              to="/produk?tab=kredit"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-bronze underline-offset-4 hover:text-espresso hover:underline"
+            >
+              <span>Buka katalog kredit &amp; kalkulator cicilan</span>
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {/* Konsumtif Summary Card */}
+            <article className="flex flex-col justify-between rounded-[16px] border border-taupe bg-cream p-7 sm:p-8">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-bronze">
+                  01 · KREDIT KONSUMTIF (INDIVIDU &amp; KELUARGA)
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-espresso">
+                  Hunian, Pendidikan &amp; Likuiditas Personal
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-ink-muted sm:text-sm">
+                  Bunga KPR berbatas atas 9,50% p.a., KTA tanpa penalti pelunasan dini, kredit
+                  pendidikan berbunga ringan, dan Cashline 90% agunan e-Bilyet deposito.
+                </p>
+                <dl className="mt-5 divide-y divide-taupe/70 border-y border-taupe/70 text-xs">
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="font-semibold text-espresso">ZUVÉRA Griya (KPR)</dt>
+                    <dd className="text-bronze tabular-lining">Fixed 4,99% · Cap 9,50%</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="font-semibold text-espresso">ZUVÉRA Flexi (KTA)</dt>
+                    <dd className="text-bronze tabular-lining">Mulai 0,69% / bln · Rp0 penalti</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="font-semibold text-espresso">ZUVÉRA Cashline (Deposito)</dt>
+                    <dd className="text-bronze tabular-lining">Rate Deposito + 1,50% · LTV 90%</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="font-semibold text-espresso">ZUVÉRA Cendekia (Pendidikan)</dt>
+                    <dd className="text-bronze tabular-lining">8,50% p.a. · Grace period 12 bln</dd>
+                  </div>
+                </dl>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to="/produk?tab=kredit#konsumtif"
+                  className="inline-flex items-center gap-2 rounded-[8px] bg-umber px-5 py-3 text-xs font-semibold tracking-wide text-ivory transition-colors hover:bg-espresso"
+                >
+                  <span>Jelajahi Kredit Konsumtif</span>
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+                </Link>
+              </div>
+            </article>
+
+            {/* Produktif Summary Card */}
+            <article className="flex flex-col justify-between rounded-[16px] border border-gold/40 bg-espresso p-7 text-ivory shadow-lg sm:p-8">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-champagne">
+                  02 · KREDIT PRODUKTIF (UMKM, CV &amp; PT)
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-ivory">
+                  Modal Kerja, Ekspansi Aset &amp; Arus Kas B2B
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-ink-dark-muted sm:text-sm">
+                  Terhubung langsung dengan QRIS Bisnis dan ZUVÉRA Business Giro — tanpa biaya limit
+                  menganggur pada overdraft KMK dan tanpa antre kuota tahunan untuk UMKM.
+                </p>
+                <dl className="mt-5 divide-y divide-dark-border border-y border-dark-border text-xs">
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="font-semibold text-ivory">ZUVÉRA Usaha (UMKM)</dt>
+                    <dd className="text-champagne tabular-lining">7,50% p.a. · Skor QRIS</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="font-semibold text-ivory">ZUVÉRA Modal Kerja (KMK)</dt>
+                    <dd className="text-champagne tabular-lining">8,75% p.a. · Rp0 limit idle</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="font-semibold text-ivory">ZUVÉRA Investasi (KI)</dt>
+                    <dd className="text-champagne tabular-lining">8,50% p.a. · Tenor s.d. 10 thn</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 py-2.5">
+                    <dt className="font-semibold text-ivory">ZUVÉRA Invoice Financing</dt>
+                    <dd className="text-champagne tabular-lining">Cair 85% · Mulai 0,75%/bln</dd>
+                  </div>
+                </dl>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  to="/produk?tab=kredit#produktif"
+                  className="btn-gold-glow inline-flex items-center gap-2 rounded-[8px] px-5 py-3 text-xs font-semibold tracking-wide text-espresso"
+                >
+                  <span>Jelajahi Kredit Produktif</span>
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
       </section>

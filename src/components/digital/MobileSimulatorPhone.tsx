@@ -152,6 +152,7 @@ export function MobileSimulatorPhone({
   const [pendingTx, setPendingTx] = useState<PendingTransactionDraft | null>(null)
   const [pinDigits, setPinDigits] = useState<string>('')
   const [copiedToken, setCopiedToken] = useState<boolean>(false)
+  const [copiedAccount, setCopiedAccount] = useState<boolean>(false)
 
   const currentMerchant =
     QRIS_MERCHANTS.find((m) => m.id === qrisMerchantId) ?? QRIS_MERCHANTS[0]
@@ -426,6 +427,27 @@ export function MobileSimulatorPhone({
     window.setTimeout(() => setCopiedToken(false), 1800)
   }
 
+  const handleCopyAccountNumber = () => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      void navigator.clipboard.writeText(PREVIEW_ACCOUNT_NUMBER.replace(/\s+/g, ''))
+    }
+    setCopiedAccount(true)
+    window.setTimeout(() => setCopiedAccount(false), 1600)
+  }
+
+  const getTransactionServiceIcon = (service: DigitalTransaction['service']) => {
+    switch (service) {
+      case 'qris':
+        return QrCode
+      case 'transfer':
+        return ArrowsLeftRight
+      case 'bayar':
+        return Receipt
+      case 'topup':
+        return PlugCharging
+    }
+  }
+
   const screenTitleMap: Record<DigitalServiceTab, string> = {
     home: 'ZUVÉRA Mobile',
     qris: 'QRIS',
@@ -437,49 +459,77 @@ export function MobileSimulatorPhone({
 
   return (
     <div className="relative mx-auto w-full max-w-[396px] select-none">
-      {/* Subtle Hardware Side Buttons (Volume & Power) */}
+      {/* Precision Anodized Hardware Side Buttons (Action, Volume Up/Down, Power) */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[3px] top-28 h-8 w-[3px] rounded-l-[2px] bg-gradient-to-b from-gold/55 via-[#3B2B22] to-gold/30"
+        className="pointer-events-none absolute -left-[3px] top-28 h-7 w-[3px] rounded-l-[2px] bg-gradient-to-b from-champagne/70 via-[#4A362A] to-gold/35 shadow-xs"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[3px] top-40 h-14 w-[3px] rounded-l-[2px] bg-gradient-to-b from-gold/50 via-[#3B2B22] to-gold/25"
+        className="pointer-events-none absolute -left-[3px] top-40 h-13 w-[3px] rounded-l-[2px] bg-gradient-to-b from-champagne/65 via-[#4A362A] to-gold/30 shadow-xs"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -left-[3px] top-56 h-14 w-[3px] rounded-l-[2px] bg-gradient-to-b from-gold/50 via-[#3B2B22] to-gold/25"
+        className="pointer-events-none absolute -left-[3px] top-56 h-13 w-[3px] rounded-l-[2px] bg-gradient-to-b from-champagne/65 via-[#4A362A] to-gold/30 shadow-xs"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-[3px] top-44 h-20 w-[3px] rounded-r-[2px] bg-gradient-to-b from-gold/55 via-[#3B2B22] to-gold/30"
+        className="pointer-events-none absolute -right-[3px] top-44 h-20 w-[3px] rounded-r-[2px] bg-gradient-to-b from-champagne/70 via-[#4A362A] to-gold/35 shadow-xs"
       />
 
-      {/* Brushed Espresso-Titanium Smartphone Chassis */}
+      {/* Multi-Layer Brushed Espresso-Titanium Chassis + Champagne Metallic Chamfer */}
       <div
-        className="rounded-[44px] border border-gold/40 bg-gradient-to-b from-[#33241D] via-[#1C130F] to-[#110B08] p-[11px]"
+        className="rounded-[48px] p-[2.5px]"
         style={{
+          background:
+            'linear-gradient(155deg, rgba(235,204,154,0.72) 0%, rgba(112,84,59,0.55) 36%, rgba(44,30,23,0.92) 72%, rgba(194,161,108,0.5) 100%)',
           boxShadow:
-            '0 38px 76px -22px rgba(30,20,16,0.72), 0 0 0 1px rgba(229,193,138,0.18), inset 0 1px 1px rgba(229,193,138,0.45)',
+            '0 38px 72px -20px rgba(24,15,11,0.62), 0 14px 28px -12px rgba(30,20,16,0.42)',
         }}
       >
-        {/* Inner Display Panel */}
-        <div className="relative flex h-[724px] flex-col overflow-hidden rounded-[34px] bg-espresso text-espresso ring-1 ring-black/60">
-          {/* iOS-Style Status Bar & Dead-Center Dynamic Island */}
-          <div className="relative z-20 grid shrink-0 grid-cols-[1fr_auto_1fr] items-center bg-espresso px-6 pb-2.5 pt-3 text-[11px] font-semibold text-ivory">
-            <span className="justify-self-start tabular-lining tracking-tight">09:41</span>
+        <div
+          className="relative rounded-[45.5px] bg-gradient-to-b from-[#2B1E17] via-[#17100C] to-[#0D0806] p-[8.5px]"
+          style={{
+            boxShadow: 'inset 0 1px 1px rgba(245,223,175,0.28), inset 0 -1px 2px rgba(0,0,0,0.8)',
+          }}
+        >
+          {/* Top Earpiece Speaker Micro-Slit */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-[4px] z-30 h-[2.5px] w-13 -translate-x-1/2 rounded-full bg-[#060403] ring-1 ring-ivory/10"
+          />
+
+          {/* Obsidian Glass Inner Display Panel */}
+          <div className="relative flex h-[748px] flex-col overflow-hidden rounded-[37px] bg-espresso text-espresso ring-1 ring-black/80">
+            {/* Subtle Ceramic-Shield Diagonal Specular Glass Sheen */}
             <div
               aria-hidden="true"
-              className="flex h-[22px] w-[96px] items-center justify-end justify-self-center rounded-[12px] bg-[#080504] px-2 ring-1 ring-ivory/10"
-            >
-              <span className="h-2.5 w-2.5 rounded-full bg-[#1C2333] ring-1 ring-ivory/15" />
+              className="pointer-events-none absolute inset-x-0 top-0 z-30 h-56 opacity-45"
+              style={{
+                background:
+                  'linear-gradient(125deg, rgba(255,248,236,0.09) 0%, rgba(255,248,236,0.02) 34%, rgba(255,248,236,0) 60%)',
+              }}
+            />
+
+            {/* iOS Status Bar & Optical Dynamic Island */}
+            <div className="relative z-20 grid shrink-0 grid-cols-[1fr_auto_1fr] items-center bg-espresso px-6 pb-2.5 pt-3 text-[11px] font-semibold text-ivory">
+              <span className="justify-self-start pl-0.5 tabular-lining tracking-tight">09:41</span>
+              <div
+                aria-hidden="true"
+                className="flex h-[24px] w-[102px] items-center justify-between justify-self-center rounded-full bg-[#060403] px-2.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] ring-1 ring-ivory/10"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#151118] ring-1 ring-ivory/10" />
+                <span className="relative flex h-3 w-3 items-center justify-center rounded-full bg-[#0F1523] ring-1 ring-ivory/15">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#243B6B]" />
+                  <span className="absolute right-[2.5px] top-[2.5px] h-[2.5px] w-[2.5px] rounded-full bg-sky-200/75" />
+                </span>
+              </div>
+              <span className="flex items-center gap-1.5 justify-self-end pr-0.5 text-ivory/95">
+                <CellSignalFull size={13} weight="fill" />
+                <WifiHigh size={13} weight="bold" />
+                <BatteryFull size={16} weight="fill" className="text-champagne" />
+              </span>
             </div>
-            <span className="flex items-center gap-1.5 justify-self-end text-ivory/95">
-              <CellSignalFull size={13} weight="fill" />
-              <WifiHigh size={13} weight="bold" />
-              <BatteryFull size={16} weight="fill" className="text-champagne" />
-            </span>
-          </div>
 
           {/* App Top Bar (for inner screens & receipt) */}
           {(activeTab !== 'home' || activeReceipt) && (
@@ -525,9 +575,18 @@ export function MobileSimulatorPhone({
                   transition={{ duration: 0.22 }}
                   className="p-4"
                 >
-                  <div className="rounded-[14px] border border-taupe bg-cream p-5 shadow-xs">
-                    <div className="flex flex-col items-center border-b border-dashed border-taupe pb-4 text-center">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-taupe bg-sand/70">
+                  <div className="relative overflow-hidden rounded-[14px] border border-taupe bg-cream p-5 shadow-xs">
+                    {/* Institutional Watermark Crest Header */}
+                    <div className="flex items-center justify-between border-b border-taupe/70 pb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-bronze">
+                      <span className="inline-flex items-center gap-1.5">
+                        <ZuveraMark variant="light" className="h-4 w-4" />
+                        <span>ZUVÉRA BANK</span>
+                      </span>
+                      <span>RESI DIGITAL SAH</span>
+                    </div>
+
+                    <div className="mt-4 flex flex-col items-center pb-4 text-center">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/45 bg-sand/75 ring-4 ring-sand/35">
                         <CheckCircle size={28} weight="duotone" className="text-bronze" />
                       </div>
                       <p className="mt-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
@@ -539,7 +598,14 @@ export function MobileSimulatorPhone({
                       >
                         {formatIDR(activeReceipt.total)}
                       </p>
-                      <p className="mt-1 text-[11.5px] text-ink-muted">{activeReceipt.timestamp}</p>
+                      <p className="mt-0.5 text-[11px] text-ink-muted">{activeReceipt.timestamp}</p>
+                    </div>
+
+                    {/* Perforated Ticket Divider */}
+                    <div aria-hidden="true" className="relative -mx-5 my-1 flex items-center">
+                      <span className="h-4 w-2.5 rounded-r-full border-y border-r border-taupe bg-ivory" />
+                      <span className="flex-1 border-t border-dashed border-taupe" />
+                      <span className="h-4 w-2.5 rounded-l-full border-y border-l border-taupe bg-ivory" />
                     </div>
 
                     {activeReceipt.plnToken && (
@@ -636,84 +702,167 @@ export function MobileSimulatorPhone({
                   animate={{ opacity: 1 }}
                   exit={prefersReducedMotion ? undefined : { opacity: 0 }}
                   transition={{ duration: 0.18 }}
+                  className="pb-3"
                 >
-                  {/* Dark Espresso Top Balance Header */}
-                  <div className="bg-espresso px-4 pb-6 pt-2 text-ivory">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <ZuveraMark variant="dark" className="h-6 w-6" />
+                  {/* Layered Espresso Crown + Overlapping Metallic ZUVÉRA Savings Card */}
+                  <div className="relative px-4 pt-2">
+                    {/* Deep Espresso Backdrop Half-Crown (bridges header smoothly into ivory) */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[132px] rounded-b-[22px] bg-espresso"
+                      style={{
+                        boxShadow: '0 10px 24px -14px rgba(30,20,16,0.55)',
+                      }}
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between text-ivory">
+                      <div className="flex items-center gap-2.5">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-[8px] border border-gold/35 bg-cocoa/90 shadow-xs">
+                          <ZuveraMark variant="dark" className="h-5 w-5" />
+                        </div>
                         <div>
-                          <p className="text-[11px] text-ink-dark-muted">Selamat datang,</p>
-                          <p className="font-display text-sm font-semibold text-ivory">
+                          <p className="text-[10.5px] tracking-wide text-ink-dark-muted">
+                            Selamat datang,
+                          </p>
+                          <p className="font-display text-[13.5px] font-semibold tracking-tight text-ivory">
                             {PREVIEW_ACCOUNT_HOLDER}
                           </p>
                         </div>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-champagne">
-                        <ShieldCheck size={14} weight="duotone" />
+                      <span className="inline-flex items-center gap-1 rounded-[6px] border border-gold/30 bg-cocoa/80 px-2 py-1 text-[10.5px] font-medium text-champagne">
+                        <ShieldCheck size={13} weight="duotone" />
                         <span>Dijamin LPS</span>
                       </span>
                     </div>
 
-                    {/* Account Balance Card with Songket Foil Watermark */}
+                    {/* Signature Metallic Account Card with EMV Chip, NFC & Songket Foil */}
                     <div
-                      className="relative mt-4 overflow-hidden rounded-[14px] border border-gold/35 p-4"
+                      className="relative z-10 mt-3.5 overflow-hidden rounded-[16px] border border-gold/45 p-4 text-ivory"
                       style={{
                         backgroundImage:
-                          'linear-gradient(135deg, #2D1F17 0%, #19100C 58%, #100A07 100%)',
+                          'radial-gradient(circle at 88% 14%, rgba(229,193,138,0.24) 0%, rgba(229,193,138,0) 48%), linear-gradient(135deg, #322219 0%, #1B120E 56%, #110B08 100%)',
                         boxShadow:
-                          '0 14px 28px -12px rgba(0,0,0,0.65), inset 0 1px 0 rgba(229,193,138,0.4)',
+                          '0 18px 32px -14px rgba(30,20,16,0.68), inset 0 1px 0 rgba(245,223,175,0.42)',
                       }}
                     >
+                      {/* Songket Heritage Gold Foil Watermark */}
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 opacity-20"
+                        className="pointer-events-none absolute inset-0 opacity-28"
                         style={{
                           WebkitMaskImage: "url('/images/card-songket-foil.svg?v=20261211')",
                           maskImage: "url('/images/card-songket-foil.svg?v=20261211')",
-                          WebkitMaskSize: '125% 100%',
-                          maskSize: '125% 100%',
+                          WebkitMaskSize: '122% 100%',
+                          maskSize: '122% 100%',
                           WebkitMaskPosition: 'right center',
                           maskPosition: 'right center',
                           WebkitMaskRepeat: 'no-repeat',
                           maskRepeat: 'no-repeat',
-                          background: 'linear-gradient(135deg, #F5DFAF 0%, #C2A16C 60%, #806044 100%)',
+                          background:
+                            'linear-gradient(135deg, #F5DFAF 0%, #C2A16C 58%, #806044 100%)',
                         }}
                       />
+
                       <div className="relative z-10 flex items-center justify-between">
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-champagne">
-                          ZUVÉRA Savings
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setHideBalance((prev) => !prev)}
-                          aria-label={hideBalance ? 'Tampilkan saldo' : 'Sembunyikan saldo'}
-                          className="cursor-pointer rounded-[6px] p-1 text-ink-dark-muted transition-colors hover:bg-ivory/10 hover:text-champagne"
-                        >
-                          {hideBalance ? <EyeSlash size={16} /> : <Eye size={16} />}
-                        </button>
+                        <div className="flex items-center gap-2">
+                          {/* Miniature Anodized Gold EMV Chip */}
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 26 20"
+                            className="h-[17px] w-[22px] shrink-0"
+                          >
+                            <defs>
+                              <linearGradient id="phoneEmvGold" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stopColor="#F4DFB4" />
+                                <stop offset="52%" stopColor="#C8A56E" />
+                                <stop offset="100%" stopColor="#8E6B3E" />
+                              </linearGradient>
+                            </defs>
+                            <rect
+                              x="0.5"
+                              y="0.5"
+                              width="25"
+                              height="19"
+                              rx="3.5"
+                              fill="url(#phoneEmvGold)"
+                              stroke="#FCEAC7"
+                              strokeOpacity="0.55"
+                            />
+                            <path
+                              d="M9 1v18M17 1v18M1 7h8M17 7h8M1 13h8M17 13h8"
+                              stroke="#5A4024"
+                              strokeOpacity="0.55"
+                              strokeWidth="0.9"
+                            />
+                          </svg>
+                          <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-champagne">
+                            ZUVÉRA Savings
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          {/* Contactless NFC Wave Glyph */}
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            className="h-3.5 w-3.5 text-champagne/75"
+                          >
+                            <path
+                              d="M4.5 10.5a3.5 3.5 0 0 0 0-5M7 12a5.8 5.8 0 0 0 0-8M9.5 13.5a8.2 8.2 0 0 0 0-11"
+                              stroke="currentColor"
+                              strokeWidth="1.35"
+                              strokeLinecap="round"
+                            />
+                          </svg>
+                          <button
+                            type="button"
+                            onClick={() => setHideBalance((prev) => !prev)}
+                            aria-label={hideBalance ? 'Tampilkan saldo' : 'Sembunyikan saldo'}
+                            className="cursor-pointer rounded-[6px] p-1 text-ink-dark-muted transition-colors hover:bg-ivory/10 hover:text-champagne"
+                          >
+                            {hideBalance ? <EyeSlash size={15} /> : <Eye size={15} />}
+                          </button>
+                        </div>
                       </div>
+
+                      <p className="relative z-10 mt-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-ink-dark-muted">
+                        Saldo Efektif Tersedia
+                      </p>
                       <p
                         data-testid="phone-balance"
-                        className="relative z-10 mt-1.5 font-display text-[26px] font-semibold leading-tight text-ivory tabular-lining"
+                        className="relative z-10 mt-0.5 font-display text-[25px] font-semibold leading-tight text-ivory tabular-lining"
                       >
                         {hideBalance ? 'Rp ••••••••' : formatIDR(balance)}
                       </p>
-                      <div className="relative z-10 mt-3.5 flex items-center justify-between border-t border-ivory/10 pt-2.5 text-[11px] text-ink-dark-muted">
-                        <span className="tabular-lining tracking-wider">{PREVIEW_ACCOUNT_NUMBER}</span>
-                        <span className="font-medium text-champagne tabular-lining">
+
+                      <div className="relative z-10 mt-3 flex items-center justify-between border-t border-ivory/12 pt-2.5 text-[11px]">
+                        <button
+                          type="button"
+                          onClick={handleCopyAccountNumber}
+                          className="inline-flex cursor-pointer items-center gap-1.5 text-ivory/85 tabular-lining tracking-wider transition-colors hover:text-champagne"
+                          title="Salin nomor rekening"
+                        >
+                          <span>{PREVIEW_ACCOUNT_NUMBER}</span>
+                          {copiedAccount ? (
+                            <Check size={12} className="text-champagne" />
+                          ) : (
+                            <Copy size={12} className="text-ink-dark-muted" />
+                          )}
+                        </button>
+                        <span className="rounded-[5px] border border-gold/35 bg-espresso/80 px-2 py-0.5 text-[10.5px] font-semibold text-champagne tabular-lining">
                           BI-FAST Gratis: {biFastQuota}×
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* 4 Primary Service Tiles */}
-                  <div className="p-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
+                  {/* 4 Primary Service Tiles + Quick Billers + Clean 2-Row Recent Activity */}
+                  <div className="px-4 pt-3.5">
+                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-bronze">
                       Layanan Utama
                     </p>
-                    <div className="mt-2.5 grid grid-cols-4 gap-2">
+                    <div className="mt-2 grid grid-cols-4 gap-2">
                       {(
                         [
                           { id: 'qris', label: 'QRIS', Icon: QrCode },
@@ -726,10 +875,10 @@ export function MobileSimulatorPhone({
                           key={item.id}
                           type="button"
                           onClick={() => clearErrorsAndNavigate(item.id)}
-                          className="group flex cursor-pointer flex-col items-center justify-center rounded-[10px] border border-taupe bg-cream px-1.5 py-2.5 text-center transition-all hover:border-gold hover:bg-sand/45"
+                          className="group flex cursor-pointer flex-col items-center justify-center rounded-[12px] border border-taupe bg-cream px-1.5 py-2.5 text-center shadow-[0_2px_6px_rgba(30,20,16,0.04)] transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-sand/45"
                         >
-                          <span className="flex h-9 w-9 items-center justify-center rounded-[8px] bg-sand/70 text-bronze transition-colors group-hover:bg-espresso group-hover:text-champagne">
-                            <item.Icon size={20} weight="duotone" />
+                          <span className="flex h-9 w-9 items-center justify-center rounded-[9px] border border-gold/35 bg-gradient-to-b from-[#2E1F18] to-[#19100C] text-champagne shadow-[inset_0_1px_0_rgba(245,223,175,0.25)] transition-colors group-hover:from-gold group-hover:to-champagne group-hover:text-espresso">
+                            <item.Icon size={19} weight="duotone" />
                           </span>
                           <span className="mt-1.5 text-[11px] font-semibold leading-tight text-espresso">
                             {item.label}
@@ -739,9 +888,9 @@ export function MobileSimulatorPhone({
                     </div>
 
                     {/* Quick Shortcuts to Popular Billers */}
-                    <div className="mt-5">
+                    <div className="mt-4">
                       <div className="flex items-center justify-between">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
+                        <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-bronze">
                           Bayar &amp; Isi Cepat
                         </p>
                         <button
@@ -752,22 +901,52 @@ export function MobileSimulatorPhone({
                           Lihat 11 Layanan
                         </button>
                       </div>
-                      <div className="mt-2.5 grid grid-cols-2 gap-2">
+                      <div className="mt-2 grid grid-cols-2 gap-2">
                         {(
                           [
-                            { label: 'Token PLN', action: () => { handleTopUpCategoryChange('pln-prabayar'); clearErrorsAndNavigate('topup') }, Icon: TOPUP_ICON_MAP['pln-prabayar'] },
-                            { label: 'E-Wallet', action: () => { handleTopUpCategoryChange('ewallet'); clearErrorsAndNavigate('topup') }, Icon: TOPUP_ICON_MAP.ewallet },
-                            { label: 'BPJS', action: () => { handlePickBillerCategory('bpjs'); clearErrorsAndNavigate('bayar') }, Icon: BILLER_ICON_MAP.bpjs },
-                            { label: 'Internet & TV', action: () => { handlePickBillerCategory('internet-tv'); clearErrorsAndNavigate('bayar') }, Icon: BILLER_ICON_MAP['internet-tv'] },
+                            {
+                              label: 'Token PLN',
+                              action: () => {
+                                handleTopUpCategoryChange('pln-prabayar')
+                                clearErrorsAndNavigate('topup')
+                              },
+                              Icon: TOPUP_ICON_MAP['pln-prabayar'],
+                            },
+                            {
+                              label: 'E-Wallet',
+                              action: () => {
+                                handleTopUpCategoryChange('ewallet')
+                                clearErrorsAndNavigate('topup')
+                              },
+                              Icon: TOPUP_ICON_MAP.ewallet,
+                            },
+                            {
+                              label: 'BPJS',
+                              action: () => {
+                                handlePickBillerCategory('bpjs')
+                                clearErrorsAndNavigate('bayar')
+                              },
+                              Icon: BILLER_ICON_MAP.bpjs,
+                            },
+                            {
+                              label: 'Internet & TV',
+                              action: () => {
+                                handlePickBillerCategory('internet-tv')
+                                clearErrorsAndNavigate('bayar')
+                              },
+                              Icon: BILLER_ICON_MAP['internet-tv'],
+                            },
                           ] as const
                         ).map((quick) => (
                           <button
                             key={quick.label}
                             type="button"
                             onClick={quick.action}
-                            className="flex cursor-pointer items-center gap-2.5 rounded-[8px] border border-taupe bg-cream px-3 py-2.5 text-left transition-colors hover:border-gold hover:bg-sand/45"
+                            className="group flex cursor-pointer items-center gap-2.5 rounded-[10px] border border-taupe bg-cream px-3 py-2 text-left transition-colors hover:border-gold hover:bg-sand/45"
                           >
-                            <quick.Icon size={18} weight="duotone" className="shrink-0 text-bronze" />
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] border border-taupe/80 bg-sand/65 text-bronze transition-colors group-hover:border-gold/50 group-hover:bg-espresso group-hover:text-champagne">
+                              <quick.Icon size={15} weight="duotone" />
+                            </span>
                             <span className="text-[12px] font-medium text-espresso">
                               {quick.label}
                             </span>
@@ -776,10 +955,10 @@ export function MobileSimulatorPhone({
                       </div>
                     </div>
 
-                    {/* Recent Activity Preview */}
-                    <div className="mt-5">
+                    {/* Recent Activity Preview (2 crisp unclipped rows with service avatars) */}
+                    <div className="mt-4">
                       <div className="flex items-center justify-between">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
+                        <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-bronze">
                           Mutasi Terakhir
                         </p>
                         <button
@@ -787,30 +966,38 @@ export function MobileSimulatorPhone({
                           onClick={() => clearErrorsAndNavigate('mutasi')}
                           className="cursor-pointer text-[11px] font-semibold text-bronze hover:text-espresso"
                         >
-                          Semua
+                          Semua ({transactions.length})
                         </button>
                       </div>
-                      <div className="mt-2.5 divide-y divide-taupe/70 rounded-[8px] border border-taupe bg-cream">
-                        {transactions.slice(0, 3).map((tx) => (
-                          <button
-                            key={tx.id}
-                            type="button"
-                            onClick={() => onOpenReceipt(tx)}
-                            className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2.5 text-left transition-colors hover:bg-sand/40"
-                          >
-                            <div className="min-w-0">
-                              <p className="truncate text-[12px] font-semibold text-espresso">
-                                {tx.title}
-                              </p>
-                              <p className="truncate text-[11px] text-ink-muted">
-                                {tx.categoryLabel}
-                              </p>
-                            </div>
-                            <span className="shrink-0 text-[12px] font-semibold text-espresso tabular-lining">
-                              -{formatIDR(tx.total)}
-                            </span>
-                          </button>
-                        ))}
+                      <div className="mt-2 divide-y divide-taupe/70 overflow-hidden rounded-[10px] border border-taupe bg-cream">
+                        {transactions.slice(0, 2).map((tx) => {
+                          const TxIcon = getTransactionServiceIcon(tx.service)
+                          return (
+                            <button
+                              key={tx.id}
+                              type="button"
+                              onClick={() => onOpenReceipt(tx)}
+                              className="flex w-full cursor-pointer items-center justify-between gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-sand/45"
+                            >
+                              <div className="flex min-w-0 items-center gap-2.5">
+                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-taupe/80 bg-sand/60 text-bronze">
+                                  <TxIcon size={16} weight="duotone" />
+                                </span>
+                                <div className="min-w-0">
+                                  <p className="truncate text-[12px] font-semibold text-espresso">
+                                    {tx.title}
+                                  </p>
+                                  <p className="truncate text-[10.5px] text-ink-muted">
+                                    {tx.categoryLabel}
+                                  </p>
+                                </div>
+                              </div>
+                              <span className="shrink-0 text-[12px] font-semibold text-espresso tabular-lining">
+                                -{formatIDR(tx.total)}
+                              </span>
+                            </button>
+                          )
+                        })}
                       </div>
                     </div>
                   </div>
@@ -858,34 +1045,60 @@ export function MobileSimulatorPhone({
 
                   {qrisMode === 'scan' ? (
                     <div className="mt-4 space-y-3.5">
-                      {/* Simulated Camera Viewfinder with Gold Corner Brackets */}
-                      <div className="relative overflow-hidden rounded-[12px] border border-gold/40 bg-espresso p-4 text-ivory">
+                      {/* Optical Camera Viewfinder with Laser Reticle & Gold Corner Brackets */}
+                      <div className="relative overflow-hidden rounded-[14px] border border-gold/45 bg-espresso p-4 text-ivory shadow-sm">
                         <div className="flex items-center justify-between text-[11px] text-champagne">
                           <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.14em]">
                             <Scan size={14} weight="duotone" />
-                            <span>QRIS Terdeteksi</span>
+                            <span>
+                              {currentMerchant.currency === 'SGD'
+                                ? 'QRIS Cross-Border'
+                                : 'QRIS Terdeteksi'}
+                            </span>
                           </span>
-                          <span>MDR 0%</span>
+                          <span className="rounded-[4px] border border-gold/35 bg-cocoa px-1.5 py-0.5 text-[10px] font-semibold">
+                            MDR 0%
+                          </span>
                         </div>
-                        <div className="relative my-3 rounded-[8px] border border-gold/25 bg-[#140D0A] p-3.5">
-                          {/* Corner Scanner Brackets */}
-                          <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-3 w-3 border-l-2 border-t-2 border-champagne/80" />
-                          <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-3 w-3 border-r-2 border-t-2 border-champagne/80" />
-                          <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-3 w-3 border-b-2 border-l-2 border-champagne/80" />
-                          <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-3 w-3 border-b-2 border-r-2 border-champagne/80" />
 
-                          <div className="px-1.5 py-1">
-                            <p className="text-[11px] text-champagne">{currentMerchant.category}</p>
+                        <div
+                          className="relative my-3 overflow-hidden rounded-[10px] border border-gold/25 bg-[#120B08] p-4"
+                          style={{
+                            backgroundImage:
+                              'linear-gradient(rgba(229,193,138,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(229,193,138,0.05) 1px, transparent 1px)',
+                            backgroundSize: '18px 18px',
+                          }}
+                        >
+                          {/* Animated Optical Laser Scan Sweep */}
+                          <div
+                            aria-hidden="true"
+                            className="animate-qris-sweep pointer-events-none absolute inset-x-4 top-3 h-[1.5px] bg-gradient-to-r from-transparent via-champagne to-transparent shadow-[0_0_10px_rgba(229,193,138,0.8)]"
+                          />
+
+                          {/* Corner Scanner Brackets */}
+                          <span aria-hidden="true" className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 border-l-2 border-t-2 border-champagne" />
+                          <span aria-hidden="true" className="pointer-events-none absolute right-2.5 top-2.5 h-3.5 w-3.5 border-r-2 border-t-2 border-champagne" />
+                          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 h-3.5 w-3.5 border-b-2 border-l-2 border-champagne" />
+                          <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 h-3.5 w-3.5 border-b-2 border-r-2 border-champagne" />
+
+                          <div className="relative z-10 px-1.5 py-1">
+                            <p className="text-[11px] font-medium text-champagne">
+                              {currentMerchant.category}
+                            </p>
                             <p className="mt-0.5 font-display text-base font-semibold text-ivory">
                               {currentMerchant.name}
                             </p>
                             <p className="mt-0.5 text-[11px] text-ink-dark-muted">
-                              {currentMerchant.crossBorderLabel ?? `${currentMerchant.city} · NMID Terverifikasi`}
+                              {currentMerchant.crossBorderLabel ??
+                                `${currentMerchant.city} · NMID ID10248819201`}
                             </p>
                           </div>
                         </div>
 
-                        <label htmlFor="qris-merchant-select" className="block text-[11px] text-ink-dark-muted">
+                        <label
+                          htmlFor="qris-merchant-select"
+                          className="block text-[11px] text-ink-dark-muted"
+                        >
                           Pilih merchant QRIS
                         </label>
                         <select
@@ -902,7 +1115,7 @@ export function MobileSimulatorPhone({
                         </select>
                       </div>
 
-                      <div className="rounded-[8px] border border-taupe bg-cream p-3.5">
+                      <div className="rounded-[10px] border border-taupe bg-cream p-3.5">
                         <label
                           htmlFor="qris-amount"
                           className="block text-[11px] font-semibold uppercase tracking-wider text-bronze"
@@ -913,7 +1126,11 @@ export function MobileSimulatorPhone({
                           id="qris-amount"
                           type="text"
                           inputMode="numeric"
-                          value={parseIDRInput(qrisAmountInput) ? formatIDR(parseIDRInput(qrisAmountInput)) : ''}
+                          value={
+                            parseIDRInput(qrisAmountInput)
+                              ? formatIDR(parseIDRInput(qrisAmountInput))
+                              : ''
+                          }
                           onChange={(e) => setQrisAmountInput(e.target.value.replace(/\D/g, ''))}
                           className="mt-1.5 w-full rounded-[6px] border border-taupe bg-ivory px-3 py-2 font-display text-lg font-semibold text-espresso tabular-lining focus:border-gold focus:outline-none"
                         />
@@ -938,48 +1155,57 @@ export function MobileSimulatorPhone({
                       </button>
                     </div>
                   ) : (
-                    /* QR Terima Dana */
-                    <div className="mt-4 rounded-[12px] border border-taupe bg-cream p-5 text-center">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-bronze">
-                        QRIS Terima Dana · ZUVÉRA
-                      </p>
-                      <p className="mt-1 font-display text-base font-semibold text-espresso">
-                        {PREVIEW_ACCOUNT_HOLDER}
-                      </p>
-                      <p className="text-[11px] text-ink-muted tabular-lining">
-                        ZUVÉRA Savings · {PREVIEW_ACCOUNT_NUMBER}
-                      </p>
-
-                      <div className="mx-auto mt-4 inline-block rounded-[8px] border border-taupe bg-white p-3">
-                        <svg
-                          viewBox="0 0 21 21"
-                          width={168}
-                          height={168}
-                          role="img"
-                          aria-label="Kode QR Terima Dana ZUVÉRA"
-                          className="block"
-                        >
-                          {QR_PATTERN.map((row, y) =>
-                            row.split('').map((cell, x) =>
-                              cell === '1' ? (
-                                <rect
-                                  key={`${x}-${y}`}
-                                  x={x}
-                                  y={y}
-                                  width={1}
-                                  height={1}
-                                  fill="#1E1410"
-                                />
-                              ) : null,
-                            ),
-                          )}
-                        </svg>
+                    /* QR Terima Dana — Framed National Standard Card with ZUVÉRA Crest */
+                    <div className="mt-4 overflow-hidden rounded-[14px] border border-taupe bg-cream text-center shadow-xs">
+                      <div className="flex items-center justify-between border-b border-taupe/75 bg-espresso px-4 py-2.5 text-ivory">
+                        <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-champagne">
+                          QRIS · STANDAR NASIONAL
+                        </span>
+                        <span className="text-[10.5px] text-ink-dark-muted">GPN · BI</span>
                       </div>
+                      <div className="p-5">
+                        <p className="font-display text-base font-semibold text-espresso">
+                          {PREVIEW_ACCOUNT_HOLDER}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-ink-muted tabular-lining">
+                          ZUVÉRA Savings · {PREVIEW_ACCOUNT_NUMBER}
+                        </p>
 
-                      <p className="mt-3 text-[11px] leading-relaxed text-ink-muted">
-                        Tunjukkan QR ini untuk menerima transfer instan dari aplikasi bank atau
-                        e-wallet mana pun yang mendukung QRIS.
-                      </p>
+                        <div className="relative mx-auto mt-4 inline-flex items-center justify-center rounded-[12px] border border-taupe bg-white p-3.5 shadow-xs">
+                          <svg
+                            viewBox="0 0 21 21"
+                            width={168}
+                            height={168}
+                            role="img"
+                            aria-label="Kode QR Terima Dana ZUVÉRA"
+                            className="block"
+                          >
+                            {QR_PATTERN.map((row, y) =>
+                              row.split('').map((cell, x) =>
+                                cell === '1' ? (
+                                  <rect
+                                    key={`${x}-${y}`}
+                                    x={x}
+                                    y={y}
+                                    width={1}
+                                    height={1}
+                                    fill="#1E1410"
+                                  />
+                                ) : null,
+                              ),
+                            )}
+                          </svg>
+                          {/* Centered ZUVÉRA Emblem Badge */}
+                          <span className="pointer-events-none absolute flex h-9 w-9 items-center justify-center rounded-[8px] border border-gold/60 bg-espresso shadow-md ring-3 ring-white">
+                            <ZuveraMark variant="dark" className="h-5 w-5" />
+                          </span>
+                        </div>
+
+                        <p className="mt-3.5 text-[11px] leading-relaxed text-ink-muted">
+                          Tunjukkan kode ini untuk menerima transfer instan bebas biaya dari bank
+                          atau e-wallet mana pun yang mendukung QRIS.
+                        </p>
+                      </div>
                     </div>
                   )}
                 </m.div>
@@ -1506,163 +1732,198 @@ export function MobileSimulatorPhone({
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
                     Riwayat Transaksi ({transactions.length})
                   </p>
-                  <div className="mt-2.5 divide-y divide-taupe/70 rounded-[8px] border border-taupe bg-cream">
-                    {transactions.map((tx) => (
-                      <button
-                        key={tx.id}
-                        type="button"
-                        onClick={() => onOpenReceipt(tx)}
-                        className="flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-3 text-left transition-colors hover:bg-sand/45"
-                      >
-                        <div className="min-w-0">
-                          <p className="truncate text-[12.5px] font-semibold text-espresso">
-                            {tx.title}
-                          </p>
-                          <p className="text-[11px] text-ink-muted">
-                            {tx.categoryLabel} · {tx.timestamp}
-                          </p>
-                        </div>
-                        <span className="shrink-0 text-[12.5px] font-semibold text-espresso tabular-lining">
-                          -{formatIDR(tx.total)}
-                        </span>
-                      </button>
-                    ))}
+                  <div className="mt-2.5 divide-y divide-taupe/70 overflow-hidden rounded-[10px] border border-taupe bg-cream">
+                    {transactions.map((tx) => {
+                      const TxIcon = getTransactionServiceIcon(tx.service)
+                      return (
+                        <button
+                          key={tx.id}
+                          type="button"
+                          onClick={() => onOpenReceipt(tx)}
+                          className="flex w-full cursor-pointer items-center justify-between gap-2.5 px-3.5 py-3 text-left transition-colors hover:bg-sand/45"
+                        >
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border border-taupe/80 bg-sand/60 text-bronze">
+                              <TxIcon size={16} weight="duotone" />
+                            </span>
+                            <div className="min-w-0">
+                              <p className="truncate text-[12.5px] font-semibold text-espresso">
+                                {tx.title}
+                              </p>
+                              <p className="text-[11px] text-ink-muted">
+                                {tx.categoryLabel} · {tx.timestamp}
+                              </p>
+                            </div>
+                          </div>
+                          <span className="shrink-0 text-[12.5px] font-semibold text-espresso tabular-lining">
+                            -{formatIDR(tx.total)}
+                          </span>
+                        </button>
+                      )
+                    })}
                   </div>
                 </m.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* Phone Bottom Navigation Bar + iOS Home Indicator */}
-          <div className="z-20 shrink-0 border-t border-taupe bg-cream px-3 pb-2 pt-2">
-            <nav aria-label="Navigasi ZUVÉRA Mobile" className="grid grid-cols-3 items-center">
-              <button
-                type="button"
-                onClick={() => clearErrorsAndNavigate('home')}
-                className={`flex cursor-pointer flex-col items-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${
-                  activeTab === 'home' && !activeReceipt
-                    ? 'text-espresso'
-                    : 'text-ink-muted hover:text-espresso'
-                }`}
-              >
-                <House
-                  size={20}
-                  weight={activeTab === 'home' && !activeReceipt ? 'duotone' : 'regular'}
-                />
-                <span>Beranda</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => clearErrorsAndNavigate('qris')}
-                className="mx-auto flex cursor-pointer items-center justify-center gap-1.5 rounded-[10px] bg-espresso px-4 py-2 text-[11px] font-semibold text-champagne shadow-sm transition-colors hover:bg-umber"
-              >
-                <QrCode size={18} weight="duotone" />
-                <span>QRIS</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => clearErrorsAndNavigate('mutasi')}
-                className={`flex cursor-pointer flex-col items-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${
-                  activeTab === 'mutasi' && !activeReceipt
-                    ? 'text-espresso'
-                    : 'text-ink-muted hover:text-espresso'
-                }`}
-              >
-                <ClockCounterClockwise
-                  size={20}
-                  weight={activeTab === 'mutasi' && !activeReceipt ? 'duotone' : 'regular'}
-                />
-                <span>Mutasi</span>
-              </button>
-            </nav>
-            <div aria-hidden="true" className="mx-auto mt-2 h-1 w-28 rounded-[2px] bg-espresso/20" />
-          </div>
-
-          {/* 6-Digit PIN Overlay Sheet inside Phone */}
-          <AnimatePresence>
-            {pendingTx && (
-              <m.div
-                initial={prefersReducedMotion ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-                className="absolute inset-0 z-30 flex flex-col justify-end bg-espresso/80 backdrop-blur-[2px]"
-              >
-                <m.div
-                  initial={prefersReducedMotion ? false : { y: 40 }}
-                  animate={{ y: 0 }}
-                  exit={prefersReducedMotion ? undefined : { y: 40 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="rounded-t-[16px] border-t border-gold/40 bg-ivory p-4 text-espresso"
+            {/* Phone Bottom Navigation Bar + iOS Home Indicator */}
+            <div className="z-20 shrink-0 border-t border-taupe bg-cream/95 px-3 pb-2 pt-2 backdrop-blur-xs">
+              <nav aria-label="Navigasi ZUVÉRA Mobile" className="grid grid-cols-3 items-center">
+                <button
+                  type="button"
+                  onClick={() => clearErrorsAndNavigate('home')}
+                  className={`relative flex cursor-pointer flex-col items-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${
+                    activeTab === 'home' && !activeReceipt
+                      ? 'text-espresso'
+                      : 'text-ink-muted hover:text-espresso'
+                  }`}
                 >
-                  <div className="flex items-start justify-between gap-2 border-b border-taupe pb-3">
-                    <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
-                        Konfirmasi PIN Transaksi
-                      </p>
-                      <p className="mt-0.5 text-[12.5px] font-semibold text-espresso">
-                        {pendingTx.title} · {formatIDR(pendingTx.amount + pendingTx.fee)}
-                      </p>
+                  {activeTab === 'home' && !activeReceipt && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-2 h-[2px] w-7 rounded-full bg-bronze"
+                    />
+                  )}
+                  <House
+                    size={20}
+                    weight={activeTab === 'home' && !activeReceipt ? 'duotone' : 'regular'}
+                    className={activeTab === 'home' && !activeReceipt ? 'text-bronze' : ''}
+                  />
+                  <span>Beranda</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => clearErrorsAndNavigate('qris')}
+                  className={`mx-auto flex cursor-pointer items-center justify-center gap-1.5 rounded-[11px] border px-4 py-2 text-[11px] font-semibold transition-all ${
+                    activeTab === 'qris' && !activeReceipt
+                      ? 'border-gold bg-umber text-champagne shadow-[0_6px_16px_-4px_rgba(30,20,16,0.55)]'
+                      : 'border-gold/40 bg-gradient-to-b from-[#2C1E17] to-[#170F0B] text-champagne shadow-[0_6px_14px_-5px_rgba(30,20,16,0.5)] hover:border-gold'
+                  }`}
+                >
+                  <QrCode size={18} weight="duotone" />
+                  <span>QRIS</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => clearErrorsAndNavigate('mutasi')}
+                  className={`relative flex cursor-pointer flex-col items-center gap-0.5 py-1 text-[10.5px] font-semibold transition-colors ${
+                    activeTab === 'mutasi' && !activeReceipt
+                      ? 'text-espresso'
+                      : 'text-ink-muted hover:text-espresso'
+                  }`}
+                >
+                  {activeTab === 'mutasi' && !activeReceipt && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-2 h-[2px] w-7 rounded-full bg-bronze"
+                    />
+                  )}
+                  <ClockCounterClockwise
+                    size={20}
+                    weight={activeTab === 'mutasi' && !activeReceipt ? 'duotone' : 'regular'}
+                    className={activeTab === 'mutasi' && !activeReceipt ? 'text-bronze' : ''}
+                  />
+                  <span>Mutasi</span>
+                </button>
+              </nav>
+              <div
+                aria-hidden="true"
+                className="mx-auto mt-2 h-[4px] w-28 rounded-full bg-espresso/25"
+              />
+            </div>
+
+            {/* 6-Digit PIN Overlay Sheet inside Phone */}
+            <AnimatePresence>
+              {pendingTx && (
+                <m.div
+                  initial={prefersReducedMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                  className="absolute inset-0 z-30 flex flex-col justify-end bg-espresso/82 backdrop-blur-[3px]"
+                >
+                  <m.div
+                    initial={prefersReducedMotion ? false : { y: 40 }}
+                    animate={{ y: 0 }}
+                    exit={prefersReducedMotion ? undefined : { y: 40 }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="rounded-t-[20px] border-t border-gold/45 bg-ivory px-4 pb-4 pt-2.5 text-espresso shadow-2xl"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-taupe"
+                    />
+                    <div className="flex items-start justify-between gap-2 border-b border-taupe pb-3">
+                      <div>
+                        <p className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
+                          <ShieldCheck size={14} weight="duotone" />
+                          <span>Konfirmasi PIN Transaksi</span>
+                        </p>
+                        <p className="mt-0.5 text-[12.5px] font-semibold text-espresso">
+                          {pendingTx.title} · {formatIDR(pendingTx.amount + pendingTx.fee)}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPendingTx(null)
+                          setPinDigits('')
+                        }}
+                        aria-label="Batalkan PIN"
+                        className="cursor-pointer rounded-[6px] p-1 text-ink-muted hover:bg-sand/60 hover:text-espresso"
+                      >
+                        <X size={16} />
+                      </button>
                     </div>
+
+                    {/* 6 PIN Dots */}
+                    <div className="my-4 flex items-center justify-center gap-3">
+                      {[0, 1, 2, 3, 4, 5].map((idx) => (
+                        <span
+                          key={idx}
+                          className={`h-3.5 w-3.5 rounded-[4px] border transition-all ${
+                            idx < pinDigits.length
+                              ? 'scale-105 border-gold bg-espresso shadow-xs'
+                              : 'border-taupe bg-cream'
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Numeric Keypad */}
+                    <div className="grid grid-cols-3 gap-1.5">
+                      {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'back'].map(
+                        (key, idx) =>
+                          key === '' ? (
+                            <span key={`empty-${idx}`} />
+                          ) : (
+                            <button
+                              key={key}
+                              type="button"
+                              onClick={() => handlePinKey(key)}
+                              aria-label={key === 'back' ? 'Hapus digit PIN' : `Digit ${key}`}
+                              className="flex h-10 cursor-pointer items-center justify-center rounded-[7px] border border-taupe bg-cream font-display text-base font-semibold text-espresso shadow-[0_1px_0_rgba(30,20,16,0.06)] transition-all hover:border-gold/60 hover:bg-sand/60 active:scale-95"
+                            >
+                              {key === 'back' ? <Backspace size={18} /> : key}
+                            </button>
+                          ),
+                      )}
+                    </div>
+
                     <button
                       type="button"
-                      onClick={() => {
-                        setPendingTx(null)
-                        setPinDigits('')
-                      }}
-                      aria-label="Batalkan PIN"
-                      className="cursor-pointer rounded-[6px] p-1 text-ink-muted hover:bg-sand/60 hover:text-espresso"
+                      onClick={finalizePendingTx}
+                      className="btn-gold-glow mt-3 w-full cursor-pointer rounded-[8px] py-2.5 text-xs font-semibold text-espresso"
                     >
-                      <X size={16} />
+                      Konfirmasi Cepat
                     </button>
-                  </div>
-
-                  {/* 6 PIN Dots */}
-                  <div className="my-4 flex items-center justify-center gap-3">
-                    {[0, 1, 2, 3, 4, 5].map((idx) => (
-                      <span
-                        key={idx}
-                        className={`h-3 w-3 rounded-[4px] border transition-colors ${
-                          idx < pinDigits.length
-                            ? 'border-espresso bg-espresso'
-                            : 'border-taupe bg-cream'
-                        }`}
-                      />
-                    ))}
-                  </div>
-
-                  {/* Numeric Keypad */}
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'back'].map(
-                      (key, idx) =>
-                        key === '' ? (
-                          <span key={`empty-${idx}`} />
-                        ) : (
-                          <button
-                            key={key}
-                            type="button"
-                            onClick={() => handlePinKey(key)}
-                            aria-label={key === 'back' ? 'Hapus digit PIN' : `Digit ${key}`}
-                            className="flex h-10 cursor-pointer items-center justify-center rounded-[6px] border border-taupe bg-cream font-display text-base font-semibold text-espresso transition-colors hover:bg-sand/60"
-                          >
-                            {key === 'back' ? <Backspace size={18} /> : key}
-                          </button>
-                        ),
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={finalizePendingTx}
-                    className="btn-gold-glow mt-3 w-full cursor-pointer rounded-[8px] py-2.5 text-xs font-semibold text-espresso"
-                  >
-                    Konfirmasi Cepat
-                  </button>
+                  </m.div>
                 </m.div>
-              </m.div>
-            )}
-          </AnimatePresence>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </div>

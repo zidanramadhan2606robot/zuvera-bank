@@ -176,4 +176,49 @@ describe('ZUVÉRA BANK Redesign Components & Interactions', () => {
       ).not.toBeInTheDocument()
     })
   })
+
+  it('opens and closes the desktop Produk dropdown menu displaying Simpanan and Kredit links', async () => {
+    render(
+      <MemoryRouter>
+        <OnboardingProvider>
+          <Navbar />
+        </OnboardingProvider>
+      </MemoryRouter>,
+    )
+
+    const produkTrigger = screen.getByRole('button', { name: 'Produk' })
+    expect(produkTrigger).toHaveAttribute('aria-expanded', 'false')
+
+    fireEvent.click(produkTrigger)
+
+    const menu = screen.getByRole('menu', {
+      name: 'Daftar Produk Simpanan dan Kredit ZUVÉRA BANK',
+    })
+    expect(menu).toBeInTheDocument()
+    expect(within(menu).getByRole('menuitem', { name: /ZUVÉRA Savings/i })).toHaveAttribute(
+      'href',
+      '/produk/tabungan',
+    )
+    expect(within(menu).getByRole('menuitem', { name: /ZUVÉRA Business Giro/i })).toHaveAttribute(
+      'href',
+      '/produk/giro',
+    )
+    expect(within(menu).getByRole('menuitem', { name: /ZUVÉRA Griya/i })).toHaveAttribute(
+      'href',
+      '/produk/kredit/griya',
+    )
+    expect(within(menu).getByRole('menuitem', { name: /ZUVÉRA Modal Kerja/i })).toHaveAttribute(
+      'href',
+      '/produk/kredit/modal-kerja',
+    )
+
+    fireEvent.keyDown(window, { key: 'Escape' })
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('menu', {
+          name: 'Daftar Produk Simpanan dan Kredit ZUVÉRA BANK',
+        }),
+      ).not.toBeInTheDocument()
+    })
+  })
 })
